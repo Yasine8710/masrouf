@@ -118,5 +118,8 @@
   "wrappedBiggest": "Biggest spend",
   "wrappedSaved": "Saved this month",
   "wrappedQuietDays": "Days without spending",
-  "wrappedEntries": "Entries logged"
+  "wrappedEntries": "Entries logged",
+  "studentMode": "Student mode",
+  "allowanceAmount": "Scholarship or allowance",
+  "studentApplied": "Student budget applied"
 }

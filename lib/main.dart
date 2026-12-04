@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/local_db.dart';
+import 'core/money.dart';
 import 'core/supabase.dart';
 import 'features/onboarding/onboarding_data.dart';
 import 'features/onboarding/onboarding_gate.dart';
@@ -19,6 +20,7 @@ Future<void> main() async {
     ],
   );
   final saved = await loadOnboarding();
+  if (saved != null) appCurrency = saved.currency;
   runApp(
     UncontrolledProviderScope(
       container: container,

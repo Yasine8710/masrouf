@@ -160,7 +160,7 @@ class _EnvelopeDialogState extends State<_EnvelopeDialog> {
               controller: _amount,
               decoration: InputDecoration(
                 labelText: l.envelopeCash,
-                suffixText: 'TND',
+                suffixText: appCurrency,
               ),
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,

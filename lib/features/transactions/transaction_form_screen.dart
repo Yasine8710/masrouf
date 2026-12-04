@@ -150,7 +150,7 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
               controller: _amount,
               decoration: InputDecoration(
                 labelText: l.amount,
-                suffixText: 'TND',
+                suffixText: appCurrency,
               ),
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,

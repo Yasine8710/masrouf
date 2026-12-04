@@ -383,4 +383,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wrappedEntries => 'Opérations notées';
+
+  @override
+  String get studentMode => 'Mode étudiant';
+
+  @override
+  String get allowanceAmount => 'Bourse ou argent de poche';
+
+  @override
+  String get studentApplied => 'Budget étudiant appliqué';
 }

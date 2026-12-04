@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../core/money.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'onboarding_data.dart';
@@ -28,6 +29,7 @@ class _OnboardingGateState extends State<OnboardingGate> {
   );
 
   Future<void> _done(OnboardingData data) async {
+    appCurrency = data.currency;
     await saveOnboarding(data);
     await applyStarterBudget(widget.container, data);
     if (mounted) setState(() => _data = data);
