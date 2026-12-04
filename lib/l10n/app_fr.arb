@@ -66,5 +66,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "safeToSpendToday": "Disponible aujourd'hui",
+  "spentThisMonth": "Dépensé ce mois-ci",
+  "noBudgetSet": "Aucun budget pour ce mois. Définir des limites",
+  "spendingByCategory": "Dépenses par catégorie",
+  "latestTransactions": "Dernières transactions",
+  "seeAll": "Tout voir"
 }

@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +13,7 @@ Future<ProviderContainer> openBudgets(WidgetTester tester) async {
     const ProviderScope(child: MasroufApp(locale: Locale('en'))),
   );
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Budgets'));
+  GoRouter.of(tester.element(find.byType(Scaffold))).go('/budgets');
   await tester.pumpAndSettle();
   return ProviderScope.containerOf(tester.element(find.byType(Scaffold)));
 }

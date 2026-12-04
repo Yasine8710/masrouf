@@ -153,4 +153,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String budgetSpentOf(String spent, String limit) {
     return '$spent من $limit';
   }
+
+  @override
+  String get safeToSpendToday => 'يمكنك صرفه اليوم';
+
+  @override
+  String get spentThisMonth => 'المصروف هذا الشهر';
+
+  @override
+  String get noBudgetSet => 'لا توجد ميزانية لهذا الشهر. حدّد الحدود';
+
+  @override
+  String get spendingByCategory => 'المصاريف حسب الفئة';
+
+  @override
+  String get latestTransactions => 'آخر المعاملات';
+
+  @override
+  String get seeAll => 'عرض الكل';
 }

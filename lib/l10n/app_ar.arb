@@ -46,5 +46,11 @@
   "noBudget": "بلا حد",
   "copyLastMonth": "نسخ الشهر الماضي",
   "nothingToCopy": "لا ميزانيات في الشهر الماضي",
-  "budgetSpentOf": "{spent} من {limit}"
+  "budgetSpentOf": "{spent} من {limit}",
+  "safeToSpendToday": "يمكنك صرفه اليوم",
+  "spentThisMonth": "المصروف هذا الشهر",
+  "noBudgetSet": "لا توجد ميزانية لهذا الشهر. حدّد الحدود",
+  "spendingByCategory": "المصاريف حسب الفئة",
+  "latestTransactions": "آخر المعاملات",
+  "seeAll": "عرض الكل"
 }
