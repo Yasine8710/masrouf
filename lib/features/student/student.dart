@@ -20,9 +20,11 @@ Map<String, int> studentBudget(int allowanceMillimes) => {
 
 /// The allowance as a monthly income on [day]. One fixed id, so saving again
 /// replaces it. [done] keeps months already confirmed.
+const allowanceId = '6d1f3c52-8a4e-4b7a-9c31-2f0e5a7b9d10';
+
 Recurring allowance(int millimes, int day, {Set<int> done = const {}}) =>
     Recurring(
-      id: 'student-allowance',
+      id: allowanceId,
       isIncome: true,
       millimes: millimes,
       category: 'scholarship',

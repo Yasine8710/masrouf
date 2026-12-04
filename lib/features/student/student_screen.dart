@@ -37,7 +37,7 @@ class _StudentScreenState extends ConsumerState<StudentScreen> {
     final recurring = ref.read(recurringProvider.notifier);
     final budgets = ref.read(budgetsProvider.notifier);
     final done = (await ref.read(recurringProvider.future))
-        .where((r) => r.id == 'student-allowance')
+        .where((r) => r.id == allowanceId)
         .expand((r) => r.done)
         .toSet();
     await recurring.save(allowance(millimes, _day, done: done));
