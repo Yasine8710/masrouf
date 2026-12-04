@@ -77,39 +77,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nextMonth => 'Mois suivant';
 
   @override
-  String get catFood => 'Alimentation';
-
-  @override
-  String get catTransport => 'Transport';
-
-  @override
-  String get catHome => 'Logement';
-
-  @override
-  String get catBills => 'Factures';
-
-  @override
-  String get catHealth => 'Santé';
-
-  @override
-  String get catShopping => 'Achats';
-
-  @override
-  String get catLeisure => 'Loisirs';
-
-  @override
-  String get catSalary => 'Salaire';
-
-  @override
-  String get catScholarship => 'Bourse';
-
-  @override
-  String get catGift => 'Cadeau';
-
-  @override
-  String get catOther => 'Autre';
-
-  @override
   String get recurring => 'Récurrents';
 
   @override
@@ -234,4 +201,112 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get syncDone => 'Tout est synchronisé';
+
+  @override
+  String get catFood => 'Alimentation';
+
+  @override
+  String get catCoffee => 'Café';
+
+  @override
+  String get catTransport => 'Transport';
+
+  @override
+  String get catLouageTaxi => 'Louage et taxi';
+
+  @override
+  String get catFuel => 'Carburant';
+
+  @override
+  String get catRent => 'Loyer';
+
+  @override
+  String get catBills => 'Factures STEG et SONEDE';
+
+  @override
+  String get catPhoneRecharge => 'Recharge téléphone';
+
+  @override
+  String get catInternet => 'Internet';
+
+  @override
+  String get catFamily => 'Famille';
+
+  @override
+  String get catGoingOut => 'Sorties';
+
+  @override
+  String get catHealth => 'Santé et pharmacie';
+
+  @override
+  String get catEducation => 'Études';
+
+  @override
+  String get catClothes => 'Vêtements';
+
+  @override
+  String get catOccasions => 'Fêtes et occasions';
+
+  @override
+  String get catOtherExpense => 'Autres dépenses';
+
+  @override
+  String get catSalary => 'Salaire';
+
+  @override
+  String get catFreelance => 'Freelance';
+
+  @override
+  String get catFamilySupport => 'Aide familiale';
+
+  @override
+  String get catOtherIncome => 'Autres revenus';
+
+  @override
+  String get logIn => 'Se connecter';
+
+  @override
+  String get signUp => 'Créer un compte';
+
+  @override
+  String get signOut => 'Se déconnecter';
+
+  @override
+  String get yourName => 'Votre prénom';
+
+  @override
+  String get yourNameRequired => 'Entrez votre prénom';
+
+  @override
+  String get email => 'E-mail';
+
+  @override
+  String get emailInvalid => 'Entrez un e-mail valide';
+
+  @override
+  String get password => 'Mot de passe';
+
+  @override
+  String get passwordRequired => 'Entrez votre mot de passe';
+
+  @override
+  String get passwordRule =>
+      '8 caractères minimum, avec des lettres et des chiffres';
+
+  @override
+  String get noAccount => 'Pas de compte ? Créer un compte';
+
+  @override
+  String get haveAccount => 'Déjà un compte ? Se connecter';
+
+  @override
+  String get loginFailed => 'E-mail ou mot de passe incorrect';
+
+  @override
+  String get signUpFailed =>
+      'Impossible de créer le compte. Cet e-mail est peut-être déjà utilisé.';
+
+  @override
+  String get checkEmail =>
+      'Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous.';
 }

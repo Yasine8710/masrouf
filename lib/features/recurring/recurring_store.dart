@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/ids.dart';
+
 import '../../core/local_db.dart';
 
 import '../transactions/transaction.dart';
@@ -43,7 +45,7 @@ class RecurringStore extends AsyncNotifier<List<Recurring>> {
         .read(transactionsProvider.notifier)
         .save(
           Transaction(
-            id: 'recurring-${r.id}-${monthKey(month)}',
+            id: idFor('recurring/${r.id}/${monthKey(month)}'),
             isIncome: r.isIncome,
             millimes: r.millimes,
             category: r.category,

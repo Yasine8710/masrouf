@@ -76,39 +76,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nextMonth => 'الشهر التالي';
 
   @override
-  String get catFood => 'طعام';
-
-  @override
-  String get catTransport => 'نقل';
-
-  @override
-  String get catHome => 'سكن';
-
-  @override
-  String get catBills => 'فواتير';
-
-  @override
-  String get catHealth => 'صحة';
-
-  @override
-  String get catShopping => 'مشتريات';
-
-  @override
-  String get catLeisure => 'ترفيه';
-
-  @override
-  String get catSalary => 'راتب';
-
-  @override
-  String get catScholarship => 'منحة';
-
-  @override
-  String get catGift => 'هدية';
-
-  @override
-  String get catOther => 'أخرى';
-
-  @override
   String get recurring => 'المتكررة';
 
   @override
@@ -232,4 +199,111 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get syncDone => 'تمت مزامنة كل شيء';
+
+  @override
+  String get catFood => 'ماكلة';
+
+  @override
+  String get catCoffee => 'قهوة';
+
+  @override
+  String get catTransport => 'نقل';
+
+  @override
+  String get catLouageTaxi => 'لواج وتاكسي';
+
+  @override
+  String get catFuel => 'بنزين';
+
+  @override
+  String get catRent => 'كراء';
+
+  @override
+  String get catBills => 'فواتير الستاغ والصوناد';
+
+  @override
+  String get catPhoneRecharge => 'شحن التليفون';
+
+  @override
+  String get catInternet => 'أنترنات';
+
+  @override
+  String get catFamily => 'العايلة';
+
+  @override
+  String get catGoingOut => 'خرجات';
+
+  @override
+  String get catHealth => 'صحة ودواء';
+
+  @override
+  String get catEducation => 'قراية';
+
+  @override
+  String get catClothes => 'حوايج';
+
+  @override
+  String get catOccasions => 'مناسبات وأعياد';
+
+  @override
+  String get catOtherExpense => 'مصاريف أخرى';
+
+  @override
+  String get catSalary => 'شهرية';
+
+  @override
+  String get catFreelance => 'خدمة حرة';
+
+  @override
+  String get catFamilySupport => 'مصروف من العايلة';
+
+  @override
+  String get catOtherIncome => 'مداخيل أخرى';
+
+  @override
+  String get logIn => 'تسجيل الدخول';
+
+  @override
+  String get signUp => 'إنشاء حساب';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get yourName => 'اسمك';
+
+  @override
+  String get yourNameRequired => 'أدخل اسمك';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get emailInvalid => 'أدخل بريدا إلكترونيا صحيحا';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get passwordRequired => 'أدخل كلمة المرور';
+
+  @override
+  String get passwordRule => '8 أحرف على الأقل، بحروف وأرقام';
+
+  @override
+  String get noAccount => 'ليس لديك حساب؟ أنشئ حسابا';
+
+  @override
+  String get haveAccount => 'لديك حساب؟ سجّل الدخول';
+
+  @override
+  String get loginFailed => 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+
+  @override
+  String get signUpFailed =>
+      'تعذّر إنشاء الحساب. ربما هذا البريد مستخدم من قبل.';
+
+  @override
+  String get checkEmail =>
+      'أكّد حسابك عبر الرابط المرسل إلى بريدك، ثم سجّل الدخول.';
 }

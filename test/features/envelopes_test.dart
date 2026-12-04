@@ -15,7 +15,7 @@ Transaction spend(
   id: id,
   isIncome: income,
   millimes: millimes,
-  category: income ? 'gift' : 'food',
+  category: income ? 'family_support' : 'food',
   date: DateTime(2026, 3, 1),
   envelope: envelope,
 );
@@ -85,7 +85,7 @@ void main() {
     await tester.enterText(find.byType(TextFormField).first, '12.5');
     await tester.tap(find.text('Category'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Leisure').last);
+    await tester.tap(find.text('Food').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Paid from'));
     await tester.pumpAndSettle();
