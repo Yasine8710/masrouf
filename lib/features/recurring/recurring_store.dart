@@ -16,6 +16,7 @@ class RecurringStore extends AsyncNotifier<List<Recurring>> {
 
   /// Adds [r], or replaces the one with the same id.
   Future<void> save(Recurring r) async {
+    await future; // a write before the first load would be overwritten by it
     final list = [...?state.value]..removeWhere((x) => x.id == r.id);
     state = AsyncData(
       list
@@ -27,11 +28,9 @@ class RecurringStore extends AsyncNotifier<List<Recurring>> {
   /// Adds the transaction for [month] and marks that month done. A second
   /// confirm of the same month does nothing.
   Future<void> confirm(String id, DateTime month) async {
+    await future;
     final r = state.value?.where((x) => x.id == id).firstOrNull;
     if (r == null || r.isDoneIn(month)) return;
-    // Let the transactions store finish loading, or its build would
-    // overwrite this save when nobody has opened the list yet.
-    await ref.read(transactionsProvider.future);
     await ref
         .read(transactionsProvider.notifier)
         .save(
