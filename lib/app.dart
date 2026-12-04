@@ -16,6 +16,7 @@ import 'features/pet/pet_screen.dart';
 import 'features/recurring/recurring_form_screen.dart';
 import 'features/recurring/recurring_screen.dart';
 import 'features/reminders/reminders.dart';
+import 'features/student/student_screen.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_screen.dart';
 import 'features/wrapped/wrapped_screen.dart';
@@ -43,6 +44,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/wrapped',
         builder: (context, state) => const WrappedScreen(),
+      ),
+      GoRoute(
+        path: '/student',
+        builder: (context, state) => const StudentScreen(),
       ),
       GoRoute(
         path: '/budgets',

@@ -380,4 +380,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wrappedEntries => 'المعاملات المسجلة';
+
+  @override
+  String get studentMode => 'وضع الطالب';
+
+  @override
+  String get allowanceAmount => 'المنحة أو المصروف الشهري';
+
+  @override
+  String get studentApplied => 'تم تطبيق ميزانية الطالب';
 }

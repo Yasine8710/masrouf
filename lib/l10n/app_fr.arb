@@ -169,5 +169,8 @@
   "wrappedBiggest": "Plus grosse dépense",
   "wrappedSaved": "Épargne du mois",
   "wrappedQuietDays": "Jours sans dépense",
-  "wrappedEntries": "Opérations notées"
+  "wrappedEntries": "Opérations notées",
+  "studentMode": "Mode étudiant",
+  "allowanceAmount": "Bourse ou argent de poche",
+  "studentApplied": "Budget étudiant appliqué"
 }
