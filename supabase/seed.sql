@@ -15,10 +15,10 @@ insert into auth.users (
 ) values
   ('00000000-0000-0000-0000-000000000000', '11111111-1111-4111-8111-111111111111', 'authenticated', 'authenticated',
    'amine@masrouf.test', extensions.crypt('masrouf-dev-1', extensions.gen_salt('bf')), now(),
-   '{"provider":"email","providers":["email"]}', '{"display_name":"Amine"}', now(), now(), '', '', '', ''),
+   '{"provider":"email","providers":["email"]}', '{"display_name":"Amine","locale":"ar"}', now(), now(), '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', '22222222-2222-4222-8222-222222222222', 'authenticated', 'authenticated',
    'leila@masrouf.test', extensions.crypt('masrouf-dev-2', extensions.gen_salt('bf')), now(),
-   '{"provider":"email","providers":["email"]}', '{"display_name":"Leila"}', now(), now(), '', '', '', '')
+   '{"provider":"email","providers":["email"]}', '{"display_name":"Leila","locale":"fr"}', now(), now(), '', '', '', '')
 on conflict (id) do nothing;
 
 insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
