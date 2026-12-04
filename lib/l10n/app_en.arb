@@ -121,5 +121,15 @@
   "wrappedEntries": "Entries logged",
   "studentMode": "Student mode",
   "allowanceAmount": "Scholarship or allowance",
-  "studentApplied": "Student budget applied"
+  "studentApplied": "Student budget applied",
+  "canIAfford": "Can I afford it?",
+  "price": "Price",
+  "affordYes": "Yes",
+  "affordCareful": "Careful",
+  "affordNo": "No",
+  "affordShort": "Only {left} left this month after bills.",
+  "affordOverBudget": "It puts you {over} over this month's budget.",
+  "affordEnvelope": "Your {name} envelope covers it ({left} left).",
+  "affordOverToday": "More than today's safe to spend: leaves {perDay} a day after.",
+  "affordFits": "Fits today's safe to spend: leaves {perDay} a day after."
 }

@@ -121,5 +121,15 @@
   "wrappedEntries": "المعاملات المسجلة",
   "studentMode": "وضع الطالب",
   "allowanceAmount": "المنحة أو المصروف الشهري",
-  "studentApplied": "تم تطبيق ميزانية الطالب"
+  "studentApplied": "تم تطبيق ميزانية الطالب",
+  "canIAfford": "هل أستطيع شراءه؟",
+  "price": "السعر",
+  "affordYes": "نعم",
+  "affordCareful": "انتبه",
+  "affordNo": "لا",
+  "affordShort": "بقي {left} فقط هذا الشهر بعد الفواتير.",
+  "affordOverBudget": "ستتجاوز ميزانية الشهر بـ {over}.",
+  "affordEnvelope": "ظرف {name} يغطيه (بقي {left}).",
+  "affordOverToday": "أكثر من المتاح اليوم: سيبقى {perDay} في اليوم.",
+  "affordFits": "ضمن المتاح اليوم: سيبقى {perDay} في اليوم."
 }

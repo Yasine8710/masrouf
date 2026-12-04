@@ -172,5 +172,53 @@
   "wrappedEntries": "Opérations notées",
   "studentMode": "Mode étudiant",
   "allowanceAmount": "Bourse ou argent de poche",
-  "studentApplied": "Budget étudiant appliqué"
+  "studentApplied": "Budget étudiant appliqué",
+  "canIAfford": "Je peux me le permettre ?",
+  "price": "Prix",
+  "affordYes": "Oui",
+  "affordCareful": "Prudence",
+  "affordNo": "Non",
+  "affordShort": "Il ne reste que {left} ce mois-ci après les factures.",
+  "@affordShort": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "affordOverBudget": "Vous dépasseriez votre budget du mois de {over}.",
+  "@affordOverBudget": {
+    "placeholders": {
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "affordEnvelope": "Votre enveloppe {name} le couvre (reste {left}).",
+  "@affordEnvelope": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "affordOverToday": "Plus que le disponible du jour : il resterait {perDay} par jour.",
+  "@affordOverToday": {
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      }
+    }
+  },
+  "affordFits": "Ça rentre dans le disponible du jour : il resterait {perDay} par jour.",
+  "@affordFits": {
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      }
+    }
+  }
 }

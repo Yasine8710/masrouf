@@ -389,4 +389,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studentApplied => 'تم تطبيق ميزانية الطالب';
+
+  @override
+  String get canIAfford => 'هل أستطيع شراءه؟';
+
+  @override
+  String get price => 'السعر';
+
+  @override
+  String get affordYes => 'نعم';
+
+  @override
+  String get affordCareful => 'انتبه';
+
+  @override
+  String get affordNo => 'لا';
+
+  @override
+  String affordShort(String left) {
+    return 'بقي $left فقط هذا الشهر بعد الفواتير.';
+  }
+
+  @override
+  String affordOverBudget(String over) {
+    return 'ستتجاوز ميزانية الشهر بـ $over.';
+  }
+
+  @override
+  String affordEnvelope(String name, String left) {
+    return 'ظرف $name يغطيه (بقي $left).';
+  }
+
+  @override
+  String affordOverToday(String perDay) {
+    return 'أكثر من المتاح اليوم: سيبقى $perDay في اليوم.';
+  }
+
+  @override
+  String affordFits(String perDay) {
+    return 'ضمن المتاح اليوم: سيبقى $perDay في اليوم.';
+  }
 }
