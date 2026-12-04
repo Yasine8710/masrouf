@@ -10,6 +10,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../budgets/budgets_store.dart';
 import '../envelopes/envelopes_store.dart';
 import '../recurring/recurring_store.dart';
+import '../sync/sync_button.dart';
 import '../transactions/categories.dart';
 import '../transactions/transactions_store.dart';
 import 'safe_to_spend.dart';
@@ -70,7 +71,7 @@ class DashboardScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.appTitle)),
+      appBar: AppBar(title: Text(l.appTitle), actions: const [SyncButton()]),
       floatingActionButton: FloatingActionButton(
         tooltip: l.addTransaction,
         onPressed: () => context.push('/transactions/new'),

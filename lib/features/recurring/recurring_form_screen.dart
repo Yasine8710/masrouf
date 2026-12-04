@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ids.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -41,8 +42,7 @@ class _FormState extends ConsumerState<RecurringFormScreen> {
         .read(recurringProvider.notifier)
         .save(
           Recurring(
-            // shortcut: local id; the database assigns ids after #3.
-            id: DateTime.now().microsecondsSinceEpoch.toString(),
+            id: newId(),
             isIncome: _isIncome,
             millimes: parseMillimes(_amount.text)!,
             category: _category!,

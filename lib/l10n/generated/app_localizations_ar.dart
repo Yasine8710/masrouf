@@ -220,4 +220,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get makeRecurring => 'اجعله متكررا';
+
+  @override
+  String get syncLocalOnly =>
+      'محفوظ على هذا الهاتف. تبدأ المزامنة بعد تسجيل الدخول.';
+
+  @override
+  String syncPending(int count) {
+    return 'بانتظار المزامنة: $count';
+  }
+
+  @override
+  String get syncDone => 'تمت مزامنة كل شيء';
 }

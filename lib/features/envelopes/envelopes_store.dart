@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/local_db.dart';
+
 import '../transactions/transaction.dart';
 
 /// Cash set aside for one kind of spending ("food", "going out").
@@ -14,21 +16,38 @@ class Envelope {
   final String id;
   final String name;
   final int millimes;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'name': name,
+    'millimes': millimes,
+  };
+
+  factory Envelope.fromJson(Map<String, Object?> j) => Envelope(
+    id: j['id']! as String,
+    name: j['name']! as String,
+    millimes: j['millimes']! as int,
+  );
 }
 
-// shortcut: kept in memory, lost on restart; switch build/save/delete to
-// Supabase once the schema (#3) and auth (#4) land. The API stays the same.
+// Saved on the phone first (#19); the sync pushes it to the server.
 final envelopesProvider = AsyncNotifierProvider<EnvelopesStore, List<Envelope>>(
   EnvelopesStore.new,
 );
 
 class EnvelopesStore extends AsyncNotifier<List<Envelope>> {
   @override
-  Future<List<Envelope>> build() async => const [];
+  Future<List<Envelope>> build() async {
+    final rows = await ref.read(localDbProvider)?.load(_kind) ?? const [];
+    return rows.map(Envelope.fromJson).toList();
+  }
+
+  static const _kind = 'envelopes';
 
   /// Adds [e], or replaces the one with the same id.
   Future<void> save(Envelope e) async {
     await future; // a write before the first load would be overwritten by it
+    await ref.read(localDbProvider)?.put(_kind, e.id, e.toJson());
     final list = [...?state.value];
     final i = list.indexWhere((x) => x.id == e.id);
     i < 0 ? list.add(e) : list[i] = e;
@@ -38,6 +57,7 @@ class EnvelopesStore extends AsyncNotifier<List<Envelope>> {
   /// Removes the envelope. Its expenses stay, paid from no envelope.
   Future<void> delete(String id) async {
     await future;
+    await ref.read(localDbProvider)?.remove(_kind, id);
     state = AsyncData([...?state.value]..removeWhere((x) => x.id == id));
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ids.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/amount_text.dart';
@@ -115,9 +116,7 @@ class RecurringScreen extends ConsumerWidget {
                           .read(recurringProvider.notifier)
                           .save(
                             Recurring(
-                              // shortcut: local id; the database assigns ids after #3.
-                              id: DateTime.now().microsecondsSinceEpoch
-                                  .toString(),
+                              id: newId(),
                               isIncome: false,
                               millimes: s.millimes,
                               category: s.category,

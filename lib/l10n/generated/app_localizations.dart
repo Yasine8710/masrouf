@@ -507,6 +507,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rendre récurrent'**
   String get makeRecurring;
+
+  /// No description provided for @syncLocalOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistré sur ce téléphone. La synchronisation démarre une fois connecté.'**
+  String get syncLocalOnly;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de synchronisation : {count}'**
+  String syncPending(int count);
+
+  /// No description provided for @syncDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est synchronisé'**
+  String get syncDone;
 }
 
 class _AppLocalizationsDelegate

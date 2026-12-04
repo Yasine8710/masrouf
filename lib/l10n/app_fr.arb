@@ -98,5 +98,13 @@
   },
   "billRemindersChannel": "Rappels de factures",
   "suggestedRecurring": "Ça revient chaque mois ?",
-  "makeRecurring": "Rendre récurrent"
+  "makeRecurring": "Rendre récurrent",
+  "syncLocalOnly": "Enregistré sur ce téléphone. La synchronisation démarre une fois connecté.",
+  "syncPending": "En attente de synchronisation : {count}",
+  "@syncPending": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "syncDone": "Tout est synchronisé"
 }

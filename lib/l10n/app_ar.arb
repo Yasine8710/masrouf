@@ -67,5 +67,8 @@
   "billDueTomorrow": "{name} للدفع غدا",
   "billRemindersChannel": "تذكير بالفواتير",
   "suggestedRecurring": "يتكرر كل شهر؟",
-  "makeRecurring": "اجعله متكررا"
+  "makeRecurring": "اجعله متكررا",
+  "syncLocalOnly": "محفوظ على هذا الهاتف. تبدأ المزامنة بعد تسجيل الدخول.",
+  "syncPending": "بانتظار المزامنة: {count}",
+  "syncDone": "تمت مزامنة كل شيء"
 }

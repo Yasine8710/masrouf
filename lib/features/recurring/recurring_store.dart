@@ -1,22 +1,30 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/local_db.dart';
+
 import '../transactions/transaction.dart';
 import '../transactions/transactions_store.dart';
 import 'recurring.dart';
 
 /// The user's monthly incomes and bills, by day of month.
-// shortcut: kept in memory, lost on restart; switch build/save/confirm to
-// Supabase once the schema (#3) and auth (#4) land. The API stays the same.
+// Saved on the phone first (#19); the sync pushes it to the server.
 final recurringProvider =
     AsyncNotifierProvider<RecurringStore, List<Recurring>>(RecurringStore.new);
 
 class RecurringStore extends AsyncNotifier<List<Recurring>> {
   @override
-  Future<List<Recurring>> build() async => const [];
+  Future<List<Recurring>> build() async {
+    final rows = await ref.read(localDbProvider)?.load(_kind) ?? const [];
+    return rows.map(Recurring.fromJson).toList()
+      ..sort((a, b) => a.day.compareTo(b.day));
+  }
+
+  static const _kind = 'recurring';
 
   /// Adds [r], or replaces the one with the same id.
   Future<void> save(Recurring r) async {
     await future; // a write before the first load would be overwritten by it
+    await ref.read(localDbProvider)?.put(_kind, r.id, r.toJson());
     final list = [...?state.value]..removeWhere((x) => x.id == r.id);
     state = AsyncData(
       list

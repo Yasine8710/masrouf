@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ids.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -80,10 +81,7 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
         .read(transactionsProvider.notifier)
         .save(
           Transaction(
-            id:
-                _editing?.id ??
-                // shortcut: local id; the database assigns ids after #3.
-                DateTime.now().microsecondsSinceEpoch.toString(),
+            id: _editing?.id ?? newId(),
             isIncome: _isIncome,
             millimes: parseMillimes(_amount.text)!,
             category: _category!,
