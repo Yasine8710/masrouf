@@ -15,18 +15,16 @@ typedef SyncOp = ({
 
 /// Turns local changes into server writes. [categoryIds] maps a default
 /// category key ('food') to the user's category id on the server.
-/// Recurring rows go first: transactions may point at them.
+/// Envelopes and recurring rows go first: transactions may point at them.
 List<SyncOp> syncOps(
   List<PendingChange> changes,
   Map<String, String> categoryIds,
   DateTime today,
 ) {
-  const order = ['recurring', 'transactions', 'budgets'];
-  final sorted =
-      changes
-          .where((c) => order.contains(c.kind))
-          .toList() // shortcut: envelopes have no server table yet (asked on #36); they stay on the phone.
-        ..sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  // Envelopes and recurring rows first: transactions point at them.
+  const order = ['envelopes', 'recurring', 'transactions', 'budgets'];
+  final sorted = changes.where((c) => order.contains(c.kind)).toList()
+    ..sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
   final ops = <SyncOp>[];
   for (final c in sorted) {
     final d = c.data;
@@ -66,6 +64,23 @@ List<SyncOp> syncOps(
       ));
       continue;
     }
+    if (c.kind == 'envelopes') {
+      final name = (d['name'] as String? ?? '').trim();
+      ops.add((
+        table: 'envelopes',
+        row: {
+          'id': c.id,
+          // The server allows 1 to 40 characters.
+          'name': name.isEmpty
+              ? '?'
+              : (name.length > 40 ? name.substring(0, 40) : name),
+          'millimes': d['millimes'],
+        },
+        onConflict: 'id',
+        match: null,
+      ));
+      continue;
+    }
     final common = {
       'id': c.id,
       'type': d['isIncome'] == true ? 'income' : 'expense',
@@ -76,7 +91,12 @@ List<SyncOp> syncOps(
     ops.add((
       table: c.kind,
       row: c.kind == 'transactions'
-          ? {...common, 'occurred_on': d['date']}
+          ? {
+              ...common,
+              'occurred_on': d['date'],
+              // Only expenses are paid from an envelope (server check).
+              'envelope_id': d['isIncome'] == true ? null : d['envelope'],
+            }
           : {...common, ..._recurringDates(d, today)},
       onConflict: 'id',
       match: null,
@@ -123,6 +143,7 @@ List<PendingChange> localEntries({
   required List<Map<String, dynamic>> transactions,
   required List<Map<String, dynamic>> recurring,
   required List<Map<String, dynamic>> budgets,
+  List<Map<String, dynamic>> envelopes = const [],
   required Map<String, String> categoryKeys,
 }) {
   String? key(Object? id) => id == null ? null : categoryKeys[id] ?? '$id';
@@ -137,7 +158,7 @@ List<PendingChange> localEntries({
         'category': key(r['category_id']) ?? 'other_expense',
         'date': r['occurred_on'],
         'note': r['note'] ?? '',
-        'envelope': null,
+        'envelope': r['envelope_id'],
       }),
     for (final r in recurring)
       entry('recurring', r['id'] as String, {
@@ -151,6 +172,12 @@ List<PendingChange> localEntries({
           DateTime.parse(r['start_on'] as String),
           DateTime.parse(r['next_due_on'] as String),
         ),
+      }),
+    for (final r in envelopes)
+      entry('envelopes', r['id'] as String, {
+        'id': r['id'],
+        'name': r['name'],
+        'millimes': r['millimes'],
       }),
     for (final r in budgets)
       if (key(r['category_id']) case final k?)
@@ -196,6 +223,7 @@ class SupabaseSync implements RemoteSync {
       transactions: await db.from('transactions').select(),
       recurring: await db.from('recurring').select(),
       budgets: await db.from('budgets').select(),
+      envelopes: await db.from('envelopes').select(),
       categoryKeys: {for (final e in ids.entries) e.value: e.key},
     );
   }

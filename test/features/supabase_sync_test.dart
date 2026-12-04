@@ -34,6 +34,7 @@ void main() {
       'category_id': 'cat-food',
       'note': 'x' * 500,
       'occurred_on': '2026-12-04',
+      'envelope_id': 'e1',
     });
   });
 
@@ -94,7 +95,7 @@ void main() {
     expect(ops[1].row, containsPair('next_due_on', '2026-12-25'));
   });
 
-  test('budgets key by month and category; envelopes are not sent', () {
+  test('budgets key by month and category; envelopes go first', () {
     final ops = syncOps(
       [
         change('budgets', '2026-12-01|food', {
@@ -109,7 +110,10 @@ void main() {
       ids,
       today,
     );
-    expect(ops, hasLength(2));
+    expect(ops, hasLength(3));
+    expect(ops.first.table, 'envelopes');
+    expect(ops.first.row, {'id': 'e1', 'name': 'Cash', 'millimes': 1});
+    ops.removeAt(0);
     expect(ops[0].row, {
       'category_id': 'cat-food',
       'month': '2026-12-01',
@@ -117,5 +121,50 @@ void main() {
     });
     expect(ops[0].onConflict, 'user_id,category_id,month');
     expect(ops[1].match, {'category_id': 'cat-rent', 'month': '2026-12-01'});
+  });
+
+  test('income never carries an envelope; long names are cut to 40', () {
+    final ops = syncOps(
+      [
+        change('transactions', 't', {
+          'isIncome': true,
+          'millimes': 5,
+          'category': 'salary',
+          'date': '2026-12-01',
+          'envelope': 'e1',
+        }),
+        change('envelopes', 'e2', {'name': '  ${'n' * 50} ', 'millimes': 0}),
+      ],
+      ids,
+      today,
+    );
+    expect(ops[0].row!['name'], 'n' * 40);
+    expect(ops[1].row!['envelope_id'], isNull);
+  });
+
+  test('pull brings envelopes and the envelope of each expense back', () {
+    final entries = localEntries(
+      transactions: [
+        {
+          'id': 't',
+          'type': 'expense',
+          'amount_millimes': 3000,
+          'category_id': 'cat-food',
+          'occurred_on': '2026-12-02',
+          'note': null,
+          'envelope_id': 'e1',
+        },
+      ],
+      recurring: const [],
+      budgets: const [],
+      envelopes: [
+        {'id': 'e1', 'name': 'Cash', 'millimes': 60000},
+      ],
+      categoryKeys: const {'cat-food': 'food'},
+    );
+    expect(entries.map((e) => e.kind), ['transactions', 'envelopes']);
+    expect(entries.first.data!['envelope'], 'e1');
+    expect(entries.first.data!['category'], 'food');
+    expect(entries.last.data, {'id': 'e1', 'name': 'Cash', 'millimes': 60000});
   });
 }
