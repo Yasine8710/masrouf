@@ -150,5 +150,17 @@
   "monthlyIncome": "Revenu mensuel",
   "payday": "Jour de paie",
   "starterBudget": "Budget de départ",
-  "start": "Commencer"
+  "start": "Commencer",
+  "pet": "Compagnon",
+  "petHealthy": "En forme : budget respecté",
+  "petWorried": "Inquiet : vous dépensez vite",
+  "petSick": "Malade : budget dépassé",
+  "petStreak": "Jours de suite : {days}",
+  "@petStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

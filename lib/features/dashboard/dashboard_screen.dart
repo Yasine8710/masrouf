@@ -76,6 +76,11 @@ class DashboardScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l.appTitle),
         actions: [
+          IconButton(
+            tooltip: l.pet,
+            icon: const Icon(Icons.pets_outlined),
+            onPressed: () => context.push('/pet'),
+          ),
           const SyncButton(),
           if (ref.watch(authApiProvider).enabled)
             IconButton(

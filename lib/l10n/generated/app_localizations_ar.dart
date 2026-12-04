@@ -342,4 +342,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get start => 'ابدأ';
+
+  @override
+  String get pet => 'الرفيق';
+
+  @override
+  String get petHealthy => 'بصحة جيدة: ضمن الميزانية';
+
+  @override
+  String get petWorried => 'قلق: تصرف بسرعة';
+
+  @override
+  String get petSick => 'مريض: تجاوزت الميزانية';
+
+  @override
+  String petStreak(int days) {
+    return 'أيام متتالية: $days';
+  }
 }
