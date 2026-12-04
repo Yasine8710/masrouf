@@ -381,6 +381,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{spent} sur {limit}'**
   String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @safeToSpendToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible aujourd\'hui'**
+  String get safeToSpendToday;
+
+  /// No description provided for @spentThisMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé ce mois-ci'**
+  String get spentThisMonth;
+
+  /// No description provided for @noBudgetSet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun budget pour ce mois. Définir des limites'**
+  String get noBudgetSet;
+
+  /// No description provided for @spendingByCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses par catégorie'**
+  String get spendingByCategory;
+
+  /// No description provided for @latestTransactions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernières transactions'**
+  String get latestTransactions;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get seeAll;
 }
 
 class _AppLocalizationsDelegate

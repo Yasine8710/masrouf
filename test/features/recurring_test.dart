@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -71,7 +72,7 @@ void main() {
       const ProviderScope(child: MasroufApp(locale: Locale('en'))),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Recurring'));
+    GoRouter.of(tester.element(find.byType(Scaffold))).go('/recurring');
     await tester.pumpAndSettle();
     expect(find.text('No recurring income or bills'), findsOneWidget);
 

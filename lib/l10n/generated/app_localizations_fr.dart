@@ -154,4 +154,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String budgetSpentOf(String spent, String limit) {
     return '$spent sur $limit';
   }
+
+  @override
+  String get safeToSpendToday => 'Disponible aujourd\'hui';
+
+  @override
+  String get spentThisMonth => 'Dépensé ce mois-ci';
+
+  @override
+  String get noBudgetSet => 'Aucun budget pour ce mois. Définir des limites';
+
+  @override
+  String get spendingByCategory => 'Dépenses par catégorie';
+
+  @override
+  String get latestTransactions => 'Dernières transactions';
+
+  @override
+  String get seeAll => 'Tout voir';
 }
