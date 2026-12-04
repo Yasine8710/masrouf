@@ -106,3 +106,25 @@ display name comes from the sign-up metadata (`display_name` from our form,
 ### App Store: Sign in with Apple
 
 App Review guideline 4.8 (Login Services) says an app that uses a third-party login such as Google must also offer an equivalent login option with privacy protections (Sign in with Apple meets it). Email + password alone may not count, since the exception is only for apps that use their own account system *exclusively*. **Before the first iOS release, read the current text of [guideline 4.8](https://developer.apple.com/app-store/review/guidelines/#login-services)**. If it still applies, add Sign in with Apple on iOS: `sign_in_with_apple` package + `auth.signInWithIdToken(provider: OAuthProvider.apple, ...)`, and enable the Apple provider (`[auth.external.apple]`). The sign-up trigger already handles it.
+
+## Categories
+
+Every user starts with their own copy of the Tunisian defaults (food, coffee,
+transport, louage and taxi, fuel, rent, STEG/SONEDE bills, phone top-up,
+internet, family, going out, health, education, clothes, occasions and Eid,
+other; income: salary, freelance, family support, other). Issue #8.
+
+| In the app | Call |
+|---|---|
+| List with names to show | `select * from category_labels where not hidden order by kind, sort_order` (`label` is the custom name, or the default name in the user's language) |
+| Add a custom category | `insert into categories (name, kind, icon, color)` (`icon` is a Material Symbols name, `color` is `#RRGGBB`) |
+| Rename / back to default name | `update categories set name = 'Kahwa'` / `set name = null` |
+| Hide / show | `update categories set hidden = true` |
+| Change icon or color | `update categories set icon = ..., color = ...` |
+| Reorder | `rpc('reorder_categories', {ordered_ids: [...]})` |
+| Bring back deleted defaults | `rpc('restore_default_categories')` returns how many came back |
+
+Rules the database enforces: custom names are unique per user (ignoring case and
+spaces); a category with transactions can't be deleted (hide it) or switch
+between income and expense; an expense must use an expense category and income
+an income category; at most 200 categories per user.
