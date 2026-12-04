@@ -26,3 +26,6 @@ flutter run
 flutter analyze
 flutter test
 ```
+
+## License
+All rights reserved, see [LICENSE](LICENSE). The code is public to read, not to reuse.
