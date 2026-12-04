@@ -153,4 +153,71 @@ class AppLocalizationsAr extends AppLocalizations {
   String budgetSpentOf(String spent, String limit) {
     return '$spent من $limit';
   }
+
+  @override
+  String get safeToSpendToday => 'يمكنك صرفه اليوم';
+
+  @override
+  String get spentThisMonth => 'المصروف هذا الشهر';
+
+  @override
+  String get noBudgetSet => 'لا توجد ميزانية لهذا الشهر. حدّد الحدود';
+
+  @override
+  String get spendingByCategory => 'المصاريف حسب الفئة';
+
+  @override
+  String get latestTransactions => 'آخر المعاملات';
+
+  @override
+  String get seeAll => 'عرض الكل';
+
+  @override
+  String get envelopes => 'الأظرف';
+
+  @override
+  String get addEnvelope => 'ظرف جديد';
+
+  @override
+  String get editEnvelope => 'تعديل الظرف';
+
+  @override
+  String get noEnvelopes => 'قسّم نقودك على أظرف: الأكل، التنقل، الخروج.';
+
+  @override
+  String envelopeLeftOf(String left, String total) {
+    return 'بقي $left من $total';
+  }
+
+  @override
+  String get envelopeName => 'الاسم';
+
+  @override
+  String get envelopeNameHint => 'الأكل، التنقل، الخروج…';
+
+  @override
+  String get envelopeNameRequired => 'اكتب اسما';
+
+  @override
+  String get envelopeCash => 'النقود فيه';
+
+  @override
+  String get paidFrom => 'الدفع من';
+
+  @override
+  String get paidByCard => 'بطاقة أو بنك';
+
+  @override
+  String billDueTomorrow(String name) {
+    return '$name للدفع غدا';
+  }
+
+  @override
+  String get billRemindersChannel => 'تذكير بالفواتير';
+
+  @override
+  String get suggestedRecurring => 'يتكرر كل شهر؟';
+
+  @override
+  String get makeRecurring => 'اجعله متكررا';
 }

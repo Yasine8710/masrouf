@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../envelopes/envelopes_store.dart';
 import 'categories.dart';
 import 'transaction.dart';
 import 'transactions_store.dart';
@@ -26,6 +27,7 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
   final _note = TextEditingController();
   bool _isIncome = false;
   String? _category;
+  String? _envelope; // cash envelope id, null = card or bank
   late DateTime _date;
   Transaction? _editing;
 
@@ -42,6 +44,7 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
     if (t != null) {
       _isIncome = t.isIncome;
       _category = t.category;
+      _envelope = t.envelope;
       _date = t.date;
       _amount.text = (t.millimes / 1000).toString().replaceFirst(
         RegExp(r'\.0$'),
@@ -86,6 +89,7 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
             category: _category!,
             date: _date,
             note: _note.text.trim(),
+            envelope: _isIncome ? null : _envelope,
           ),
         );
     if (mounted) context.pop();
@@ -113,6 +117,7 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).toString();
+    final envelopes = ref.watch(envelopesProvider).value ?? const [];
     return Scaffold(
       appBar: AppBar(
         title: Text(_editing == null ? l.addTransaction : l.editTransaction),
@@ -168,6 +173,21 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
               onChanged: (c) => setState(() => _category = c),
               validator: (c) => c == null ? l.categoryRequired : null,
             ),
+            if (!_isIncome && envelopes.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.lg),
+              DropdownButtonFormField<String?>(
+                initialValue: envelopes.any((e) => e.id == _envelope)
+                    ? _envelope
+                    : null,
+                decoration: InputDecoration(labelText: l.paidFrom),
+                items: [
+                  DropdownMenuItem(child: Text(l.paidByCard)),
+                  for (final e in envelopes)
+                    DropdownMenuItem(value: e.id, child: Text(e.name)),
+                ],
+                onChanged: (e) => setState(() => _envelope = e),
+              ),
+            ],
             const SizedBox(height: AppSpacing.lg),
             ListTile(
               contentPadding: EdgeInsets.zero,

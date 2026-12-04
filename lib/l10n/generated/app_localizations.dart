@@ -381,6 +381,132 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{spent} sur {limit}'**
   String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @safeToSpendToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible aujourd\'hui'**
+  String get safeToSpendToday;
+
+  /// No description provided for @spentThisMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé ce mois-ci'**
+  String get spentThisMonth;
+
+  /// No description provided for @noBudgetSet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun budget pour ce mois. Définir des limites'**
+  String get noBudgetSet;
+
+  /// No description provided for @spendingByCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses par catégorie'**
+  String get spendingByCategory;
+
+  /// No description provided for @latestTransactions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernières transactions'**
+  String get latestTransactions;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get seeAll;
+
+  /// No description provided for @envelopes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enveloppes'**
+  String get envelopes;
+
+  /// No description provided for @addEnvelope.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle enveloppe'**
+  String get addEnvelope;
+
+  /// No description provided for @editEnvelope.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'enveloppe'**
+  String get editEnvelope;
+
+  /// No description provided for @noEnvelopes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répartissez votre liquide en enveloppes : courses, transport, sorties.'**
+  String get noEnvelopes;
+
+  /// No description provided for @envelopeLeftOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{left} restants sur {total}'**
+  String envelopeLeftOf(String left, String total);
+
+  /// No description provided for @envelopeName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get envelopeName;
+
+  /// No description provided for @envelopeNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courses, transport, sorties…'**
+  String get envelopeNameHint;
+
+  /// No description provided for @envelopeNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez-lui un nom'**
+  String get envelopeNameRequired;
+
+  /// No description provided for @envelopeCash.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liquide dedans'**
+  String get envelopeCash;
+
+  /// No description provided for @paidFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé avec'**
+  String get paidFrom;
+
+  /// No description provided for @paidByCard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte ou banque'**
+  String get paidByCard;
+
+  /// No description provided for @billDueTomorrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} à payer demain'**
+  String billDueTomorrow(String name);
+
+  /// No description provided for @billRemindersChannel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels de factures'**
+  String get billRemindersChannel;
+
+  /// No description provided for @suggestedRecurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ça revient chaque mois ?'**
+  String get suggestedRecurring;
+
+  /// No description provided for @makeRecurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendre récurrent'**
+  String get makeRecurring;
 }
 
 class _AppLocalizationsDelegate

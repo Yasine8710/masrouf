@@ -154,4 +154,72 @@ class AppLocalizationsFr extends AppLocalizations {
   String budgetSpentOf(String spent, String limit) {
     return '$spent sur $limit';
   }
+
+  @override
+  String get safeToSpendToday => 'Disponible aujourd\'hui';
+
+  @override
+  String get spentThisMonth => 'Dépensé ce mois-ci';
+
+  @override
+  String get noBudgetSet => 'Aucun budget pour ce mois. Définir des limites';
+
+  @override
+  String get spendingByCategory => 'Dépenses par catégorie';
+
+  @override
+  String get latestTransactions => 'Dernières transactions';
+
+  @override
+  String get seeAll => 'Tout voir';
+
+  @override
+  String get envelopes => 'Enveloppes';
+
+  @override
+  String get addEnvelope => 'Nouvelle enveloppe';
+
+  @override
+  String get editEnvelope => 'Modifier l\'enveloppe';
+
+  @override
+  String get noEnvelopes =>
+      'Répartissez votre liquide en enveloppes : courses, transport, sorties.';
+
+  @override
+  String envelopeLeftOf(String left, String total) {
+    return '$left restants sur $total';
+  }
+
+  @override
+  String get envelopeName => 'Nom';
+
+  @override
+  String get envelopeNameHint => 'Courses, transport, sorties…';
+
+  @override
+  String get envelopeNameRequired => 'Donnez-lui un nom';
+
+  @override
+  String get envelopeCash => 'Liquide dedans';
+
+  @override
+  String get paidFrom => 'Payé avec';
+
+  @override
+  String get paidByCard => 'Carte ou banque';
+
+  @override
+  String billDueTomorrow(String name) {
+    return '$name à payer demain';
+  }
+
+  @override
+  String get billRemindersChannel => 'Rappels de factures';
+
+  @override
+  String get suggestedRecurring => 'Ça revient chaque mois ?';
+
+  @override
+  String get makeRecurring => 'Rendre récurrent';
 }

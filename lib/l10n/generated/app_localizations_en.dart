@@ -153,4 +153,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String budgetSpentOf(String spent, String limit) {
     return '$spent of $limit';
   }
+
+  @override
+  String get safeToSpendToday => 'Safe to spend today';
+
+  @override
+  String get spentThisMonth => 'Spent this month';
+
+  @override
+  String get noBudgetSet => 'No budget this month. Set limits';
+
+  @override
+  String get spendingByCategory => 'Spending by category';
+
+  @override
+  String get latestTransactions => 'Latest transactions';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get envelopes => 'Envelopes';
+
+  @override
+  String get addEnvelope => 'New envelope';
+
+  @override
+  String get editEnvelope => 'Edit envelope';
+
+  @override
+  String get noEnvelopes =>
+      'Split your cash into envelopes: food, transport, going out.';
+
+  @override
+  String envelopeLeftOf(String left, String total) {
+    return '$left left of $total';
+  }
+
+  @override
+  String get envelopeName => 'Name';
+
+  @override
+  String get envelopeNameHint => 'Food, transport, going out…';
+
+  @override
+  String get envelopeNameRequired => 'Give it a name';
+
+  @override
+  String get envelopeCash => 'Cash in it';
+
+  @override
+  String get paidFrom => 'Paid from';
+
+  @override
+  String get paidByCard => 'Card or bank';
+
+  @override
+  String billDueTomorrow(String name) {
+    return '$name due tomorrow';
+  }
+
+  @override
+  String get billRemindersChannel => 'Bill reminders';
+
+  @override
+  String get suggestedRecurring => 'Comes back every month?';
+
+  @override
+  String get makeRecurring => 'Make recurring';
 }

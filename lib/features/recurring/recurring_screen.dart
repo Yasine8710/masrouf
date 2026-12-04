@@ -2,10 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/amount_text.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../reminders/reminders.dart';
 import '../transactions/categories.dart';
+import '../transactions/transactions_store.dart';
+import 'recurring.dart';
 import 'recurring_store.dart';
 
 /// This month's recurring incomes and bills, by day; one tap confirms one.
@@ -29,19 +33,27 @@ class RecurringScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (list) {
-          if (list.isEmpty) return Center(child: Text(l.noRecurring));
+          final suggestions = suggestRecurring(
+            ref.watch(transactionsProvider).value ?? const [],
+            list,
+            now,
+          );
+          if (list.isEmpty && suggestions.isEmpty) {
+            return Center(child: Text(l.noRecurring));
+          }
           return ListView(
             padding: const EdgeInsets.only(bottom: 88), // clear of the FAB
             children: [
-              ListTile(
-                title: Text(l.upcomingBills),
-                trailing: AmountText(
-                  upcomingBillsMillimes(list, month),
-                  kind: AmountKind.expense,
-                  style: Theme.of(context).textTheme.titleMedium,
+              if (list.isNotEmpty)
+                ListTile(
+                  title: Text(l.upcomingBills),
+                  trailing: AmountText(
+                    upcomingBillsMillimes(list, month),
+                    kind: AmountKind.expense,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                 ),
-              ),
-              const Divider(height: AppSpacing.sm),
+              if (list.isNotEmpty) const Divider(height: AppSpacing.sm),
               for (final r in list)
                 ListTile(
                   title: Text(categoryLabel(l, r.category)),
@@ -72,6 +84,51 @@ class RecurringScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
+              if (suggestions.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    AppSpacing.lg,
+                    AppSpacing.lg,
+                    0,
+                  ),
+                  child: Text(
+                    l.suggestedRecurring,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+                for (final s in suggestions)
+                  ListTile(
+                    title: Text(categoryLabel(l, s.category)),
+                    subtitle: Text(
+                      [
+                        l.recurringDay(s.day),
+                        formatAmount(
+                          s.millimes,
+                          Localizations.localeOf(context).languageCode,
+                        ),
+                        if (s.note.isNotEmpty) s.note,
+                      ].join(' · '),
+                    ),
+                    trailing: TextButton(
+                      onPressed: () => ref
+                          .read(recurringProvider.notifier)
+                          .save(
+                            Recurring(
+                              // shortcut: local id; the database assigns ids after #3.
+                              id: DateTime.now().microsecondsSinceEpoch
+                                  .toString(),
+                              isIncome: false,
+                              millimes: s.millimes,
+                              category: s.category,
+                              day: s.day,
+                              note: s.note,
+                            ),
+                          ),
+                      child: Text(l.makeRecurring),
+                    ),
+                  ),
+              ],
             ],
           );
         },

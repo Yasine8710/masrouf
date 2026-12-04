@@ -29,3 +29,6 @@ flutter test
 
 ## Backend
 The Supabase backend (schema, row level security, Edge Functions) lives in [`supabase/`](supabase/README.md). See that README to run it locally.
+
+## License
+All rights reserved, see [LICENSE](LICENSE). The code is public to read, not to reuse.
