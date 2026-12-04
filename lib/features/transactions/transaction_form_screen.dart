@@ -8,6 +8,7 @@ import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../envelopes/envelopes_store.dart';
+import '../sms/sms_parser.dart';
 import 'categories.dart';
 import 'transaction.dart';
 import 'transactions_store.dart';
@@ -45,19 +46,26 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
       if (t.id == widget.id) _editing = t;
     }
     _note.text = widget.note ?? '';
+    final sms = widget.note == null ? null : parseSms(widget.note!);
+    if (sms != null) {
+      _isIncome = sms.isIncome;
+      _amount.text = _amountText(sms.millimes);
+      _date = sms.date ?? _date;
+      _note.text = sms.merchant ?? _note.text;
+    }
     final t = _editing;
     if (t != null) {
       _isIncome = t.isIncome;
       _category = t.category;
       _envelope = t.envelope;
       _date = t.date;
-      _amount.text = (t.millimes / 1000).toString().replaceFirst(
-        RegExp(r'\.0$'),
-        '',
-      );
+      _amount.text = _amountText(t.millimes);
       _note.text = t.note;
     }
   }
+
+  static String _amountText(int millimes) =>
+      (millimes / 1000).toString().replaceFirst(RegExp(r'\.0$'), '');
 
   @override
   void dispose() {

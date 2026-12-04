@@ -6,10 +6,8 @@ import '../../app.dart';
 
 const shareChannel = MethodChannel('masrouf/share');
 
-/// Opens a new transaction, with the message as its note, when text is shared
-/// to the app. Nothing is saved until the user confirms the form.
-// shortcut: no parsing of amount, merchant or date until we have real bank,
-// D17 and Flouci messages (#18).
+/// Opens a new transaction prefilled from the shared message (sms_parser.dart)
+/// when text is shared to the app. Nothing is saved until the user confirms.
 class ShareListener extends ConsumerStatefulWidget {
   const ShareListener({super.key, required this.child});
 
