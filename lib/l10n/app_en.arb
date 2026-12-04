@@ -32,5 +32,13 @@
   "catSalary": "Salary",
   "catScholarship": "Scholarship",
   "catGift": "Gift",
-  "catOther": "Other"
+  "catOther": "Other",
+  "recurring": "Recurring",
+  "addRecurring": "New recurring",
+  "dayOfMonth": "Day of month",
+  "recurringDay": "Day {day}",
+  "noRecurring": "No recurring income or bills",
+  "confirm": "Confirm",
+  "confirmed": "Confirmed",
+  "upcomingBills": "Bills still due this month"
 }

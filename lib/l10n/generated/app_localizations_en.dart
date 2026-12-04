@@ -107,4 +107,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catOther => 'Other';
+
+  @override
+  String get recurring => 'Recurring';
+
+  @override
+  String get addRecurring => 'New recurring';
+
+  @override
+  String get dayOfMonth => 'Day of month';
+
+  @override
+  String recurringDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get noRecurring => 'No recurring income or bills';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get confirmed => 'Confirmed';
+
+  @override
+  String get upcomingBills => 'Bills still due this month';
 }

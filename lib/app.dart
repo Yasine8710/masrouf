@@ -7,6 +7,8 @@ import 'core/theme/app_theme.dart';
 import 'package:intl/intl.dart';
 
 import 'features/dashboard/dashboard_screen.dart';
+import 'features/recurring/recurring_form_screen.dart';
+import 'features/recurring/recurring_screen.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_screen.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -27,6 +29,16 @@ final routerProvider = Provider<GoRouter>(
             path: ':id',
             builder: (context, state) =>
                 TransactionFormScreen(id: state.pathParameters['id']),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/recurring',
+        builder: (context, state) => const RecurringScreen(),
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (context, state) => const RecurringFormScreen(),
           ),
         ],
       ),

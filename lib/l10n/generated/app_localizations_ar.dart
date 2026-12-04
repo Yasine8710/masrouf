@@ -107,4 +107,30 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get catOther => 'أخرى';
+
+  @override
+  String get recurring => 'المتكررة';
+
+  @override
+  String get addRecurring => 'متكرر جديد';
+
+  @override
+  String get dayOfMonth => 'يوم من الشهر';
+
+  @override
+  String recurringDay(int day) {
+    return 'يوم $day';
+  }
+
+  @override
+  String get noRecurring => 'لا مداخيل ولا فواتير متكررة';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get confirmed => 'تم التأكيد';
+
+  @override
+  String get upcomingBills => 'فواتير متبقية هذا الشهر';
 }

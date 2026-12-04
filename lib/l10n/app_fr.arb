@@ -35,5 +35,20 @@
   "catSalary": "Salaire",
   "catScholarship": "Bourse",
   "catGift": "Cadeau",
-  "catOther": "Autre"
+  "catOther": "Autre",
+  "recurring": "Récurrents",
+  "addRecurring": "Nouveau récurrent",
+  "dayOfMonth": "Jour du mois",
+  "recurringDay": "Le {day}",
+  "@recurringDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "noRecurring": "Aucun revenu ni facture récurrent",
+  "confirm": "Confirmer",
+  "confirmed": "Confirmé",
+  "upcomingBills": "Factures restantes ce mois"
 }
