@@ -1,0 +1,564 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_fr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+    Locale('fr'),
+  ];
+
+  /// App name, not translated
+  ///
+  /// In fr, this message translates to:
+  /// **'Masrouf'**
+  String get appTitle;
+
+  /// No description provided for @income.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenu'**
+  String get income;
+
+  /// No description provided for @expense.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépense'**
+  String get expense;
+
+  /// No description provided for @save.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get delete;
+
+  /// No description provided for @undo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get undo;
+
+  /// No description provided for @amount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant'**
+  String get amount;
+
+  /// No description provided for @category.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get category;
+
+  /// No description provided for @date.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @note.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// No description provided for @transactions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transactions'**
+  String get transactions;
+
+  /// No description provided for @addTransaction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle transaction'**
+  String get addTransaction;
+
+  /// No description provided for @editTransaction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get editTransaction;
+
+  /// No description provided for @today.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hier'**
+  String get yesterday;
+
+  /// No description provided for @noTransactions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune transaction ce mois-ci'**
+  String get noTransactions;
+
+  /// No description provided for @amountInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez un montant supérieur à 0 (3 décimales max)'**
+  String get amountInvalid;
+
+  /// No description provided for @categoryRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une catégorie'**
+  String get categoryRequired;
+
+  /// No description provided for @transactionDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transaction supprimée'**
+  String get transactionDeleted;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois précédent'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois suivant'**
+  String get nextMonth;
+
+  /// No description provided for @catFood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alimentation'**
+  String get catFood;
+
+  /// No description provided for @catTransport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transport'**
+  String get catTransport;
+
+  /// No description provided for @catHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Logement'**
+  String get catHome;
+
+  /// No description provided for @catBills.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures'**
+  String get catBills;
+
+  /// No description provided for @catHealth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Santé'**
+  String get catHealth;
+
+  /// No description provided for @catShopping.
+  ///
+  /// In fr, this message translates to:
+  /// **'Achats'**
+  String get catShopping;
+
+  /// No description provided for @catLeisure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Loisirs'**
+  String get catLeisure;
+
+  /// No description provided for @catSalary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salaire'**
+  String get catSalary;
+
+  /// No description provided for @catScholarship.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bourse'**
+  String get catScholarship;
+
+  /// No description provided for @catGift.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cadeau'**
+  String get catGift;
+
+  /// No description provided for @catOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get catOther;
+
+  /// No description provided for @recurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récurrents'**
+  String get recurring;
+
+  /// No description provided for @addRecurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau récurrent'**
+  String get addRecurring;
+
+  /// No description provided for @dayOfMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour du mois'**
+  String get dayOfMonth;
+
+  /// No description provided for @recurringDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le {day}'**
+  String recurringDay(int day);
+
+  /// No description provided for @noRecurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun revenu ni facture récurrent'**
+  String get noRecurring;
+
+  /// No description provided for @confirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer'**
+  String get confirm;
+
+  /// No description provided for @confirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmé'**
+  String get confirmed;
+
+  /// No description provided for @upcomingBills.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures restantes ce mois'**
+  String get upcomingBills;
+
+  /// No description provided for @budgets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budgets'**
+  String get budgets;
+
+  /// No description provided for @budgetLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plafond mensuel'**
+  String get budgetLimit;
+
+  /// No description provided for @noBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de plafond'**
+  String get noBudget;
+
+  /// No description provided for @copyLastMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le mois dernier'**
+  String get copyLastMonth;
+
+  /// No description provided for @nothingToCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun budget le mois dernier'**
+  String get nothingToCopy;
+
+  /// No description provided for @budgetSpentOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{spent} sur {limit}'**
+  String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @safeToSpendToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible aujourd\'hui'**
+  String get safeToSpendToday;
+
+  /// No description provided for @spentThisMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé ce mois-ci'**
+  String get spentThisMonth;
+
+  /// No description provided for @noBudgetSet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun budget pour ce mois. Définir des limites'**
+  String get noBudgetSet;
+
+  /// No description provided for @spendingByCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses par catégorie'**
+  String get spendingByCategory;
+
+  /// No description provided for @latestTransactions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernières transactions'**
+  String get latestTransactions;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get seeAll;
+
+  /// No description provided for @envelopes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enveloppes'**
+  String get envelopes;
+
+  /// No description provided for @addEnvelope.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle enveloppe'**
+  String get addEnvelope;
+
+  /// No description provided for @editEnvelope.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'enveloppe'**
+  String get editEnvelope;
+
+  /// No description provided for @noEnvelopes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répartissez votre liquide en enveloppes : courses, transport, sorties.'**
+  String get noEnvelopes;
+
+  /// No description provided for @envelopeLeftOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{left} restants sur {total}'**
+  String envelopeLeftOf(String left, String total);
+
+  /// No description provided for @envelopeName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get envelopeName;
+
+  /// No description provided for @envelopeNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courses, transport, sorties…'**
+  String get envelopeNameHint;
+
+  /// No description provided for @envelopeNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez-lui un nom'**
+  String get envelopeNameRequired;
+
+  /// No description provided for @envelopeCash.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liquide dedans'**
+  String get envelopeCash;
+
+  /// No description provided for @paidFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé avec'**
+  String get paidFrom;
+
+  /// No description provided for @paidByCard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte ou banque'**
+  String get paidByCard;
+
+  /// No description provided for @billDueTomorrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} à payer demain'**
+  String billDueTomorrow(String name);
+
+  /// No description provided for @billRemindersChannel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels de factures'**
+  String get billRemindersChannel;
+
+  /// No description provided for @suggestedRecurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ça revient chaque mois ?'**
+  String get suggestedRecurring;
+
+  /// No description provided for @makeRecurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendre récurrent'**
+  String get makeRecurring;
+
+  /// No description provided for @syncLocalOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistré sur ce téléphone. La synchronisation démarre une fois connecté.'**
+  String get syncLocalOnly;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de synchronisation : {count}'**
+  String syncPending(int count);
+
+  /// No description provided for @syncDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est synchronisé'**
+  String get syncDone;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en', 'fr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'fr':
+      return AppLocalizationsFr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
