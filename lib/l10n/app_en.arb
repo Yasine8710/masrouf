@@ -1,0 +1,14 @@
+{
+  "@@locale": "en",
+  "appTitle": "Masrouf",
+  "income": "Income",
+  "expense": "Expense",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "undo": "Undo",
+  "amount": "Amount",
+  "category": "Category",
+  "date": "Date",
+  "note": "Note"
+}
