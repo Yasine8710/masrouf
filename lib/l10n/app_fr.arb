@@ -138,5 +138,17 @@
   "haveAccount": "Déjà un compte ? Se connecter",
   "loginFailed": "E-mail ou mot de passe incorrect",
   "signUpFailed": "Impossible de créer le compte. Cet e-mail est peut-être déjà utilisé.",
-  "checkEmail": "Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous."
+  "checkEmail": "Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous.",
+  "catHome": "Logement",
+  "catShopping": "Achats",
+  "catLeisure": "Loisirs",
+  "catScholarship": "Bourse",
+  "catGift": "Cadeau",
+  "catOther": "Autre",
+  "welcome": "Bienvenue",
+  "currency": "Devise",
+  "monthlyIncome": "Revenu mensuel",
+  "payday": "Jour de paie",
+  "starterBudget": "Budget de départ",
+  "start": "Commencer"
 }

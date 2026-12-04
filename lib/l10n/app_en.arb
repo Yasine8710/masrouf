@@ -94,5 +94,17 @@
   "haveAccount": "Have an account? Log in",
   "loginFailed": "Wrong email or password",
   "signUpFailed": "Couldn't create the account. This email may already be in use.",
-  "checkEmail": "Confirm your account with the link we emailed you, then log in."
+  "checkEmail": "Confirm your account with the link we emailed you, then log in.",
+  "catHome": "Housing",
+  "catShopping": "Shopping",
+  "catLeisure": "Leisure",
+  "catScholarship": "Scholarship",
+  "catGift": "Gift",
+  "catOther": "Other",
+  "welcome": "Welcome",
+  "currency": "Currency",
+  "monthlyIncome": "Monthly income",
+  "payday": "Payday",
+  "starterBudget": "Starter budget",
+  "start": "Start"
 }

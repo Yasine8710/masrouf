@@ -669,6 +669,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous.'**
   String get checkEmail;
+
+  /// No description provided for @catHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Logement'**
+  String get catHome;
+
+  /// No description provided for @catShopping.
+  ///
+  /// In fr, this message translates to:
+  /// **'Achats'**
+  String get catShopping;
+
+  /// No description provided for @catLeisure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Loisirs'**
+  String get catLeisure;
+
+  /// No description provided for @catScholarship.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bourse'**
+  String get catScholarship;
+
+  /// No description provided for @catGift.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cadeau'**
+  String get catGift;
+
+  /// No description provided for @catOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get catOther;
+
+  /// No description provided for @welcome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue'**
+  String get welcome;
+
+  /// No description provided for @currency.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devise'**
+  String get currency;
+
+  /// No description provided for @monthlyIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenu mensuel'**
+  String get monthlyIncome;
+
+  /// No description provided for @payday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour de paie'**
+  String get payday;
+
+  /// No description provided for @starterBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget de départ'**
+  String get starterBudget;
+
+  /// No description provided for @start.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get start;
 }
 
 class _AppLocalizationsDelegate

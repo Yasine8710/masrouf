@@ -309,4 +309,40 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get checkEmail =>
       'Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous.';
+
+  @override
+  String get catHome => 'Logement';
+
+  @override
+  String get catShopping => 'Achats';
+
+  @override
+  String get catLeisure => 'Loisirs';
+
+  @override
+  String get catScholarship => 'Bourse';
+
+  @override
+  String get catGift => 'Cadeau';
+
+  @override
+  String get catOther => 'Autre';
+
+  @override
+  String get welcome => 'Bienvenue';
+
+  @override
+  String get currency => 'Devise';
+
+  @override
+  String get monthlyIncome => 'Revenu mensuel';
+
+  @override
+  String get payday => 'Jour de paie';
+
+  @override
+  String get starterBudget => 'Budget de départ';
+
+  @override
+  String get start => 'Commencer';
 }

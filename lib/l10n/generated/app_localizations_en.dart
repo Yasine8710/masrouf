@@ -307,4 +307,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get checkEmail =>
       'Confirm your account with the link we emailed you, then log in.';
+
+  @override
+  String get catHome => 'Housing';
+
+  @override
+  String get catShopping => 'Shopping';
+
+  @override
+  String get catLeisure => 'Leisure';
+
+  @override
+  String get catScholarship => 'Scholarship';
+
+  @override
+  String get catGift => 'Gift';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String get welcome => 'Welcome';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
+  String get monthlyIncome => 'Monthly income';
+
+  @override
+  String get payday => 'Payday';
+
+  @override
+  String get starterBudget => 'Starter budget';
+
+  @override
+  String get start => 'Start';
 }

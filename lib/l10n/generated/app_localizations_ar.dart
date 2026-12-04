@@ -306,4 +306,40 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get checkEmail =>
       'أكّد حسابك عبر الرابط المرسل إلى بريدك، ثم سجّل الدخول.';
+
+  @override
+  String get catHome => 'سكن';
+
+  @override
+  String get catShopping => 'مشتريات';
+
+  @override
+  String get catLeisure => 'ترفيه';
+
+  @override
+  String get catScholarship => 'منحة';
+
+  @override
+  String get catGift => 'هدية';
+
+  @override
+  String get catOther => 'أخرى';
+
+  @override
+  String get welcome => 'مرحبًا';
+
+  @override
+  String get currency => 'العملة';
+
+  @override
+  String get monthlyIncome => 'الدخل الشهري';
+
+  @override
+  String get payday => 'يوم الراتب';
+
+  @override
+  String get starterBudget => 'ميزانية البداية';
+
+  @override
+  String get start => 'ابدأ';
 }
