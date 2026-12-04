@@ -261,4 +261,52 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get catOtherIncome => 'Autres revenus';
+
+  @override
+  String get logIn => 'Se connecter';
+
+  @override
+  String get signUp => 'Créer un compte';
+
+  @override
+  String get signOut => 'Se déconnecter';
+
+  @override
+  String get yourName => 'Votre prénom';
+
+  @override
+  String get yourNameRequired => 'Entrez votre prénom';
+
+  @override
+  String get email => 'E-mail';
+
+  @override
+  String get emailInvalid => 'Entrez un e-mail valide';
+
+  @override
+  String get password => 'Mot de passe';
+
+  @override
+  String get passwordRequired => 'Entrez votre mot de passe';
+
+  @override
+  String get passwordRule =>
+      '8 caractères minimum, avec des lettres et des chiffres';
+
+  @override
+  String get noAccount => 'Pas de compte ? Créer un compte';
+
+  @override
+  String get haveAccount => 'Déjà un compte ? Se connecter';
+
+  @override
+  String get loginFailed => 'E-mail ou mot de passe incorrect';
+
+  @override
+  String get signUpFailed =>
+      'Impossible de créer le compte. Cet e-mail est peut-être déjà utilisé.';
+
+  @override
+  String get checkEmail =>
+      'Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous.';
 }

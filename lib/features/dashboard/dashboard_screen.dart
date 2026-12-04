@@ -7,6 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/amount_text.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../auth/auth.dart';
 import '../budgets/budgets_store.dart';
 import '../envelopes/envelopes_store.dart';
 import '../recurring/recurring_store.dart';
@@ -71,7 +72,19 @@ class DashboardScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.appTitle), actions: const [SyncButton()]),
+      appBar: AppBar(
+        title: Text(l.appTitle),
+        actions: [
+          const SyncButton(),
+          if (ref.watch(authApiProvider).enabled)
+            IconButton(
+              tooltip: l.signOut,
+              icon: const Icon(Icons.logout),
+              // The router sends the user to /login once signed out.
+              onPressed: () => ref.read(authApiProvider).signOut(),
+            ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: l.addTransaction,
         onPressed: () => context.push('/transactions/new'),

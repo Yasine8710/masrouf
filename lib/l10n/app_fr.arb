@@ -123,5 +123,20 @@
   "catSalary": "Salaire",
   "catFreelance": "Freelance",
   "catFamilySupport": "Aide familiale",
-  "catOtherIncome": "Autres revenus"
+  "catOtherIncome": "Autres revenus",
+  "logIn": "Se connecter",
+  "signUp": "Créer un compte",
+  "signOut": "Se déconnecter",
+  "yourName": "Votre prénom",
+  "yourNameRequired": "Entrez votre prénom",
+  "email": "E-mail",
+  "emailInvalid": "Entrez un e-mail valide",
+  "password": "Mot de passe",
+  "passwordRequired": "Entrez votre mot de passe",
+  "passwordRule": "8 caractères minimum, avec des lettres et des chiffres",
+  "noAccount": "Pas de compte ? Créer un compte",
+  "haveAccount": "Déjà un compte ? Se connecter",
+  "loginFailed": "E-mail ou mot de passe incorrect",
+  "signUpFailed": "Impossible de créer le compte. Cet e-mail est peut-être déjà utilisé.",
+  "checkEmail": "Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous."
 }

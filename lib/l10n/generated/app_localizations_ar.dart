@@ -259,4 +259,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get catOtherIncome => 'مداخيل أخرى';
+
+  @override
+  String get logIn => 'تسجيل الدخول';
+
+  @override
+  String get signUp => 'إنشاء حساب';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get yourName => 'اسمك';
+
+  @override
+  String get yourNameRequired => 'أدخل اسمك';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get emailInvalid => 'أدخل بريدا إلكترونيا صحيحا';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get passwordRequired => 'أدخل كلمة المرور';
+
+  @override
+  String get passwordRule => '8 أحرف على الأقل، بحروف وأرقام';
+
+  @override
+  String get noAccount => 'ليس لديك حساب؟ أنشئ حسابا';
+
+  @override
+  String get haveAccount => 'لديك حساب؟ سجّل الدخول';
+
+  @override
+  String get loginFailed => 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+
+  @override
+  String get signUpFailed =>
+      'تعذّر إنشاء الحساب. ربما هذا البريد مستخدم من قبل.';
+
+  @override
+  String get checkEmail =>
+      'أكّد حسابك عبر الرابط المرسل إلى بريدك، ثم سجّل الدخول.';
 }
