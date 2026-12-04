@@ -16,6 +16,7 @@ class TransactionsStore extends AsyncNotifier<List<Transaction>> {
 
   /// Adds [t], or replaces the transaction with the same id.
   Future<void> save(Transaction t) async {
+    await future; // a write before the first load would be overwritten by it
     final list = [...?state.value]..removeWhere((x) => x.id == t.id);
     state = AsyncData(
       list
@@ -26,6 +27,7 @@ class TransactionsStore extends AsyncNotifier<List<Transaction>> {
 
   /// Removes and returns the transaction, so the caller can undo with save.
   Future<Transaction?> delete(String id) async {
+    await future; // a write before the first load would be overwritten by it
     final list = [...?state.value];
     final i = list.indexWhere((x) => x.id == id);
     if (i < 0) return null;

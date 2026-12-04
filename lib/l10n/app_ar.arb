@@ -32,5 +32,13 @@
   "catSalary": "راتب",
   "catScholarship": "منحة",
   "catGift": "هدية",
-  "catOther": "أخرى"
+  "catOther": "أخرى",
+  "recurring": "المتكررة",
+  "addRecurring": "متكرر جديد",
+  "dayOfMonth": "يوم من الشهر",
+  "recurringDay": "يوم {day}",
+  "noRecurring": "لا مداخيل ولا فواتير متكررة",
+  "confirm": "تأكيد",
+  "confirmed": "تم التأكيد",
+  "upcomingBills": "فواتير متبقية هذا الشهر"
 }

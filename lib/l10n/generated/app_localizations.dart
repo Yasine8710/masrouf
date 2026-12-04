@@ -297,6 +297,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Autre'**
   String get catOther;
+
+  /// No description provided for @recurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récurrents'**
+  String get recurring;
+
+  /// No description provided for @addRecurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau récurrent'**
+  String get addRecurring;
+
+  /// No description provided for @dayOfMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour du mois'**
+  String get dayOfMonth;
+
+  /// No description provided for @recurringDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le {day}'**
+  String recurringDay(int day);
+
+  /// No description provided for @noRecurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun revenu ni facture récurrent'**
+  String get noRecurring;
+
+  /// No description provided for @confirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer'**
+  String get confirm;
+
+  /// No description provided for @confirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmé'**
+  String get confirmed;
+
+  /// No description provided for @upcomingBills.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures restantes ce mois'**
+  String get upcomingBills;
 }
 
 class _AppLocalizationsDelegate
