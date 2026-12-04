@@ -14,14 +14,19 @@ class ParsedSms {
   final DateTime? date;
 }
 
-// Amount before or after the currency: "45,500 TND", "12.000 DT", "TND 8.5".
-// shortcut: no thousands separators ("1 250,000"), add when a real SMS has one.
+// Amount before or after the currency: "45,500 TND", "12.000 DT", "TND 8.5",
+// "1.234,500 TND", "1 250 DT". One separator before 3 digits is millimes
+// ("12.000 DT" = 12 dinars); groups of thousands count only when a decimal
+// part follows them ("1.234,500") or they are split by spaces ("1 250").
+const _number =
+    r'(\d{1,3}(?:[ \u00a0\u202f.,]\d{3})+(?=[.,]\d{1,3}(?!\d))'
+    r'|\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[.,](\d{1,3}))?';
 final _amountAfter = RegExp(
-  r'(\d+)(?:[.,](\d{1,3}))?\s*(?:TND|DTN|DT|د\.ت|dinars?)(?![a-z])',
+  _number + r'\s*(?:TND|DTN|DT|د\.ت|dinars?)(?![a-z])',
   caseSensitive: false,
 );
 final _amountBefore = RegExp(
-  r'(?:TND|DTN|DT|د\.ت)\s*(\d+)(?:[.,](\d{1,3}))?',
+  r'(?:TND|DTN|DT|د\.ت)\s*' + _number,
   caseSensitive: false,
 );
 final _income = RegExp(
@@ -42,7 +47,8 @@ ParsedSms? parseSms(String text) {
   final m = _amountAfter.firstMatch(text) ?? _amountBefore.firstMatch(text);
   if (m == null) return null;
   final millimes =
-      int.parse(m[1]!) * 1000 + int.parse((m[2] ?? '').padRight(3, '0'));
+      int.parse(m[1]!.replaceAll(RegExp(r'\D'), '')) * 1000 +
+      int.parse((m[2] ?? '').padRight(3, '0'));
   if (millimes <= 0) return null;
   final merchant = _merchant.firstMatch(text)?[1]?.trim();
   return ParsedSms(

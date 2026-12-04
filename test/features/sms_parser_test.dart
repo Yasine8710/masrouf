@@ -70,4 +70,18 @@ void main() {
     expect(parseSms('Votre code de verification est 123456'), isNull);
     expect(parseSms('Paiement de 0 DT'), isNull);
   });
+
+  test('thousands separators, without mistaking millimes for them', () {
+    int? amount(String sms) => parseSms(sms)?.millimes;
+    expect(amount('Paiement de 1.234,500 TND chez Monoprix'), 1234500);
+    expect(amount('Debit 1,234.500 TND at Carrefour'), 1234500);
+    expect(amount('Virement de 1 250,000 DT recu'), 1250000);
+    expect(amount('Retrait 1 250 DT le 03/12/2026'), 1250000);
+    expect(amount('Achat 12.000 DT chez Aziza'), 12000);
+    expect(amount('Achat 45,500 TND chez Aziza'), 45500);
+    expect(amount('TND 2.345,750 debit'), 2345750);
+    // Digits are never separators; a no-break space is.
+    expect(amount('Achat 1002000 DT'), 1002000000);
+    expect(amount('Achat 1\u00a0250,000 DT'), 1250000);
+  });
 }
