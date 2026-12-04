@@ -8,6 +8,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/amount_text.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../budgets/budgets_store.dart';
+import '../envelopes/envelopes_store.dart';
 import '../recurring/recurring_store.dart';
 import '../transactions/categories.dart';
 import '../transactions/transactions_store.dart';
@@ -27,6 +28,7 @@ class DashboardScreen extends ConsumerWidget {
     final all = ref.watch(transactionsProvider).value ?? const [];
     final budgets = ref.watch(budgetsProvider).value ?? const {};
     final recurring = ref.watch(recurringProvider).value ?? const [];
+    final envelopes = ref.watch(envelopesProvider).value ?? const [];
 
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -118,6 +120,17 @@ class DashboardScreen extends ConsumerWidget {
                 },
               ),
             ],
+          ]),
+          const SizedBox(height: AppSpacing.md),
+          card(onTap: () => context.push('/envelopes'), [
+            label(l.envelopes),
+            if (envelopes.isEmpty)
+              Text(l.noEnvelopes, style: text.bodySmall)
+            else
+              AmountText(
+                envelopes.fold(0, (sum, e) => sum + envelopeLeft(e, all)),
+                style: text.titleLarge,
+              ),
           ]),
           if (byCategory.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),

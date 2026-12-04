@@ -172,4 +172,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get seeAll => 'Tout voir';
+
+  @override
+  String get envelopes => 'Enveloppes';
+
+  @override
+  String get addEnvelope => 'Nouvelle enveloppe';
+
+  @override
+  String get editEnvelope => 'Modifier l\'enveloppe';
+
+  @override
+  String get noEnvelopes =>
+      'Répartissez votre liquide en enveloppes : courses, transport, sorties.';
+
+  @override
+  String envelopeLeftOf(String left, String total) {
+    return '$left restants sur $total';
+  }
+
+  @override
+  String get envelopeName => 'Nom';
+
+  @override
+  String get envelopeNameHint => 'Courses, transport, sorties…';
+
+  @override
+  String get envelopeNameRequired => 'Donnez-lui un nom';
+
+  @override
+  String get envelopeCash => 'Liquide dedans';
+
+  @override
+  String get paidFrom => 'Payé avec';
+
+  @override
+  String get paidByCard => 'Carte ou banque';
 }

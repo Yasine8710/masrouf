@@ -8,6 +8,7 @@ class Transaction {
     required this.category,
     required this.date,
     this.note = '',
+    this.envelope,
   });
 
   final String id;
@@ -16,6 +17,9 @@ class Transaction {
   final String category;
   final DateTime date; // local calendar day, time ignored
   final String note;
+
+  /// Id of the cash envelope it was paid from; null for card or bank.
+  final String? envelope;
 
   /// +millimes for income, -millimes for expense.
   int get signed => isIncome ? millimes : -millimes;

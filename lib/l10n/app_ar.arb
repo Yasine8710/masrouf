@@ -52,5 +52,16 @@
   "noBudgetSet": "لا توجد ميزانية لهذا الشهر. حدّد الحدود",
   "spendingByCategory": "المصاريف حسب الفئة",
   "latestTransactions": "آخر المعاملات",
-  "seeAll": "عرض الكل"
+  "seeAll": "عرض الكل",
+  "envelopes": "الأظرف",
+  "addEnvelope": "ظرف جديد",
+  "editEnvelope": "تعديل الظرف",
+  "noEnvelopes": "قسّم نقودك على أظرف: الأكل، التنقل، الخروج.",
+  "envelopeLeftOf": "بقي {left} من {total}",
+  "envelopeName": "الاسم",
+  "envelopeNameHint": "الأكل، التنقل، الخروج…",
+  "envelopeNameRequired": "اكتب اسما",
+  "envelopeCash": "النقود فيه",
+  "paidFrom": "الدفع من",
+  "paidByCard": "بطاقة أو بنك"
 }

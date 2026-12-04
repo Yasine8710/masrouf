@@ -52,5 +52,16 @@
   "noBudgetSet": "No budget this month. Set limits",
   "spendingByCategory": "Spending by category",
   "latestTransactions": "Latest transactions",
-  "seeAll": "See all"
+  "seeAll": "See all",
+  "envelopes": "Envelopes",
+  "addEnvelope": "New envelope",
+  "editEnvelope": "Edit envelope",
+  "noEnvelopes": "Split your cash into envelopes: food, transport, going out.",
+  "envelopeLeftOf": "{left} left of {total}",
+  "envelopeName": "Name",
+  "envelopeNameHint": "Food, transport, going out…",
+  "envelopeNameRequired": "Give it a name",
+  "envelopeCash": "Cash in it",
+  "paidFrom": "Paid from",
+  "paidByCard": "Card or bank"
 }

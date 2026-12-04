@@ -171,4 +171,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get seeAll => 'عرض الكل';
+
+  @override
+  String get envelopes => 'الأظرف';
+
+  @override
+  String get addEnvelope => 'ظرف جديد';
+
+  @override
+  String get editEnvelope => 'تعديل الظرف';
+
+  @override
+  String get noEnvelopes => 'قسّم نقودك على أظرف: الأكل، التنقل، الخروج.';
+
+  @override
+  String envelopeLeftOf(String left, String total) {
+    return 'بقي $left من $total';
+  }
+
+  @override
+  String get envelopeName => 'الاسم';
+
+  @override
+  String get envelopeNameHint => 'الأكل، التنقل، الخروج…';
+
+  @override
+  String get envelopeNameRequired => 'اكتب اسما';
+
+  @override
+  String get envelopeCash => 'النقود فيه';
+
+  @override
+  String get paidFrom => 'الدفع من';
+
+  @override
+  String get paidByCard => 'بطاقة أو بنك';
 }
