@@ -18,6 +18,7 @@ import 'features/recurring/recurring_screen.dart';
 import 'features/reminders/reminders.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_screen.dart';
+import 'features/wrapped/wrapped_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -39,6 +40,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(path: '/', builder: (context, state) => const DashboardScreen()),
       GoRoute(path: '/pet', builder: (context, state) => const PetScreen()),
+      GoRoute(
+        path: '/wrapped',
+        builder: (context, state) => const WrappedScreen(),
+      ),
       GoRoute(
         path: '/budgets',
         builder: (context, state) => const BudgetsScreen(),

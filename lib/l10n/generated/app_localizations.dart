@@ -771,6 +771,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Jours de suite : {days}'**
   String petStreak(int days);
+
+  /// No description provided for @wrapped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récap du mois'**
+  String get wrapped;
+
+  /// No description provided for @share.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get share;
+
+  /// No description provided for @wrappedTopCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie principale'**
+  String get wrappedTopCategory;
+
+  /// No description provided for @wrappedBiggest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus grosse dépense'**
+  String get wrappedBiggest;
+
+  /// No description provided for @wrappedSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épargne du mois'**
+  String get wrappedSaved;
+
+  /// No description provided for @wrappedQuietDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours sans dépense'**
+  String get wrappedQuietDays;
+
+  /// No description provided for @wrappedEntries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opérations notées'**
+  String get wrappedEntries;
 }
 
 class _AppLocalizationsDelegate
