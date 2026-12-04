@@ -1,0 +1,156 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'مصروف';
+
+  @override
+  String get income => 'دخل';
+
+  @override
+  String get expense => 'مصروف';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get amount => 'المبلغ';
+
+  @override
+  String get category => 'الفئة';
+
+  @override
+  String get date => 'التاريخ';
+
+  @override
+  String get note => 'ملاحظة';
+
+  @override
+  String get transactions => 'المعاملات';
+
+  @override
+  String get addTransaction => 'معاملة جديدة';
+
+  @override
+  String get editTransaction => 'تعديل';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get yesterday => 'أمس';
+
+  @override
+  String get noTransactions => 'لا توجد معاملات هذا الشهر';
+
+  @override
+  String get amountInvalid => 'أدخل مبلغًا أكبر من 0 (3 أرقام عشرية كحد أقصى)';
+
+  @override
+  String get categoryRequired => 'اختر فئة';
+
+  @override
+  String get transactionDeleted => 'تم حذف المعاملة';
+
+  @override
+  String get previousMonth => 'الشهر السابق';
+
+  @override
+  String get nextMonth => 'الشهر التالي';
+
+  @override
+  String get catFood => 'طعام';
+
+  @override
+  String get catTransport => 'نقل';
+
+  @override
+  String get catHome => 'سكن';
+
+  @override
+  String get catBills => 'فواتير';
+
+  @override
+  String get catHealth => 'صحة';
+
+  @override
+  String get catShopping => 'مشتريات';
+
+  @override
+  String get catLeisure => 'ترفيه';
+
+  @override
+  String get catSalary => 'راتب';
+
+  @override
+  String get catScholarship => 'منحة';
+
+  @override
+  String get catGift => 'هدية';
+
+  @override
+  String get catOther => 'أخرى';
+
+  @override
+  String get recurring => 'المتكررة';
+
+  @override
+  String get addRecurring => 'متكرر جديد';
+
+  @override
+  String get dayOfMonth => 'يوم من الشهر';
+
+  @override
+  String recurringDay(int day) {
+    return 'يوم $day';
+  }
+
+  @override
+  String get noRecurring => 'لا مداخيل ولا فواتير متكررة';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get confirmed => 'تم التأكيد';
+
+  @override
+  String get upcomingBills => 'فواتير متبقية هذا الشهر';
+
+  @override
+  String get budgets => 'الميزانيات';
+
+  @override
+  String get budgetLimit => 'الحد الشهري';
+
+  @override
+  String get noBudget => 'بلا حد';
+
+  @override
+  String get copyLastMonth => 'نسخ الشهر الماضي';
+
+  @override
+  String get nothingToCopy => 'لا ميزانيات في الشهر الماضي';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent من $limit';
+  }
+}
