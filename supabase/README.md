@@ -72,3 +72,37 @@ Rules that every table follows:
 - **Composite foreign keys** (`category_id, user_id`) stop a row from pointing at another user's category.
 - **Deleting the auth user deletes all their data** (`on delete cascade`).
 - A category that has transactions can't be deleted: hide it instead.
+
+## Auth
+
+Supabase Auth with email + password and Google. Set up in issue #4.
+
+**What happens on sign-up:** the `on_auth_user_created` trigger
+(`migrations/*_auth_new_user.sql`) creates the user's `profiles` row and copies
+every default category into their `categories`, in the same transaction. The
+display name comes from the sign-up metadata (`display_name` from our form,
+`full_name`/`name` from Google) and the language from `locale` (`ar` if missing).
+
+**Settings** (`config.toml`, mirror them on the hosted project under Authentication):
+
+- Passwords: at least 8 characters, letters and digits.
+- Email confirmation: off locally (no SMTP), **turn it on in the hosted project**.
+- Redirect URL for the app: `masrouf://login-callback`. Must match the URL scheme the app registers.
+- Sessions: refresh-token rotation on (default). `supabase_flutter` stores the session on the device and refreshes it, so users stay logged in across restarts.
+
+### Google sign-in
+
+1. In Google Cloud Console > APIs & Services > Credentials, create OAuth client IDs: one **Web** (its secret goes to Supabase), one **iOS** (bundle ID), one **Android** (package name + SHA-1 of the signing key, debug and release).
+2. Hosted project: Dashboard > Authentication > Providers > Google: enable, paste the web client ID and secret, add the iOS and Android client IDs to "Authorized Client IDs", turn on "Skip nonce check" (needed for iOS native sign-in).
+3. Local: put the IDs in `supabase/.env` (see `.env.example`) and set `enabled = true` under `[auth.external.google]`.
+
+### App side (after the Flutter scaffold, #1)
+
+- `Supabase.initialize(url, anonKey)` at startup. Only the URL and the **anon key** go in the app; never the service-role key.
+- Email: `auth.signUp(email:, password:, data: {'display_name': name, 'locale': locale}, emailRedirectTo: 'masrouf://login-callback')`, `auth.signInWithPassword(...)`, `auth.signOut()`.
+- Google: get an ID token with the `google_sign_in` package, then `auth.signInWithIdToken(provider: OAuthProvider.google, idToken:, accessToken:)`.
+- Route on `auth.onAuthStateChange`: signed out → login screen, signed in → home.
+
+### App Store: Sign in with Apple
+
+App Review guideline 4.8 (Login Services) says an app that uses a third-party login such as Google must also offer an equivalent login option with privacy protections (Sign in with Apple meets it). Email + password alone may not count, since the exception is only for apps that use their own account system *exclusively*. **Before the first iOS release, read the current text of [guideline 4.8](https://developer.apple.com/app-store/review/guidelines/#login-services)**. If it still applies, add Sign in with Apple on iOS: `sign_in_with_apple` package + `auth.signInWithIdToken(provider: OAuthProvider.apple, ...)`, and enable the Apple provider (`[auth.external.apple]`). The sign-up trigger already handles it.
