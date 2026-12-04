@@ -206,4 +206,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paidByCard => 'بطاقة أو بنك';
+
+  @override
+  String billDueTomorrow(String name) {
+    return '$name للدفع غدا';
+  }
+
+  @override
+  String get billRemindersChannel => 'تذكير بالفواتير';
+
+  @override
+  String get suggestedRecurring => 'يتكرر كل شهر؟';
+
+  @override
+  String get makeRecurring => 'اجعله متكررا';
 }

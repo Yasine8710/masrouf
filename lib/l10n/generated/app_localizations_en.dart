@@ -207,4 +207,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paidByCard => 'Card or bank';
+
+  @override
+  String billDueTomorrow(String name) {
+    return '$name due tomorrow';
+  }
+
+  @override
+  String get billRemindersChannel => 'Bill reminders';
+
+  @override
+  String get suggestedRecurring => 'Comes back every month?';
+
+  @override
+  String get makeRecurring => 'Make recurring';
 }

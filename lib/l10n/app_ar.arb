@@ -63,5 +63,9 @@
   "envelopeNameRequired": "اكتب اسما",
   "envelopeCash": "النقود فيه",
   "paidFrom": "الدفع من",
-  "paidByCard": "بطاقة أو بنك"
+  "paidByCard": "بطاقة أو بنك",
+  "billDueTomorrow": "{name} للدفع غدا",
+  "billRemindersChannel": "تذكير بالفواتير",
+  "suggestedRecurring": "يتكرر كل شهر؟",
+  "makeRecurring": "اجعله متكررا"
 }
