@@ -93,7 +93,7 @@ display name comes from the sign-up metadata (`display_name` from our form,
 ### Google sign-in
 
 1. In Google Cloud Console > APIs & Services > Credentials, create OAuth client IDs: one **Web** (its secret goes to Supabase), one **iOS** (bundle ID), one **Android** (package name + SHA-1 of the signing key, debug and release).
-2. Hosted project: Dashboard > Authentication > Providers > Google: enable, paste the web client ID and secret, add the iOS and Android client IDs to "Authorized Client IDs", turn on "Skip nonce check" (needed for iOS native sign-in).
+2. Hosted project: Dashboard > Authentication > Providers > Google: enable, paste the web client ID and secret, add the iOS and Android client IDs to "Authorized Client IDs". Leave "Skip nonce check" off; turn it on only if iOS native sign-in fails with a nonce error.
 3. Local: put the IDs in `supabase/.env` (see `.env.example`) and set `enabled = true` under `[auth.external.google]`.
 
 ### App side (after the Flutter scaffold, #1)

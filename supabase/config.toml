@@ -334,8 +334,9 @@ client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
 secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
 redirect_uri = ""
 url = ""
-# iOS native sign-in doesn't send a nonce Supabase can check.
-skip_nonce_check = true
+# Keep the nonce check on (ID-token replay protection). If iOS native Google
+# sign-in fails without it, turn "Skip nonce check" on in the hosted project only.
+skip_nonce_check = false
 email_optional = false
 
 [auth.external.apple]
