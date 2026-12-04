@@ -24,6 +24,10 @@ class DashboardScreen extends StatelessWidget {
               onPressed: () => context.push('/recurring'),
               child: Text(l.recurring),
             ),
+            TextButton(
+              onPressed: () => context.push('/budgets'),
+              child: Text(l.budgets),
+            ),
           ],
         ),
       ),

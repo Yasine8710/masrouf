@@ -6,6 +6,7 @@ import 'core/theme/app_theme.dart';
 
 import 'package:intl/intl.dart';
 
+import 'features/budgets/budgets_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
 import 'features/recurring/recurring_form_screen.dart';
 import 'features/recurring/recurring_screen.dart';
@@ -17,6 +18,10 @@ final routerProvider = Provider<GoRouter>(
   (ref) => GoRouter(
     routes: [
       GoRoute(path: '/', builder: (context, state) => const DashboardScreen()),
+      GoRoute(
+        path: '/budgets',
+        builder: (context, state) => const BudgetsScreen(),
+      ),
       GoRoute(
         path: '/transactions',
         builder: (context, state) => const TransactionsScreen(),

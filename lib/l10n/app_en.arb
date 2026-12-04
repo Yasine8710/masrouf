@@ -40,5 +40,11 @@
   "noRecurring": "No recurring income or bills",
   "confirm": "Confirm",
   "confirmed": "Confirmed",
-  "upcomingBills": "Bills still due this month"
+  "upcomingBills": "Bills still due this month",
+  "budgets": "Budgets",
+  "budgetLimit": "Monthly limit",
+  "noBudget": "No limit",
+  "copyLastMonth": "Copy last month",
+  "nothingToCopy": "No budgets last month",
+  "budgetSpentOf": "{spent} of {limit}"
 }

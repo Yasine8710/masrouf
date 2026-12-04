@@ -133,4 +133,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get upcomingBills => 'Bills still due this month';
+
+  @override
+  String get budgets => 'Budgets';
+
+  @override
+  String get budgetLimit => 'Monthly limit';
+
+  @override
+  String get noBudget => 'No limit';
+
+  @override
+  String get copyLastMonth => 'Copy last month';
+
+  @override
+  String get nothingToCopy => 'No budgets last month';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
 }
