@@ -289,4 +289,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wrappedEntries => 'Entries logged';
+
+  @override
+  String get studentMode => 'Student mode';
+
+  @override
+  String get allowanceAmount => 'Scholarship or allowance';
+
+  @override
+  String get studentApplied => 'Student budget applied';
 }

@@ -633,6 +633,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Opérations notées'**
   String get wrappedEntries;
+
+  /// No description provided for @studentMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode étudiant'**
+  String get studentMode;
+
+  /// No description provided for @allowanceAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bourse ou argent de poche'**
+  String get allowanceAmount;
+
+  /// No description provided for @studentApplied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget étudiant appliqué'**
+  String get studentApplied;
 }
 
 class _AppLocalizationsDelegate

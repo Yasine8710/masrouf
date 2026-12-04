@@ -75,6 +75,11 @@ class DashboardScreen extends ConsumerWidget {
         title: Text(l.appTitle),
         actions: [
           IconButton(
+            tooltip: l.studentMode,
+            icon: const Icon(Icons.school_outlined),
+            onPressed: () => context.push('/student'),
+          ),
+          IconButton(
             tooltip: l.wrapped,
             icon: const Icon(Icons.auto_awesome_outlined),
             onPressed: () => context.push('/wrapped'),

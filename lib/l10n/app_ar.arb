@@ -88,5 +88,8 @@
   "wrappedBiggest": "أكبر مصروف",
   "wrappedSaved": "الادخار هذا الشهر",
   "wrappedQuietDays": "أيام بلا مصاريف",
-  "wrappedEntries": "المعاملات المسجلة"
+  "wrappedEntries": "المعاملات المسجلة",
+  "studentMode": "وضع الطالب",
+  "allowanceAmount": "المنحة أو المصروف الشهري",
+  "studentApplied": "تم تطبيق ميزانية الطالب"
 }
