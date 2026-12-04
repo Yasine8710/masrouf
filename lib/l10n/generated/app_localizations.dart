@@ -483,6 +483,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Carte ou banque'**
   String get paidByCard;
+
+  /// No description provided for @billDueTomorrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} à payer demain'**
+  String billDueTomorrow(String name);
+
+  /// No description provided for @billRemindersChannel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels de factures'**
+  String get billRemindersChannel;
+
+  /// No description provided for @suggestedRecurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ça revient chaque mois ?'**
+  String get suggestedRecurring;
+
+  /// No description provided for @makeRecurring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendre récurrent'**
+  String get makeRecurring;
 }
 
 class _AppLocalizationsDelegate

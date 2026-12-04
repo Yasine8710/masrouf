@@ -11,6 +11,7 @@ import 'features/dashboard/dashboard_screen.dart';
 import 'features/envelopes/envelopes_screen.dart';
 import 'features/recurring/recurring_form_screen.dart';
 import 'features/recurring/recurring_screen.dart';
+import 'features/reminders/reminders.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_screen.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -71,6 +72,7 @@ class MasroufApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(reminderSyncProvider); // keeps bill reminders in step
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       locale: locale,

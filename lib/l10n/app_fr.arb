@@ -89,5 +89,14 @@
   "envelopeNameRequired": "Donnez-lui un nom",
   "envelopeCash": "Liquide dedans",
   "paidFrom": "Payé avec",
-  "paidByCard": "Carte ou banque"
+  "paidByCard": "Carte ou banque",
+  "billDueTomorrow": "{name} à payer demain",
+  "@billDueTomorrow": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "billRemindersChannel": "Rappels de factures",
+  "suggestedRecurring": "Ça revient chaque mois ?",
+  "makeRecurring": "Rendre récurrent"
 }

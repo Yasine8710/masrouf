@@ -208,4 +208,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paidByCard => 'Carte ou banque';
+
+  @override
+  String billDueTomorrow(String name) {
+    return '$name à payer demain';
+  }
+
+  @override
+  String get billRemindersChannel => 'Rappels de factures';
+
+  @override
+  String get suggestedRecurring => 'Ça revient chaque mois ?';
+
+  @override
+  String get makeRecurring => 'Rendre récurrent';
 }

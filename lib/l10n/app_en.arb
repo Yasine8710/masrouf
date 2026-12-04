@@ -63,5 +63,9 @@
   "envelopeNameRequired": "Give it a name",
   "envelopeCash": "Cash in it",
   "paidFrom": "Paid from",
-  "paidByCard": "Card or bank"
+  "paidByCard": "Card or bank",
+  "billDueTomorrow": "{name} due tomorrow",
+  "billRemindersChannel": "Bill reminders",
+  "suggestedRecurring": "Comes back every month?",
+  "makeRecurring": "Make recurring"
 }
