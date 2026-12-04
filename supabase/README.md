@@ -196,3 +196,24 @@ What the app does with the answer:
 
 Record with the `record` package as WAV, 16 kHz, mono (`RecordConfig(encoder: AudioEncoder.wav, sampleRate: 16000, numChannels: 1)`).
 Rate limit: `voice` in `ai_limits` (60 per hour, 200 per day per user).
+
+### `delete-account`: delete the account and all data (#16)
+
+```
+POST /functions/v1/delete-account
+Authorization: Bearer <user access token>
+{ "confirm": "DELETE" }
+
+200 { "deleted": true }      then sign out in the app
+400 confirmation_required | 401 unauthorized | 500 delete_failed
+```
+
+Deletes the auth user with the admin API (the only use of the service-role key);
+every table cascades from `auth.users`, so all of the user's rows go with it.
+
+## Security
+
+Release checklist and status: [`docs/security-checklist.md`](../docs/security-checklist.md).
+Privacy policy draft: [`docs/privacy-policy.md`](../docs/privacy-policy.md).
+CI runs `supabase test db` (including the cross-user RLS tests), the Edge
+Function checks and a secret scan on every pull request.
