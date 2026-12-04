@@ -1,11 +1,12 @@
 -- Sign-up trigger (issue #4). Run with: supabase test db
 begin;
-select plan(9);
+select plan(10);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('c0000000-0000-4000-8000-000000000001', 'form@signup.test', '{"display_name":"  Sami  ","locale":"fr-TN"}'),
   ('c0000000-0000-4000-8000-000000000002', 'google@signup.test', '{"full_name":"Ines Ben Ali","email_verified":true}'),
-  ('c0000000-0000-4000-8000-000000000003', 'bare@signup.test', null);
+  ('c0000000-0000-4000-8000-000000000003', 'bare@signup.test', null),
+  ('c0000000-0000-4000-8000-000000000004', 'blank@signup.test', '{"display_name":"   ","full_name":"Omar Trabelsi"}');
 
 select is(
   (select display_name from public.profiles where id = 'c0000000-0000-4000-8000-000000000001'),
@@ -18,6 +19,10 @@ select is(
 select is(
   (select display_name from public.profiles where id = 'c0000000-0000-4000-8000-000000000002'),
   'Ines Ben Ali', 'Google sign-up uses full_name');
+
+select is(
+  (select display_name from public.profiles where id = 'c0000000-0000-4000-8000-000000000004'),
+  'Omar Trabelsi', 'a blank display_name falls back to full_name');
 
 select is(
   (select (display_name is null and locale = 'ar') from public.profiles where id = 'c0000000-0000-4000-8000-000000000003'),
