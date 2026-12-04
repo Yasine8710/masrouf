@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/local_db.dart';
+import '../../core/supabase.dart';
 import '../budgets/budgets_store.dart';
 import '../envelopes/envelopes_store.dart';
 import '../recurring/recurring_store.dart';
 import '../transactions/transactions_store.dart';
+import 'supabase_sync.dart';
 
 /// Sends local changes to the server. Each change is an upsert or delete by
 /// id, so sending the same change twice leaves one copy.
@@ -13,10 +15,11 @@ abstract class RemoteSync {
   Future<void> push(List<PendingChange> changes);
 }
 
-/// Null until sign-in (#4) gives the app a Supabase session.
-// shortcut: no Supabase adapter yet; add one implementing RemoteSync
-// (upsert/delete per kind) once the app signs in, and override this.
-final remoteSyncProvider = Provider<RemoteSync?>((ref) => null);
+/// The server for the signed-in user; null when signed out (changes wait).
+final remoteSyncProvider = Provider<RemoteSync?>((ref) {
+  final db = ref.watch(dbProvider);
+  return db == null ? null : SupabaseSync(db);
+});
 
 class SyncStatus {
   const SyncStatus({required this.pending, required this.online});
@@ -35,6 +38,8 @@ final syncProvider = AsyncNotifierProvider<SyncNotifier, SyncStatus>(
 class SyncNotifier extends AsyncNotifier<SyncStatus> {
   @override
   Future<SyncStatus> build() async {
+    // Signing in rebuilds this, which pushes what waited while signed out.
+    ref.watch(remoteSyncProvider);
     // Stores write the database before updating state, so a change here
     // is already on disk.
     ref.listen(transactionsProvider, (_, _) => sync());
