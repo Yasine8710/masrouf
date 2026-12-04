@@ -345,6 +345,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Factures restantes ce mois'**
   String get upcomingBills;
+
+  /// No description provided for @budgets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budgets'**
+  String get budgets;
+
+  /// No description provided for @budgetLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plafond mensuel'**
+  String get budgetLimit;
+
+  /// No description provided for @noBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de plafond'**
+  String get noBudget;
+
+  /// No description provided for @copyLastMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le mois dernier'**
+  String get copyLastMonth;
+
+  /// No description provided for @nothingToCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun budget le mois dernier'**
+  String get nothingToCopy;
+
+  /// No description provided for @budgetSpentOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{spent} sur {limit}'**
+  String budgetSpentOf(String spent, String limit);
 }
 
 class _AppLocalizationsDelegate

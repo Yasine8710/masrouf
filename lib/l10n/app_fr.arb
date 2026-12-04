@@ -50,5 +50,21 @@
   "noRecurring": "Aucun revenu ni facture récurrent",
   "confirm": "Confirmer",
   "confirmed": "Confirmé",
-  "upcomingBills": "Factures restantes ce mois"
+  "upcomingBills": "Factures restantes ce mois",
+  "budgets": "Budgets",
+  "budgetLimit": "Plafond mensuel",
+  "noBudget": "Pas de plafond",
+  "copyLastMonth": "Copier le mois dernier",
+  "nothingToCopy": "Aucun budget le mois dernier",
+  "budgetSpentOf": "{spent} sur {limit}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  }
 }

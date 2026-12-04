@@ -40,5 +40,11 @@
   "noRecurring": "لا مداخيل ولا فواتير متكررة",
   "confirm": "تأكيد",
   "confirmed": "تم التأكيد",
-  "upcomingBills": "فواتير متبقية هذا الشهر"
+  "upcomingBills": "فواتير متبقية هذا الشهر",
+  "budgets": "الميزانيات",
+  "budgetLimit": "الحد الشهري",
+  "noBudget": "بلا حد",
+  "copyLastMonth": "نسخ الشهر الماضي",
+  "nothingToCopy": "لا ميزانيات في الشهر الماضي",
+  "budgetSpentOf": "{spent} من {limit}"
 }

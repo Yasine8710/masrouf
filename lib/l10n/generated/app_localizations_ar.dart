@@ -133,4 +133,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get upcomingBills => 'فواتير متبقية هذا الشهر';
+
+  @override
+  String get budgets => 'الميزانيات';
+
+  @override
+  String get budgetLimit => 'الحد الشهري';
+
+  @override
+  String get noBudget => 'بلا حد';
+
+  @override
+  String get copyLastMonth => 'نسخ الشهر الماضي';
+
+  @override
+  String get nothingToCopy => 'لا ميزانيات في الشهر الماضي';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent من $limit';
+  }
 }
