@@ -61,9 +61,10 @@ supabase db push                             # applies new migrations
 | `profiles` | One row per user: display name, language (`ar`/`fr`/`en`), currency |
 | `default_categories` | Read-only template of the Tunisian default categories, with names in Darija, French and English |
 | `categories` | Each user's own categories: a copy of every default plus their custom ones. `name` is null for an untouched default (show `default_categories.name_<locale>`), `hidden` hides it from pickers |
-| `transactions` | Income and expenses: `type`, `amount_millimes`, `currency`, `category_id`, `occurred_on`, `note`, `source` (manual/voice/receipt/sms/recurring) |
+| `transactions` | Income and expenses: `type`, `amount_millimes`, `currency`, `category_id`, `occurred_on`, `note`, `source` (manual/voice/receipt/sms/recurring), `envelope_id` (expenses only) |
 | `budgets` | Monthly limit per category (`month` is the first day of the month) |
 | `recurring` | Rules for repeating income and bills |
+| `envelopes` | Cash envelopes: `name`, `millimes` = all cash put in. Cash left = `millimes` minus the expenses with that `envelope_id` |
 
 Rules that every table follows:
 
@@ -128,6 +129,23 @@ Rules the database enforces: custom names are unique per user (ignoring case and
 spaces); a category with transactions can't be deleted (hide it) or switch
 between income and expense; an expense must use an expense category and income
 an income category; at most 200 categories per user.
+
+## Envelopes and recurring
+
+| In the app | Call |
+|---|---|
+| Add / edit an envelope | upsert into `envelopes` (`id`, `name`, `millimes`); the app's own UUID is kept |
+| Pay an expense from an envelope | set `transactions.envelope_id` (expenses only; must be your own envelope) |
+| Delete an envelope | delete from `envelopes`; its expenses stay, with `envelope_id` set to null |
+| Confirm a recurring income or bill | `rpc('confirm_recurring', {p_recurring_id: id})` returns the new transaction's id |
+
+`confirm_recurring` adds the transaction due on `next_due_on` (source `recurring`) and
+moves `next_due_on` one period ahead. Monthly and yearly items keep `start_on`'s day:
+an item on the 31st is due Feb 28, then Mar 31. Past `end_on` the item becomes
+inactive. The transaction id is the same UUID v5 the app makes
+(`masrouf:recurring/<id>/<YYYYMM>`, URL namespace), so confirming a month the phone
+already synced adds no copy. Errors: `P0002` not found (or not yours), `22023`
+inactive.
 
 ## Edge Functions
 
