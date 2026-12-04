@@ -71,7 +71,17 @@ class DashboardScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.appTitle), actions: const [SyncButton()]),
+      appBar: AppBar(
+        title: Text(l.appTitle),
+        actions: [
+          IconButton(
+            tooltip: l.pet,
+            icon: const Icon(Icons.pets_outlined),
+            onPressed: () => context.push('/pet'),
+          ),
+          const SyncButton(),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: l.addTransaction,
         onPressed: () => context.push('/transactions/new'),

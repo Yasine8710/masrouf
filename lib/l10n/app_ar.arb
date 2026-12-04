@@ -76,5 +76,10 @@
   "monthlyIncome": "الدخل الشهري",
   "payday": "يوم الراتب",
   "starterBudget": "ميزانية البداية",
-  "start": "ابدأ"
+  "start": "ابدأ",
+  "pet": "الرفيق",
+  "petHealthy": "بصحة جيدة: ضمن الميزانية",
+  "petWorried": "قلق: تصرف بسرعة",
+  "petSick": "مريض: تجاوزت الميزانية",
+  "petStreak": "أيام متتالية: {days}"
 }

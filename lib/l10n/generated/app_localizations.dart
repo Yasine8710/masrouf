@@ -561,6 +561,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Commencer'**
   String get start;
+
+  /// No description provided for @pet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compagnon'**
+  String get pet;
+
+  /// No description provided for @petHealthy.
+  ///
+  /// In fr, this message translates to:
+  /// **'En forme : budget respecté'**
+  String get petHealthy;
+
+  /// No description provided for @petWorried.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inquiet : vous dépensez vite'**
+  String get petWorried;
+
+  /// No description provided for @petSick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Malade : budget dépassé'**
+  String get petSick;
+
+  /// No description provided for @petStreak.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours de suite : {days}'**
+  String petStreak(int days);
 }
 
 class _AppLocalizationsDelegate
