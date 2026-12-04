@@ -13,6 +13,10 @@ import 'supabase_sync.dart';
 abstract class RemoteSync {
   /// Throws when the server can't be reached; the changes stay pending.
   Future<void> push(List<PendingChange> changes);
+
+  /// Everything the signed-in user has on the server, as local entries
+  /// (data set, version 0). Used to fill an empty phone after sign in.
+  Future<List<PendingChange>> pull();
 }
 
 /// The server for the signed-in user; null when signed out (changes wait).
@@ -58,6 +62,22 @@ class SyncNotifier extends AsyncNotifier<SyncStatus> {
     final db = ref.read(localDbProvider);
     final remote = ref.read(remoteSyncProvider);
     if (db == null) return SyncStatus(pending: 0, online: remote != null);
+    if (remote != null && await db.isEmpty()) {
+      // New phone or fresh sign in: bring the account's data down first.
+      try {
+        final pulled = await remote.pull();
+        await db.restore(pulled);
+        if (pulled.isNotEmpty) {
+          ref
+            ..invalidate(transactionsProvider)
+            ..invalidate(recurringProvider)
+            ..invalidate(envelopesProvider)
+            ..invalidate(budgetsProvider);
+        }
+      } catch (_) {
+        // Offline: try again on the next sync.
+      }
+    }
     if (remote != null) {
       final changes = await db.pending();
       if (changes.isNotEmpty) {
@@ -71,4 +91,21 @@ class SyncNotifier extends AsyncNotifier<SyncStatus> {
     }
     return SyncStatus(pending: await db.pendingCount(), online: remote != null);
   }
+}
+
+/// Logs out after one last push, then clears the phone so the next account
+/// doesn't see (or upload) this one's entries. Changes that could not be
+/// pushed are lost; the caller warns first when [SyncStatus.pending] > 0.
+Future<void> signOutAndClear(
+  WidgetRef ref,
+  Future<void> Function() signOut,
+) async {
+  await ref.read(syncProvider.notifier).sync();
+  await ref.read(localDbProvider)?.clear();
+  await signOut();
+  ref
+    ..invalidate(transactionsProvider)
+    ..invalidate(recurringProvider)
+    ..invalidate(envelopesProvider)
+    ..invalidate(budgetsProvider);
 }

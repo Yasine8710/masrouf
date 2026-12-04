@@ -117,6 +117,61 @@ Map<String, Object?> _recurringDates(Map<String, Object?> d, DateTime today) {
   };
 }
 
+/// Turns server rows back into local entries. [categoryKeys] maps the
+/// user's category id to its default key; other ids stay as they are.
+List<PendingChange> localEntries({
+  required List<Map<String, dynamic>> transactions,
+  required List<Map<String, dynamic>> recurring,
+  required List<Map<String, dynamic>> budgets,
+  required Map<String, String> categoryKeys,
+}) {
+  String? key(Object? id) => id == null ? null : categoryKeys[id] ?? '$id';
+  PendingChange entry(String kind, String id, Map<String, Object?> data) =>
+      PendingChange(kind, id, data, 0);
+  return [
+    for (final r in transactions)
+      entry('transactions', r['id'] as String, {
+        'id': r['id'],
+        'isIncome': r['type'] == 'income',
+        'millimes': r['amount_millimes'],
+        'category': key(r['category_id']) ?? 'other_expense',
+        'date': r['occurred_on'],
+        'note': r['note'] ?? '',
+        'envelope': null,
+      }),
+    for (final r in recurring)
+      entry('recurring', r['id'] as String, {
+        'id': r['id'],
+        'isIncome': r['type'] == 'income',
+        'millimes': r['amount_millimes'],
+        'category': key(r['category_id']) ?? 'other_expense',
+        'day': DateTime.parse(r['start_on'] as String).day,
+        'note': r['note'] ?? '',
+        'done': _monthsBefore(
+          DateTime.parse(r['start_on'] as String),
+          DateTime.parse(r['next_due_on'] as String),
+        ),
+      }),
+    for (final r in budgets)
+      if (key(r['category_id']) case final k?)
+        entry('budgets', '${r['month']}|$k', {
+          'month': r['month'],
+          'category': k,
+          'millimes': r['limit_millimes'],
+        }),
+  ];
+}
+
+/// Month keys from [start]'s month up to, not including, [next]'s month.
+List<int> _monthsBefore(DateTime start, DateTime next) => [
+  for (
+    var m = DateTime(start.year, start.month);
+    m.isBefore(DateTime(next.year, next.month));
+    m = DateTime(m.year, m.month + 1)
+  )
+    m.year * 100 + m.month,
+];
+
 /// Sends local changes to Supabase as the signed-in user (row-level
 /// security fills user_id and keeps other users' rows out of reach).
 class SupabaseSync implements RemoteSync {
@@ -124,16 +179,30 @@ class SupabaseSync implements RemoteSync {
 
   final SupabaseClient db;
 
+  /// Default category key -> the user's category id.
+  Future<Map<String, String>> _categoryIds() async => {
+    for (final r
+        in await db
+            .from('categories')
+            .select('id, default_key')
+            .not('default_key', 'is', null))
+      r['default_key'] as String: r['id'] as String,
+  };
+
+  @override
+  Future<List<PendingChange>> pull() async {
+    final ids = await _categoryIds();
+    return localEntries(
+      transactions: await db.from('transactions').select(),
+      recurring: await db.from('recurring').select(),
+      budgets: await db.from('budgets').select(),
+      categoryKeys: {for (final e in ids.entries) e.value: e.key},
+    );
+  }
+
   @override
   Future<void> push(List<PendingChange> changes) async {
-    final rows = await db
-        .from('categories')
-        .select('id, default_key')
-        .not('default_key', 'is', null);
-    final ids = {
-      for (final r in rows) r['default_key'] as String: r['id'] as String,
-    };
-    for (final op in syncOps(changes, ids, DateTime.now())) {
+    for (final op in syncOps(changes, await _categoryIds(), DateTime.now())) {
       final table = db.from(op.table);
       if (op.row != null) {
         await table.upsert(op.row!, onConflict: op.onConflict);

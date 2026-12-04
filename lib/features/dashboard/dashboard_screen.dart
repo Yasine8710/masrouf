@@ -12,6 +12,7 @@ import '../budgets/budgets_store.dart';
 import '../envelopes/envelopes_store.dart';
 import '../recurring/recurring_store.dart';
 import '../sync/sync_button.dart';
+import '../sync/sync.dart';
 import '../transactions/categories.dart';
 import '../transactions/transactions_store.dart';
 import 'safe_to_spend.dart';
@@ -81,7 +82,8 @@ class DashboardScreen extends ConsumerWidget {
               tooltip: l.signOut,
               icon: const Icon(Icons.logout),
               // The router sends the user to /login once signed out.
-              onPressed: () => ref.read(authApiProvider).signOut(),
+              onPressed: () =>
+                  signOutAndClear(ref, ref.read(authApiProvider).signOut),
             ),
         ],
       ),
