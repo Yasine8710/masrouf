@@ -268,4 +268,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String petStreak(int days) {
     return 'Days in a row: $days';
   }
+
+  @override
+  String get wrapped => 'Month recap';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get wrappedTopCategory => 'Top category';
+
+  @override
+  String get wrappedBiggest => 'Biggest spend';
+
+  @override
+  String get wrappedSaved => 'Saved this month';
+
+  @override
+  String get wrappedQuietDays => 'Days without spending';
+
+  @override
+  String get wrappedEntries => 'Entries logged';
 }

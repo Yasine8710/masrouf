@@ -81,5 +81,12 @@
   "petHealthy": "بصحة جيدة: ضمن الميزانية",
   "petWorried": "قلق: تصرف بسرعة",
   "petSick": "مريض: تجاوزت الميزانية",
-  "petStreak": "أيام متتالية: {days}"
+  "petStreak": "أيام متتالية: {days}",
+  "wrapped": "حصيلة الشهر",
+  "share": "مشاركة",
+  "wrappedTopCategory": "أكبر فئة",
+  "wrappedBiggest": "أكبر مصروف",
+  "wrappedSaved": "الادخار هذا الشهر",
+  "wrappedQuietDays": "أيام بلا مصاريف",
+  "wrappedEntries": "المعاملات المسجلة"
 }

@@ -81,5 +81,12 @@
   "petHealthy": "Healthy: on budget",
   "petWorried": "Worried: spending fast",
   "petSick": "Sick: over budget",
-  "petStreak": "Days in a row: {days}"
+  "petStreak": "Days in a row: {days}",
+  "wrapped": "Month recap",
+  "share": "Share",
+  "wrappedTopCategory": "Top category",
+  "wrappedBiggest": "Biggest spend",
+  "wrappedSaved": "Saved this month",
+  "wrappedQuietDays": "Days without spending",
+  "wrappedEntries": "Entries logged"
 }
