@@ -1,7 +1,9 @@
 {
   "@@locale": "fr",
   "appTitle": "Masrouf",
-  "@appTitle": {"description": "App name, not translated"},
+  "@appTitle": {
+    "description": "App name, not translated"
+  },
   "income": "Revenu",
   "expense": "Dépense",
   "save": "Enregistrer",
@@ -11,5 +13,27 @@
   "amount": "Montant",
   "category": "Catégorie",
   "date": "Date",
-  "note": "Note"
+  "note": "Note",
+  "transactions": "Transactions",
+  "addTransaction": "Nouvelle transaction",
+  "editTransaction": "Modifier",
+  "today": "Aujourd'hui",
+  "yesterday": "Hier",
+  "noTransactions": "Aucune transaction ce mois-ci",
+  "amountInvalid": "Entrez un montant supérieur à 0 (3 décimales max)",
+  "categoryRequired": "Choisissez une catégorie",
+  "transactionDeleted": "Transaction supprimée",
+  "previousMonth": "Mois précédent",
+  "nextMonth": "Mois suivant",
+  "catFood": "Alimentation",
+  "catTransport": "Transport",
+  "catHome": "Logement",
+  "catBills": "Factures",
+  "catHealth": "Santé",
+  "catShopping": "Achats",
+  "catLeisure": "Loisirs",
+  "catSalary": "Salaire",
+  "catScholarship": "Bourse",
+  "catGift": "Cadeau",
+  "catOther": "Autre"
 }

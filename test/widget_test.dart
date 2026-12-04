@@ -51,9 +51,9 @@ void main() {
         theme: AppTheme.light(const Locale('en')),
         home: const Column(
           children: [
-            AmountText(5, kind: AmountKind.income),
-            AmountText(5, kind: AmountKind.expense),
-            AmountText(-2),
+            AmountText(5000, kind: AmountKind.income),
+            AmountText(5000, kind: AmountKind.expense),
+            AmountText(-2000),
           ],
         ),
       ),

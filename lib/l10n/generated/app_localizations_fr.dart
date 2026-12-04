@@ -41,4 +41,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get note => 'Note';
+
+  @override
+  String get transactions => 'Transactions';
+
+  @override
+  String get addTransaction => 'Nouvelle transaction';
+
+  @override
+  String get editTransaction => 'Modifier';
+
+  @override
+  String get today => 'Aujourd\'hui';
+
+  @override
+  String get yesterday => 'Hier';
+
+  @override
+  String get noTransactions => 'Aucune transaction ce mois-ci';
+
+  @override
+  String get amountInvalid =>
+      'Entrez un montant supérieur à 0 (3 décimales max)';
+
+  @override
+  String get categoryRequired => 'Choisissez une catégorie';
+
+  @override
+  String get transactionDeleted => 'Transaction supprimée';
+
+  @override
+  String get previousMonth => 'Mois précédent';
+
+  @override
+  String get nextMonth => 'Mois suivant';
+
+  @override
+  String get catFood => 'Alimentation';
+
+  @override
+  String get catTransport => 'Transport';
+
+  @override
+  String get catHome => 'Logement';
+
+  @override
+  String get catBills => 'Factures';
+
+  @override
+  String get catHealth => 'Santé';
+
+  @override
+  String get catShopping => 'Achats';
+
+  @override
+  String get catLeisure => 'Loisirs';
+
+  @override
+  String get catSalary => 'Salaire';
+
+  @override
+  String get catScholarship => 'Bourse';
+
+  @override
+  String get catGift => 'Cadeau';
+
+  @override
+  String get catOther => 'Autre';
 }

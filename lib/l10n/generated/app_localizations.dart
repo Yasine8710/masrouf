@@ -165,6 +165,138 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Note'**
   String get note;
+
+  /// No description provided for @transactions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transactions'**
+  String get transactions;
+
+  /// No description provided for @addTransaction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle transaction'**
+  String get addTransaction;
+
+  /// No description provided for @editTransaction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get editTransaction;
+
+  /// No description provided for @today.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hier'**
+  String get yesterday;
+
+  /// No description provided for @noTransactions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune transaction ce mois-ci'**
+  String get noTransactions;
+
+  /// No description provided for @amountInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez un montant supérieur à 0 (3 décimales max)'**
+  String get amountInvalid;
+
+  /// No description provided for @categoryRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une catégorie'**
+  String get categoryRequired;
+
+  /// No description provided for @transactionDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transaction supprimée'**
+  String get transactionDeleted;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois précédent'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois suivant'**
+  String get nextMonth;
+
+  /// No description provided for @catFood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alimentation'**
+  String get catFood;
+
+  /// No description provided for @catTransport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transport'**
+  String get catTransport;
+
+  /// No description provided for @catHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Logement'**
+  String get catHome;
+
+  /// No description provided for @catBills.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures'**
+  String get catBills;
+
+  /// No description provided for @catHealth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Santé'**
+  String get catHealth;
+
+  /// No description provided for @catShopping.
+  ///
+  /// In fr, this message translates to:
+  /// **'Achats'**
+  String get catShopping;
+
+  /// No description provided for @catLeisure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Loisirs'**
+  String get catLeisure;
+
+  /// No description provided for @catSalary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salaire'**
+  String get catSalary;
+
+  /// No description provided for @catScholarship.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bourse'**
+  String get catScholarship;
+
+  /// No description provided for @catGift.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cadeau'**
+  String get catGift;
+
+  /// No description provided for @catOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get catOther;
 }
 
 class _AppLocalizationsDelegate

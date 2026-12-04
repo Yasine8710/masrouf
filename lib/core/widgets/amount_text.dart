@@ -7,16 +7,16 @@ enum AmountKind { neutral, income, expense }
 
 /// A money amount in the current language. Income shows "+" in green,
 /// expense "-" in ink; a neutral amount below zero (e.g. safe to spend)
-/// turns red. [amount] is always the positive size for income and expense.
+/// turns red. [millimes] is the positive size for income and expense.
 class AmountText extends StatelessWidget {
   const AmountText(
-    this.amount, {
+    this.millimes, {
     super.key,
     this.kind = AmountKind.neutral,
     this.style,
   });
 
-  final num amount;
+  final int millimes;
   final AmountKind kind;
   final TextStyle? style;
 
@@ -25,11 +25,11 @@ class AmountText extends StatelessWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final money = MoneyColors.of(context);
     final (value, color) = switch (kind) {
-      AmountKind.income => (amount.abs(), money.income),
-      AmountKind.expense => (-amount.abs(), money.expense),
+      AmountKind.income => (millimes.abs(), money.income),
+      AmountKind.expense => (-millimes.abs(), money.expense),
       AmountKind.neutral => (
-        amount,
-        amount < 0 ? Theme.of(context).colorScheme.error : null,
+        millimes,
+        millimes < 0 ? Theme.of(context).colorScheme.error : null,
       ),
     };
     return Text(
