@@ -3,13 +3,33 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
+
+import 'package:intl/intl.dart';
+
 import 'features/dashboard/dashboard_screen.dart';
+import 'features/transactions/transaction_form_screen.dart';
+import 'features/transactions/transactions_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
 final routerProvider = Provider<GoRouter>(
   (ref) => GoRouter(
     routes: [
       GoRoute(path: '/', builder: (context, state) => const DashboardScreen()),
+      GoRoute(
+        path: '/transactions',
+        builder: (context, state) => const TransactionsScreen(),
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (context, state) => const TransactionFormScreen(),
+          ),
+          GoRoute(
+            path: ':id',
+            builder: (context, state) =>
+                TransactionFormScreen(id: state.pathParameters['id']),
+          ),
+        ],
+      ),
     ],
   ),
 );
@@ -42,6 +62,8 @@ class MasroufApp extends ConsumerWidget {
       localeResolutionCallback: resolveLocale,
       // Theme depends on the language (Arabic font), so build it per locale.
       builder: (context, child) {
+        // Dates use Western digits in Arabic too, like amounts.
+        DateFormat.useNativeDigitsByDefaultFor('ar', false);
         final l = Localizations.localeOf(context);
         final dark =
             MediaQuery.platformBrightnessOf(context) == Brightness.dark;

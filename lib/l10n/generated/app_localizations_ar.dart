@@ -41,4 +41,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get note => 'ملاحظة';
+
+  @override
+  String get transactions => 'المعاملات';
+
+  @override
+  String get addTransaction => 'معاملة جديدة';
+
+  @override
+  String get editTransaction => 'تعديل';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get yesterday => 'أمس';
+
+  @override
+  String get noTransactions => 'لا توجد معاملات هذا الشهر';
+
+  @override
+  String get amountInvalid => 'أدخل مبلغًا أكبر من 0 (3 أرقام عشرية كحد أقصى)';
+
+  @override
+  String get categoryRequired => 'اختر فئة';
+
+  @override
+  String get transactionDeleted => 'تم حذف المعاملة';
+
+  @override
+  String get previousMonth => 'الشهر السابق';
+
+  @override
+  String get nextMonth => 'الشهر التالي';
+
+  @override
+  String get catFood => 'طعام';
+
+  @override
+  String get catTransport => 'نقل';
+
+  @override
+  String get catHome => 'سكن';
+
+  @override
+  String get catBills => 'فواتير';
+
+  @override
+  String get catHealth => 'صحة';
+
+  @override
+  String get catShopping => 'مشتريات';
+
+  @override
+  String get catLeisure => 'ترفيه';
+
+  @override
+  String get catSalary => 'راتب';
+
+  @override
+  String get catScholarship => 'منحة';
+
+  @override
+  String get catGift => 'هدية';
+
+  @override
+  String get catOther => 'أخرى';
 }

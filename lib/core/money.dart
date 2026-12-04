@@ -1,11 +1,12 @@
 import 'package:intl/intl.dart';
 
-/// Formats a dinar amount for [languageCode] ('ar', 'fr', 'en').
-/// TND has 3 decimals (millimes); trailing zero millimes are dropped
-/// (12.500 -> 12.5, 12.000 -> 12). Western digits in every language: Arabic
-/// formats with ar_TN, which uses 0-9 like Tunisian receipts.
+/// Money is stored as integer millimes (1 TND = 1000 millimes), never floats.
+
+/// Formats [millimes] for [languageCode] ('ar', 'fr', 'en'). Up to 3
+/// decimals, trailing zeros dropped (12500 -> 12.5, 12000 -> 12). Western
+/// digits in every language: Arabic formats with ar_TN, which uses 0-9.
 String formatAmount(
-  num amount,
+  int millimes,
   String languageCode, {
   String currency = 'TND',
   bool signed = false,
@@ -18,7 +19,15 @@ String formatAmount(
   final f = NumberFormat.decimalPattern(locale)
     ..minimumFractionDigits = 0
     ..maximumFractionDigits = 3;
-  final sign = amount < 0 ? '-' : (signed && amount > 0 ? '+' : '');
+  final sign = millimes < 0 ? '-' : (signed && millimes > 0 ? '+' : '');
   final unit = languageCode == 'ar' && currency == 'TND' ? 'د.ت' : currency;
-  return '$sign${f.format(amount.abs())} $unit';
+  return '$sign${f.format(millimes.abs() / 1000)} $unit';
+}
+
+/// Parses what a person types ("12", "12.5", "12,500") into millimes.
+/// Null when it is not a plain amount or has more than 3 decimals.
+int? parseMillimes(String input) {
+  final m = RegExp(r'^\s*(\d{1,9})(?:[.,](\d{1,3}))?\s*$').firstMatch(input);
+  if (m == null) return null;
+  return int.parse(m[1]!) * 1000 + int.parse((m[2] ?? '').padRight(3, '0'));
 }

@@ -41,4 +41,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get note => 'Note';
+
+  @override
+  String get transactions => 'Transactions';
+
+  @override
+  String get addTransaction => 'New transaction';
+
+  @override
+  String get editTransaction => 'Edit';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get noTransactions => 'No transactions this month';
+
+  @override
+  String get amountInvalid => 'Enter an amount above 0 (3 decimals max)';
+
+  @override
+  String get categoryRequired => 'Choose a category';
+
+  @override
+  String get transactionDeleted => 'Transaction deleted';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get catFood => 'Food';
+
+  @override
+  String get catTransport => 'Transport';
+
+  @override
+  String get catHome => 'Housing';
+
+  @override
+  String get catBills => 'Bills';
+
+  @override
+  String get catHealth => 'Health';
+
+  @override
+  String get catShopping => 'Shopping';
+
+  @override
+  String get catLeisure => 'Leisure';
+
+  @override
+  String get catSalary => 'Salary';
+
+  @override
+  String get catScholarship => 'Scholarship';
+
+  @override
+  String get catGift => 'Gift';
+
+  @override
+  String get catOther => 'Other';
 }
