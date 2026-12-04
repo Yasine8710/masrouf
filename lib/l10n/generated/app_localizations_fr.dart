@@ -234,4 +234,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get syncDone => 'Tout est synchronisé';
+
+  @override
+  String get welcome => 'Bienvenue';
+
+  @override
+  String get currency => 'Devise';
+
+  @override
+  String get monthlyIncome => 'Revenu mensuel';
+
+  @override
+  String get payday => 'Jour de paie';
+
+  @override
+  String get starterBudget => 'Budget de départ';
+
+  @override
+  String get start => 'Commencer';
 }

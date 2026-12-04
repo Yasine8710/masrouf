@@ -233,4 +233,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncDone => 'All synced';
+
+  @override
+  String get welcome => 'Welcome';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
+  String get monthlyIncome => 'Monthly income';
+
+  @override
+  String get payday => 'Payday';
+
+  @override
+  String get starterBudget => 'Starter budget';
+
+  @override
+  String get start => 'Start';
 }

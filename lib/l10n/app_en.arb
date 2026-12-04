@@ -70,5 +70,11 @@
   "makeRecurring": "Make recurring",
   "syncLocalOnly": "Saved on this phone. Syncing starts once you sign in.",
   "syncPending": "Waiting to sync: {count}",
-  "syncDone": "All synced"
+  "syncDone": "All synced",
+  "welcome": "Welcome",
+  "currency": "Currency",
+  "monthlyIncome": "Monthly income",
+  "payday": "Payday",
+  "starterBudget": "Starter budget",
+  "start": "Start"
 }

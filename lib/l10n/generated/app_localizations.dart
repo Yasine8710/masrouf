@@ -525,6 +525,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tout est synchronisé'**
   String get syncDone;
+
+  /// No description provided for @welcome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue'**
+  String get welcome;
+
+  /// No description provided for @currency.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devise'**
+  String get currency;
+
+  /// No description provided for @monthlyIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenu mensuel'**
+  String get monthlyIncome;
+
+  /// No description provided for @payday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour de paie'**
+  String get payday;
+
+  /// No description provided for @starterBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget de départ'**
+  String get starterBudget;
+
+  /// No description provided for @start.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get start;
 }
 
 class _AppLocalizationsDelegate

@@ -106,5 +106,11 @@
       "count": {"type": "int"}
     }
   },
-  "syncDone": "Tout est synchronisé"
+  "syncDone": "Tout est synchronisé",
+  "welcome": "Bienvenue",
+  "currency": "Devise",
+  "monthlyIncome": "Revenu mensuel",
+  "payday": "Jour de paie",
+  "starterBudget": "Budget de départ",
+  "start": "Commencer"
 }

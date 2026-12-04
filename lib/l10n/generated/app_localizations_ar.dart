@@ -232,4 +232,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get syncDone => 'تمت مزامنة كل شيء';
+
+  @override
+  String get welcome => 'مرحبًا';
+
+  @override
+  String get currency => 'العملة';
+
+  @override
+  String get monthlyIncome => 'الدخل الشهري';
+
+  @override
+  String get payday => 'يوم الراتب';
+
+  @override
+  String get starterBudget => 'ميزانية البداية';
+
+  @override
+  String get start => 'ابدأ';
 }

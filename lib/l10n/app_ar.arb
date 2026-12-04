@@ -70,5 +70,11 @@
   "makeRecurring": "اجعله متكررا",
   "syncLocalOnly": "محفوظ على هذا الهاتف. تبدأ المزامنة بعد تسجيل الدخول.",
   "syncPending": "بانتظار المزامنة: {count}",
-  "syncDone": "تمت مزامنة كل شيء"
+  "syncDone": "تمت مزامنة كل شيء",
+  "welcome": "مرحبًا",
+  "currency": "العملة",
+  "monthlyIncome": "الدخل الشهري",
+  "payday": "يوم الراتب",
+  "starterBudget": "ميزانية البداية",
+  "start": "ابدأ"
 }
