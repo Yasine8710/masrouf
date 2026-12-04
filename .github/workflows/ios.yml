@@ -8,6 +8,9 @@ on:
     paths: ['ios/**', 'pubspec.yaml', 'pubspec.lock', '.github/workflows/ios.yml']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
@@ -26,9 +29,29 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter build ios --release --no-codesign
 
-  testflight:
-    # By hand only: Actions > iOS build > Run workflow, on main.
+  testflight-secrets:
+    # By hand only: Actions > iOS build > Run workflow, on main. Secrets can't be read in a job `if`, so this job checks them.
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        env:
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$ASC_ISSUER_ID" ] && [ -n "$ASC_KEY_ID" ] && [ -n "$ASC_PRIVATE_KEY" ] && [ -n "$APPLE_TEAM_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::TestFlight skipped: Apple secrets not set (docs/ios-builds.md)."
+          fi
+
+  testflight:
+    needs: testflight-secrets
+    if: needs.testflight-secrets.outputs.ready == 'true'
     runs-on: macos-latest
     timeout-minutes: 45
     env:
