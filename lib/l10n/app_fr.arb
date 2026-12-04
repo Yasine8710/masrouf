@@ -72,5 +72,22 @@
   "noBudgetSet": "Aucun budget pour ce mois. Définir des limites",
   "spendingByCategory": "Dépenses par catégorie",
   "latestTransactions": "Dernières transactions",
-  "seeAll": "Tout voir"
+  "seeAll": "Tout voir",
+  "envelopes": "Enveloppes",
+  "addEnvelope": "Nouvelle enveloppe",
+  "editEnvelope": "Modifier l'enveloppe",
+  "noEnvelopes": "Répartissez votre liquide en enveloppes : courses, transport, sorties.",
+  "envelopeLeftOf": "{left} restants sur {total}",
+  "@envelopeLeftOf": {
+    "placeholders": {
+      "left": {"type": "String"},
+      "total": {"type": "String"}
+    }
+  },
+  "envelopeName": "Nom",
+  "envelopeNameHint": "Courses, transport, sorties…",
+  "envelopeNameRequired": "Donnez-lui un nom",
+  "envelopeCash": "Liquide dedans",
+  "paidFrom": "Payé avec",
+  "paidByCard": "Carte ou banque"
 }
