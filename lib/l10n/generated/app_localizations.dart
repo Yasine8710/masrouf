@@ -525,6 +525,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tout est synchronisé'**
   String get syncDone;
+
+  /// No description provided for @logIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get logIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get signUp;
+
+  /// No description provided for @signOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get signOut;
+
+  /// No description provided for @yourName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre prénom'**
+  String get yourName;
+
+  /// No description provided for @yourNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre prénom'**
+  String get yourNameRequired;
+
+  /// No description provided for @email.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail'**
+  String get email;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez un e-mail valide'**
+  String get emailInvalid;
+
+  /// No description provided for @password.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get password;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre mot de passe'**
+  String get passwordRequired;
+
+  /// No description provided for @passwordRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'8 caractères minimum, avec des lettres et des chiffres'**
+  String get passwordRule;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de compte ? Créer un compte'**
+  String get noAccount;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà un compte ? Se connecter'**
+  String get haveAccount;
+
+  /// No description provided for @loginFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail ou mot de passe incorrect'**
+  String get loginFailed;
+
+  /// No description provided for @signUpFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de créer le compte. Cet e-mail est peut-être déjà utilisé.'**
+  String get signUpFailed;
+
+  /// No description provided for @checkEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous.'**
+  String get checkEmail;
 }
 
 class _AppLocalizationsDelegate

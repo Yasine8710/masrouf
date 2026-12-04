@@ -233,4 +233,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncDone => 'All synced';
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get signUp => 'Sign up';
+
+  @override
+  String get signOut => 'Log out';
+
+  @override
+  String get yourName => 'Your name';
+
+  @override
+  String get yourNameRequired => 'Enter your name';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get emailInvalid => 'Enter a valid email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordRequired => 'Enter your password';
+
+  @override
+  String get passwordRule => 'At least 8 characters, with letters and digits';
+
+  @override
+  String get noAccount => 'No account? Sign up';
+
+  @override
+  String get haveAccount => 'Have an account? Log in';
+
+  @override
+  String get loginFailed => 'Wrong email or password';
+
+  @override
+  String get signUpFailed =>
+      'Couldn\'t create the account. This email may already be in use.';
+
+  @override
+  String get checkEmail =>
+      'Confirm your account with the link we emailed you, then log in.';
 }

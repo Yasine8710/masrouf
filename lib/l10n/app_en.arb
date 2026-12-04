@@ -70,5 +70,20 @@
   "makeRecurring": "Make recurring",
   "syncLocalOnly": "Saved on this phone. Syncing starts once you sign in.",
   "syncPending": "Waiting to sync: {count}",
-  "syncDone": "All synced"
+  "syncDone": "All synced",
+  "logIn": "Log in",
+  "signUp": "Sign up",
+  "signOut": "Log out",
+  "yourName": "Your name",
+  "yourNameRequired": "Enter your name",
+  "email": "Email",
+  "emailInvalid": "Enter a valid email",
+  "password": "Password",
+  "passwordRequired": "Enter your password",
+  "passwordRule": "At least 8 characters, with letters and digits",
+  "noAccount": "No account? Sign up",
+  "haveAccount": "Have an account? Log in",
+  "loginFailed": "Wrong email or password",
+  "signUpFailed": "Couldn't create the account. This email may already be in use.",
+  "checkEmail": "Confirm your account with the link we emailed you, then log in."
 }
