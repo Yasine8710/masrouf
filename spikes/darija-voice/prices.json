@@ -1,0 +1,14 @@
+{
+  "_note": "USD list prices used for 'cost per entry' in the report. Speech-to-text prices change: check each provider's pricing page before quoting the numbers, and update checked_on.",
+  "checked_on": null,
+  "stt_per_minute_usd": {
+    "google": 0.016,
+    "azure": 0.0167,
+    "openai": 0.006
+  },
+  "llm_per_mtok_usd": {
+    "claude-opus-5-5": { "input": 4.0, "output": 20.0 },
+    "claude-sonnet-5-5": { "input": 2.0, "output": 10.0 },
+    "claude-haiku-5-5": { "input": 0.1, "output": 0.5 }
+  }
+}
