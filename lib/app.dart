@@ -2,10 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/supabase.dart';
 import 'core/theme/app_theme.dart';
 
 import 'package:intl/intl.dart';
 
+import 'features/auth/auth.dart';
+import 'features/auth/login_screen.dart';
 import 'features/budgets/budgets_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
 import 'features/envelopes/envelopes_screen.dart';
@@ -16,9 +19,23 @@ import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
-final routerProvider = Provider<GoRouter>(
-  (ref) => GoRouter(
+final routerProvider = Provider<GoRouter>((ref) {
+  final authOn = ref.read(authApiProvider).enabled;
+  // Re-runs the redirect on sign in and sign out without rebuilding the router.
+  final user = ValueNotifier(ref.read(userIdProvider));
+  ref.listen(userIdProvider, (_, next) => user.value = next);
+  ref.onDispose(user.dispose);
+  return GoRouter(
+    refreshListenable: user,
+    redirect: (context, state) {
+      // Still loading the saved session: stay put rather than flash login.
+      if (!authOn || user.value.isLoading) return null;
+      final atLogin = state.matchedLocation == '/login';
+      if (user.value.value == null) return atLogin ? null : '/login';
+      return atLogin ? '/' : null;
+    },
     routes: [
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(path: '/', builder: (context, state) => const DashboardScreen()),
       GoRoute(
         path: '/budgets',
@@ -54,8 +71,8 @@ final routerProvider = Provider<GoRouter>(
         ],
       ),
     ],
-  ),
-);
+  );
+});
 
 /// The phone's language if we have it, else French.
 Locale resolveLocale(Locale? device, Iterable<Locale> supported) =>

@@ -54,6 +54,20 @@ class FakeServer implements RemoteSync {
       c.data == null ? rows.remove(key) : rows[key] = c.data!;
     }
   }
+
+  @override
+  Future<List<PendingChange>> pull() async {
+    if (down) throw const SocketException('offline');
+    return [
+      for (final e in rows.entries)
+        PendingChange(
+          e.key.split('/').first,
+          e.key.split('/').last,
+          e.value,
+          0,
+        ),
+    ];
+  }
 }
 
 void main() {
@@ -118,7 +132,7 @@ void main() {
             id: 'rent',
             isIncome: false,
             millimes: 450000,
-            category: 'home',
+            category: 'rent',
             day: 5,
             note: 'Rent',
           ),
@@ -135,7 +149,10 @@ void main() {
     db = await LocalDb.openAt(path, factory: databaseFactoryFfi);
     c = containerWith(db);
     final txs = await c.read(transactionsProvider.future);
-    expect(txs.map((t) => t.id).toSet(), {'t1', 'recurring-rent-202612'});
+    expect(txs.map((t) => t.id).toSet(), {
+      't1',
+      idFor('recurring/rent/202612'),
+    });
     final t1 = txs.firstWhere((t) => t.id == 't1');
     expect(
       [t1.millimes, t1.category, t1.date, t1.note, t1.envelope],
@@ -234,4 +251,39 @@ void main() {
     );
     await tester.runAsync(db!.close);
   });
+
+  test(
+    'an empty phone downloads the account, then signing out clears it',
+    () async {
+      final server = FakeServer()
+        ..rows['transactions/t9'] = {
+          'id': 't9',
+          'isIncome': false,
+          'millimes': 4000,
+          'category': 'food',
+          'date': '2026-12-01',
+          'note': '',
+        };
+      final db = await LocalDb.openAt(
+        inMemoryDatabasePath,
+        factory: databaseFactoryFfi,
+      );
+      final c = containerWith(db, remote: server);
+      await c.read(syncProvider.future);
+      expect((await c.read(transactionsProvider.future)).single.id, 't9');
+      expect((await c.read(syncProvider.future)).pending, 0);
+
+      // Let the syncs started by the stores reloading finish first.
+
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+
+      await db.clear();
+
+      expect(await db.isEmpty(), isTrue);
+
+      c.dispose();
+
+      await db.close();
+    },
+  );
 }

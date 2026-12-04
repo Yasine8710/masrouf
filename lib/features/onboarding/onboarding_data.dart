@@ -43,15 +43,16 @@ class OnboardingData {
 }
 
 /// Percent of the spendable amount per expense category; sums to 100.
+/// Keys are the database's default categories (expenseCategories).
 const _split = {
   'food': 35,
-  'home': 20,
+  'rent': 20,
   'transport': 15,
   'bills': 12,
   'health': 5,
-  'shopping': 5,
-  'leisure': 5,
-  'other': 3,
+  'clothes': 5,
+  'going_out': 5,
+  'other_expense': 3,
 };
 
 /// Suggested limits: 80% of income split by category, 20% left to save.

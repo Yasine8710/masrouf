@@ -25,17 +25,6 @@
   "transactionDeleted": "Transaction supprimée",
   "previousMonth": "Mois précédent",
   "nextMonth": "Mois suivant",
-  "catFood": "Alimentation",
-  "catTransport": "Transport",
-  "catHome": "Logement",
-  "catBills": "Factures",
-  "catHealth": "Santé",
-  "catShopping": "Achats",
-  "catLeisure": "Loisirs",
-  "catSalary": "Salaire",
-  "catScholarship": "Bourse",
-  "catGift": "Cadeau",
-  "catOther": "Autre",
   "recurring": "Récurrents",
   "addRecurring": "Nouveau récurrent",
   "dayOfMonth": "Jour du mois",
@@ -80,8 +69,12 @@
   "envelopeLeftOf": "{left} restants sur {total}",
   "@envelopeLeftOf": {
     "placeholders": {
-      "left": {"type": "String"},
-      "total": {"type": "String"}
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
     }
   },
   "envelopeName": "Nom",
@@ -93,7 +86,9 @@
   "billDueTomorrow": "{name} à payer demain",
   "@billDueTomorrow": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "billRemindersChannel": "Rappels de factures",
@@ -103,10 +98,53 @@
   "syncPending": "En attente de synchronisation : {count}",
   "@syncPending": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "syncDone": "Tout est synchronisé",
+  "catFood": "Alimentation",
+  "catCoffee": "Café",
+  "catTransport": "Transport",
+  "catLouageTaxi": "Louage et taxi",
+  "catFuel": "Carburant",
+  "catRent": "Loyer",
+  "catBills": "Factures STEG et SONEDE",
+  "catPhoneRecharge": "Recharge téléphone",
+  "catInternet": "Internet",
+  "catFamily": "Famille",
+  "catGoingOut": "Sorties",
+  "catHealth": "Santé et pharmacie",
+  "catEducation": "Études",
+  "catClothes": "Vêtements",
+  "catOccasions": "Fêtes et occasions",
+  "catOtherExpense": "Autres dépenses",
+  "catSalary": "Salaire",
+  "catFreelance": "Freelance",
+  "catFamilySupport": "Aide familiale",
+  "catOtherIncome": "Autres revenus",
+  "logIn": "Se connecter",
+  "signUp": "Créer un compte",
+  "signOut": "Se déconnecter",
+  "yourName": "Votre prénom",
+  "yourNameRequired": "Entrez votre prénom",
+  "email": "E-mail",
+  "emailInvalid": "Entrez un e-mail valide",
+  "password": "Mot de passe",
+  "passwordRequired": "Entrez votre mot de passe",
+  "passwordRule": "8 caractères minimum, avec des lettres et des chiffres",
+  "noAccount": "Pas de compte ? Créer un compte",
+  "haveAccount": "Déjà un compte ? Se connecter",
+  "loginFailed": "E-mail ou mot de passe incorrect",
+  "signUpFailed": "Impossible de créer le compte. Cet e-mail est peut-être déjà utilisé.",
+  "checkEmail": "Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous.",
+  "catHome": "Logement",
+  "catShopping": "Achats",
+  "catLeisure": "Loisirs",
+  "catScholarship": "Bourse",
+  "catGift": "Cadeau",
+  "catOther": "Autre",
   "welcome": "Bienvenue",
   "currency": "Devise",
   "monthlyIncome": "Revenu mensuel",

@@ -1,0 +1,5 @@
+node_modules/
+.env
+# Voice recordings are personal data: share them privately, never commit them.
+recordings/
+results/

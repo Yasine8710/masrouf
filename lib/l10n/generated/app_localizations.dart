@@ -232,72 +232,6 @@ abstract class AppLocalizations {
   /// **'Mois suivant'**
   String get nextMonth;
 
-  /// No description provided for @catFood.
-  ///
-  /// In fr, this message translates to:
-  /// **'Alimentation'**
-  String get catFood;
-
-  /// No description provided for @catTransport.
-  ///
-  /// In fr, this message translates to:
-  /// **'Transport'**
-  String get catTransport;
-
-  /// No description provided for @catHome.
-  ///
-  /// In fr, this message translates to:
-  /// **'Logement'**
-  String get catHome;
-
-  /// No description provided for @catBills.
-  ///
-  /// In fr, this message translates to:
-  /// **'Factures'**
-  String get catBills;
-
-  /// No description provided for @catHealth.
-  ///
-  /// In fr, this message translates to:
-  /// **'Santé'**
-  String get catHealth;
-
-  /// No description provided for @catShopping.
-  ///
-  /// In fr, this message translates to:
-  /// **'Achats'**
-  String get catShopping;
-
-  /// No description provided for @catLeisure.
-  ///
-  /// In fr, this message translates to:
-  /// **'Loisirs'**
-  String get catLeisure;
-
-  /// No description provided for @catSalary.
-  ///
-  /// In fr, this message translates to:
-  /// **'Salaire'**
-  String get catSalary;
-
-  /// No description provided for @catScholarship.
-  ///
-  /// In fr, this message translates to:
-  /// **'Bourse'**
-  String get catScholarship;
-
-  /// No description provided for @catGift.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cadeau'**
-  String get catGift;
-
-  /// No description provided for @catOther.
-  ///
-  /// In fr, this message translates to:
-  /// **'Autre'**
-  String get catOther;
-
   /// No description provided for @recurring.
   ///
   /// In fr, this message translates to:
@@ -525,6 +459,252 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tout est synchronisé'**
   String get syncDone;
+
+  /// No description provided for @catFood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alimentation'**
+  String get catFood;
+
+  /// No description provided for @catCoffee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Café'**
+  String get catCoffee;
+
+  /// No description provided for @catTransport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transport'**
+  String get catTransport;
+
+  /// No description provided for @catLouageTaxi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Louage et taxi'**
+  String get catLouageTaxi;
+
+  /// No description provided for @catFuel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carburant'**
+  String get catFuel;
+
+  /// No description provided for @catRent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Loyer'**
+  String get catRent;
+
+  /// No description provided for @catBills.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures STEG et SONEDE'**
+  String get catBills;
+
+  /// No description provided for @catPhoneRecharge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recharge téléphone'**
+  String get catPhoneRecharge;
+
+  /// No description provided for @catInternet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Internet'**
+  String get catInternet;
+
+  /// No description provided for @catFamily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Famille'**
+  String get catFamily;
+
+  /// No description provided for @catGoingOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sorties'**
+  String get catGoingOut;
+
+  /// No description provided for @catHealth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Santé et pharmacie'**
+  String get catHealth;
+
+  /// No description provided for @catEducation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Études'**
+  String get catEducation;
+
+  /// No description provided for @catClothes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vêtements'**
+  String get catClothes;
+
+  /// No description provided for @catOccasions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fêtes et occasions'**
+  String get catOccasions;
+
+  /// No description provided for @catOtherExpense.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres dépenses'**
+  String get catOtherExpense;
+
+  /// No description provided for @catSalary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salaire'**
+  String get catSalary;
+
+  /// No description provided for @catFreelance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Freelance'**
+  String get catFreelance;
+
+  /// No description provided for @catFamilySupport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide familiale'**
+  String get catFamilySupport;
+
+  /// No description provided for @catOtherIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres revenus'**
+  String get catOtherIncome;
+
+  /// No description provided for @logIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get logIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get signUp;
+
+  /// No description provided for @signOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get signOut;
+
+  /// No description provided for @yourName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre prénom'**
+  String get yourName;
+
+  /// No description provided for @yourNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre prénom'**
+  String get yourNameRequired;
+
+  /// No description provided for @email.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail'**
+  String get email;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez un e-mail valide'**
+  String get emailInvalid;
+
+  /// No description provided for @password.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get password;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre mot de passe'**
+  String get passwordRequired;
+
+  /// No description provided for @passwordRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'8 caractères minimum, avec des lettres et des chiffres'**
+  String get passwordRule;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de compte ? Créer un compte'**
+  String get noAccount;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà un compte ? Se connecter'**
+  String get haveAccount;
+
+  /// No description provided for @loginFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail ou mot de passe incorrect'**
+  String get loginFailed;
+
+  /// No description provided for @signUpFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de créer le compte. Cet e-mail est peut-être déjà utilisé.'**
+  String get signUpFailed;
+
+  /// No description provided for @checkEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous.'**
+  String get checkEmail;
+
+  /// No description provided for @catHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Logement'**
+  String get catHome;
+
+  /// No description provided for @catShopping.
+  ///
+  /// In fr, this message translates to:
+  /// **'Achats'**
+  String get catShopping;
+
+  /// No description provided for @catLeisure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Loisirs'**
+  String get catLeisure;
+
+  /// No description provided for @catScholarship.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bourse'**
+  String get catScholarship;
+
+  /// No description provided for @catGift.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cadeau'**
+  String get catGift;
+
+  /// No description provided for @catOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get catOther;
 
   /// No description provided for @welcome.
   ///

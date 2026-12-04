@@ -76,39 +76,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextMonth => 'Next month';
 
   @override
-  String get catFood => 'Food';
-
-  @override
-  String get catTransport => 'Transport';
-
-  @override
-  String get catHome => 'Housing';
-
-  @override
-  String get catBills => 'Bills';
-
-  @override
-  String get catHealth => 'Health';
-
-  @override
-  String get catShopping => 'Shopping';
-
-  @override
-  String get catLeisure => 'Leisure';
-
-  @override
-  String get catSalary => 'Salary';
-
-  @override
-  String get catScholarship => 'Scholarship';
-
-  @override
-  String get catGift => 'Gift';
-
-  @override
-  String get catOther => 'Other';
-
-  @override
   String get recurring => 'Recurring';
 
   @override
@@ -233,6 +200,131 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncDone => 'All synced';
+
+  @override
+  String get catFood => 'Food';
+
+  @override
+  String get catCoffee => 'Coffee';
+
+  @override
+  String get catTransport => 'Transport';
+
+  @override
+  String get catLouageTaxi => 'Louage and taxi';
+
+  @override
+  String get catFuel => 'Fuel';
+
+  @override
+  String get catRent => 'Rent';
+
+  @override
+  String get catBills => 'Bills (STEG, SONEDE)';
+
+  @override
+  String get catPhoneRecharge => 'Phone top-up';
+
+  @override
+  String get catInternet => 'Internet';
+
+  @override
+  String get catFamily => 'Family';
+
+  @override
+  String get catGoingOut => 'Going out';
+
+  @override
+  String get catHealth => 'Health';
+
+  @override
+  String get catEducation => 'Education';
+
+  @override
+  String get catClothes => 'Clothes';
+
+  @override
+  String get catOccasions => 'Occasions and Eid';
+
+  @override
+  String get catOtherExpense => 'Other expenses';
+
+  @override
+  String get catSalary => 'Salary';
+
+  @override
+  String get catFreelance => 'Freelance';
+
+  @override
+  String get catFamilySupport => 'Family support';
+
+  @override
+  String get catOtherIncome => 'Other income';
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get signUp => 'Sign up';
+
+  @override
+  String get signOut => 'Log out';
+
+  @override
+  String get yourName => 'Your name';
+
+  @override
+  String get yourNameRequired => 'Enter your name';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get emailInvalid => 'Enter a valid email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordRequired => 'Enter your password';
+
+  @override
+  String get passwordRule => 'At least 8 characters, with letters and digits';
+
+  @override
+  String get noAccount => 'No account? Sign up';
+
+  @override
+  String get haveAccount => 'Have an account? Log in';
+
+  @override
+  String get loginFailed => 'Wrong email or password';
+
+  @override
+  String get signUpFailed =>
+      'Couldn\'t create the account. This email may already be in use.';
+
+  @override
+  String get checkEmail =>
+      'Confirm your account with the link we emailed you, then log in.';
+
+  @override
+  String get catHome => 'Housing';
+
+  @override
+  String get catShopping => 'Shopping';
+
+  @override
+  String get catLeisure => 'Leisure';
+
+  @override
+  String get catScholarship => 'Scholarship';
+
+  @override
+  String get catGift => 'Gift';
+
+  @override
+  String get catOther => 'Other';
 
   @override
   String get welcome => 'Welcome';
