@@ -128,3 +128,36 @@ Rules the database enforces: custom names are unique per user (ignoring case and
 spaces); a category with transactions can't be deleted (hide it) or switch
 between income and expense; an expense must use an expense category and income
 an income category; at most 200 categories per user.
+
+## Edge Functions
+
+Deno functions in `functions/`, one folder each, with shared code in `functions/_shared/`.
+They always talk to the database **as the calling user** (the app's access token),
+so row level security applies. API keys (Claude, speech-to-text) are Supabase
+secrets and never reach the app.
+
+```bash
+cp supabase/.env.example supabase/.env      # fill in ANTHROPIC_API_KEY
+supabase functions serve --env-file supabase/.env
+deno test supabase/functions                 # unit tests (run from the repo root)
+supabase secrets set --env-file supabase/.env && supabase functions deploy   # hosted project
+```
+
+### `ai-chat`: assistant grounded on the user's data (#13)
+
+```
+POST /functions/v1/ai-chat
+Authorization: Bearer <user access token>
+{ "messages": [{ "role": "user", "content": "9adech sraft 3al 9ahwa had echhar?" }], "today": "2026-12-04" }
+
+200 { "reply": "..." }
+400 bad_request | 401 unauthorized | 429 rate_limited | 502 ai_unavailable | 503 ai_busy   ->  { "error", "message" }
+```
+
+The app keeps the conversation and sends it each time (the last 20 messages
+are used). `message` in an error is safe to show to the user.
+
+- **What the LLM sees:** only the result of `ai_financial_summary()`: this and last month's totals (overall and per category), this month's budgets, recurring rules and the 30 most recent transactions. No names, emails or ids.
+- **Rules in the prompt:** answer only from that data and say so when the answer isn't there; no investment advice; reply in the user's language; short answers.
+- **Rate limit:** `ai_limits` table (chat: 20 per hour, 60 per day per user). Change the numbers there, no deploy needed. Each request is logged in `ai_usage` with its token counts.
+- **Model:** `claude-opus-5-5` (override with the `ANTHROPIC_MODEL` secret), low effort, server-side fallback if a safety classifier declines, prompt caching for follow-up questions.
