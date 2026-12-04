@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/local_db.dart';
+
 import '../transactions/transaction.dart';
 import '../transactions/transactions_store.dart';
 
@@ -7,8 +9,8 @@ import '../transactions/transactions_store.dart';
 /// month (first day, local) -> category key -> limit.
 typedef Budgets = Map<DateTime, Map<String, int>>;
 
-// shortcut: kept in memory, lost on restart; switch build/setLimit/copy to
-// Supabase once the schema (#3) and auth (#4) land. The API stays the same.
+// Saved on the phone first (#19), one row per month and category; the sync
+// pushes it to the server, which keeps one budget per (category, month).
 final budgetsProvider = AsyncNotifierProvider<BudgetsStore, Budgets>(
   BudgetsStore.new,
 );
@@ -17,7 +19,29 @@ DateTime _monthKey(DateTime d) => DateTime(d.year, d.month);
 
 class BudgetsStore extends AsyncNotifier<Budgets> {
   @override
-  Future<Budgets> build() async => const {};
+  Future<Budgets> build() async {
+    final rows = await ref.read(localDbProvider)?.load(_kind) ?? const [];
+    final budgets = <DateTime, Map<String, int>>{};
+    for (final j in rows) {
+      final month = DateTime.parse(j['month']! as String);
+      (budgets[month] ??= {})[j['category']! as String] = j['millimes']! as int;
+    }
+    return budgets;
+  }
+
+  static const _kind = 'budgets';
+
+  /// Writes one limit to the phone's database; null removes it.
+  Future<void> _store(DateTime month, String category, int? millimes) async {
+    final db = ref.read(localDbProvider);
+    final id = '${dateOnly(month)}|$category';
+    if (millimes == null) return db?.remove(_kind, id);
+    await db?.put(_kind, id, {
+      'month': dateOnly(month),
+      'category': category,
+      'millimes': millimes,
+    });
+  }
 
   /// Sets the [category] limit for [month]; null or 0 removes it.
   Future<void> setLimit(DateTime month, String category, int? millimes) async {
@@ -26,8 +50,10 @@ class BudgetsStore extends AsyncNotifier<Budgets> {
     final limits = {...?state.value?[key]};
     if (millimes == null || millimes <= 0) {
       limits.remove(category);
+      await _store(key, category, null);
     } else {
       limits[category] = millimes;
+      await _store(key, category, millimes);
     }
     state = AsyncData({...?state.value, key: limits});
   }
@@ -39,6 +65,10 @@ class BudgetsStore extends AsyncNotifier<Budgets> {
     final key = _monthKey(month);
     final previous = state.value?[DateTime(key.year, key.month - 1)] ?? {};
     if (previous.isEmpty) return false;
+    final current = state.value?[key] ?? const {};
+    for (final e in previous.entries) {
+      if (!current.containsKey(e.key)) await _store(key, e.key, e.value);
+    }
     state = AsyncData({
       ...?state.value,
       key: {...previous, ...?state.value?[key]},

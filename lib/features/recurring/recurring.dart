@@ -28,6 +28,26 @@ class Recurring {
 
   bool isDoneIn(DateTime month) => done.contains(monthKey(month));
 
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'isIncome': isIncome,
+    'millimes': millimes,
+    'category': category,
+    'day': day,
+    'note': note,
+    'done': done.toList()..sort(),
+  };
+
+  factory Recurring.fromJson(Map<String, Object?> j) => Recurring(
+    id: j['id']! as String,
+    isIncome: j['isIncome']! as bool,
+    millimes: j['millimes']! as int,
+    category: j['category']! as String,
+    day: j['day']! as int,
+    note: j['note'] as String? ?? '',
+    done: {...(j['done'] as List? ?? const []).cast<int>()},
+  );
+
   Recurring markDone(DateTime month) => Recurring(
     id: id,
     isIncome: isIncome,

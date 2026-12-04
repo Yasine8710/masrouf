@@ -67,5 +67,8 @@
   "billDueTomorrow": "{name} due tomorrow",
   "billRemindersChannel": "Bill reminders",
   "suggestedRecurring": "Comes back every month?",
-  "makeRecurring": "Make recurring"
+  "makeRecurring": "Make recurring",
+  "syncLocalOnly": "Saved on this phone. Syncing starts once you sign in.",
+  "syncPending": "Waiting to sync: {count}",
+  "syncDone": "All synced"
 }

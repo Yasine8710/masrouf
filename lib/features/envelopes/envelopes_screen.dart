@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ids.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/amount_text.dart';
@@ -23,8 +24,7 @@ class EnvelopesScreen extends ConsumerWidget {
     if (result.delete) return store.delete(e!.id);
     await store.save(
       Envelope(
-        // shortcut: local id; the database assigns ids after #3.
-        id: e?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
+        id: e?.id ?? newId(),
         name: result.name,
         millimes: result.millimes,
       ),

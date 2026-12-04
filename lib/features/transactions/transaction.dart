@@ -23,4 +23,29 @@ class Transaction {
 
   /// +millimes for income, -millimes for expense.
   int get signed => isIncome ? millimes : -millimes;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'isIncome': isIncome,
+    'millimes': millimes,
+    'category': category,
+    'date': dateOnly(date),
+    'note': note,
+    'envelope': envelope,
+  };
+
+  factory Transaction.fromJson(Map<String, Object?> j) => Transaction(
+    id: j['id']! as String,
+    isIncome: j['isIncome']! as bool,
+    millimes: j['millimes']! as int,
+    category: j['category']! as String,
+    date: DateTime.parse(j['date']! as String),
+    note: j['note'] as String? ?? '',
+    envelope: j['envelope'] as String?,
+  );
 }
+
+/// "2026-12-04": a calendar day with no time or zone.
+String dateOnly(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-'
+    '${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';

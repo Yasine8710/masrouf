@@ -222,4 +222,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get makeRecurring => 'Rendre récurrent';
+
+  @override
+  String get syncLocalOnly =>
+      'Enregistré sur ce téléphone. La synchronisation démarre une fois connecté.';
+
+  @override
+  String syncPending(int count) {
+    return 'En attente de synchronisation : $count';
+  }
+
+  @override
+  String get syncDone => 'Tout est synchronisé';
 }

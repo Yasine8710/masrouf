@@ -221,4 +221,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get makeRecurring => 'Make recurring';
+
+  @override
+  String get syncLocalOnly =>
+      'Saved on this phone. Syncing starts once you sign in.';
+
+  @override
+  String syncPending(int count) {
+    return 'Waiting to sync: $count';
+  }
+
+  @override
+  String get syncDone => 'All synced';
 }
