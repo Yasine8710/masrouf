@@ -1,0 +1,110 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Masrouf",
+  "@appTitle": {
+    "description": "App name, not translated"
+  },
+  "income": "Revenu",
+  "expense": "Dépense",
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "delete": "Supprimer",
+  "undo": "Annuler",
+  "amount": "Montant",
+  "category": "Catégorie",
+  "date": "Date",
+  "note": "Note",
+  "transactions": "Transactions",
+  "addTransaction": "Nouvelle transaction",
+  "editTransaction": "Modifier",
+  "today": "Aujourd'hui",
+  "yesterday": "Hier",
+  "noTransactions": "Aucune transaction ce mois-ci",
+  "amountInvalid": "Entrez un montant supérieur à 0 (3 décimales max)",
+  "categoryRequired": "Choisissez une catégorie",
+  "transactionDeleted": "Transaction supprimée",
+  "previousMonth": "Mois précédent",
+  "nextMonth": "Mois suivant",
+  "catFood": "Alimentation",
+  "catTransport": "Transport",
+  "catHome": "Logement",
+  "catBills": "Factures",
+  "catHealth": "Santé",
+  "catShopping": "Achats",
+  "catLeisure": "Loisirs",
+  "catSalary": "Salaire",
+  "catScholarship": "Bourse",
+  "catGift": "Cadeau",
+  "catOther": "Autre",
+  "recurring": "Récurrents",
+  "addRecurring": "Nouveau récurrent",
+  "dayOfMonth": "Jour du mois",
+  "recurringDay": "Le {day}",
+  "@recurringDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "noRecurring": "Aucun revenu ni facture récurrent",
+  "confirm": "Confirmer",
+  "confirmed": "Confirmé",
+  "upcomingBills": "Factures restantes ce mois",
+  "budgets": "Budgets",
+  "budgetLimit": "Plafond mensuel",
+  "noBudget": "Pas de plafond",
+  "copyLastMonth": "Copier le mois dernier",
+  "nothingToCopy": "Aucun budget le mois dernier",
+  "budgetSpentOf": "{spent} sur {limit}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "safeToSpendToday": "Disponible aujourd'hui",
+  "spentThisMonth": "Dépensé ce mois-ci",
+  "noBudgetSet": "Aucun budget pour ce mois. Définir des limites",
+  "spendingByCategory": "Dépenses par catégorie",
+  "latestTransactions": "Dernières transactions",
+  "seeAll": "Tout voir",
+  "envelopes": "Enveloppes",
+  "addEnvelope": "Nouvelle enveloppe",
+  "editEnvelope": "Modifier l'enveloppe",
+  "noEnvelopes": "Répartissez votre liquide en enveloppes : courses, transport, sorties.",
+  "envelopeLeftOf": "{left} restants sur {total}",
+  "@envelopeLeftOf": {
+    "placeholders": {
+      "left": {"type": "String"},
+      "total": {"type": "String"}
+    }
+  },
+  "envelopeName": "Nom",
+  "envelopeNameHint": "Courses, transport, sorties…",
+  "envelopeNameRequired": "Donnez-lui un nom",
+  "envelopeCash": "Liquide dedans",
+  "paidFrom": "Payé avec",
+  "paidByCard": "Carte ou banque",
+  "billDueTomorrow": "{name} à payer demain",
+  "@billDueTomorrow": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "billRemindersChannel": "Rappels de factures",
+  "suggestedRecurring": "Ça revient chaque mois ?",
+  "makeRecurring": "Rendre récurrent",
+  "syncLocalOnly": "Enregistré sur ce téléphone. La synchronisation démarre une fois connecté.",
+  "syncPending": "En attente de synchronisation : {count}",
+  "@syncPending": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "syncDone": "Tout est synchronisé"
+}
