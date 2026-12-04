@@ -1,0 +1,236 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Masrouf';
+
+  @override
+  String get income => 'Income';
+
+  @override
+  String get expense => 'Expense';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get transactions => 'Transactions';
+
+  @override
+  String get addTransaction => 'New transaction';
+
+  @override
+  String get editTransaction => 'Edit';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get noTransactions => 'No transactions this month';
+
+  @override
+  String get amountInvalid => 'Enter an amount above 0 (3 decimals max)';
+
+  @override
+  String get categoryRequired => 'Choose a category';
+
+  @override
+  String get transactionDeleted => 'Transaction deleted';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get catFood => 'Food';
+
+  @override
+  String get catTransport => 'Transport';
+
+  @override
+  String get catHome => 'Housing';
+
+  @override
+  String get catBills => 'Bills';
+
+  @override
+  String get catHealth => 'Health';
+
+  @override
+  String get catShopping => 'Shopping';
+
+  @override
+  String get catLeisure => 'Leisure';
+
+  @override
+  String get catSalary => 'Salary';
+
+  @override
+  String get catScholarship => 'Scholarship';
+
+  @override
+  String get catGift => 'Gift';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String get recurring => 'Recurring';
+
+  @override
+  String get addRecurring => 'New recurring';
+
+  @override
+  String get dayOfMonth => 'Day of month';
+
+  @override
+  String recurringDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get noRecurring => 'No recurring income or bills';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get confirmed => 'Confirmed';
+
+  @override
+  String get upcomingBills => 'Bills still due this month';
+
+  @override
+  String get budgets => 'Budgets';
+
+  @override
+  String get budgetLimit => 'Monthly limit';
+
+  @override
+  String get noBudget => 'No limit';
+
+  @override
+  String get copyLastMonth => 'Copy last month';
+
+  @override
+  String get nothingToCopy => 'No budgets last month';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String get safeToSpendToday => 'Safe to spend today';
+
+  @override
+  String get spentThisMonth => 'Spent this month';
+
+  @override
+  String get noBudgetSet => 'No budget this month. Set limits';
+
+  @override
+  String get spendingByCategory => 'Spending by category';
+
+  @override
+  String get latestTransactions => 'Latest transactions';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get envelopes => 'Envelopes';
+
+  @override
+  String get addEnvelope => 'New envelope';
+
+  @override
+  String get editEnvelope => 'Edit envelope';
+
+  @override
+  String get noEnvelopes =>
+      'Split your cash into envelopes: food, transport, going out.';
+
+  @override
+  String envelopeLeftOf(String left, String total) {
+    return '$left left of $total';
+  }
+
+  @override
+  String get envelopeName => 'Name';
+
+  @override
+  String get envelopeNameHint => 'Food, transport, going out…';
+
+  @override
+  String get envelopeNameRequired => 'Give it a name';
+
+  @override
+  String get envelopeCash => 'Cash in it';
+
+  @override
+  String get paidFrom => 'Paid from';
+
+  @override
+  String get paidByCard => 'Card or bank';
+
+  @override
+  String billDueTomorrow(String name) {
+    return '$name due tomorrow';
+  }
+
+  @override
+  String get billRemindersChannel => 'Bill reminders';
+
+  @override
+  String get suggestedRecurring => 'Comes back every month?';
+
+  @override
+  String get makeRecurring => 'Make recurring';
+
+  @override
+  String get syncLocalOnly =>
+      'Saved on this phone. Syncing starts once you sign in.';
+
+  @override
+  String syncPending(int count) {
+    return 'Waiting to sync: $count';
+  }
+
+  @override
+  String get syncDone => 'All synced';
+}
