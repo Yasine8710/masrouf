@@ -162,5 +162,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "wrapped": "Récap du mois",
+  "share": "Partager",
+  "wrappedTopCategory": "Catégorie principale",
+  "wrappedBiggest": "Plus grosse dépense",
+  "wrappedSaved": "Épargne du mois",
+  "wrappedQuietDays": "Jours sans dépense",
+  "wrappedEntries": "Opérations notées"
 }

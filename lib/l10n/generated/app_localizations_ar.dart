@@ -359,4 +359,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String petStreak(int days) {
     return 'أيام متتالية: $days';
   }
+
+  @override
+  String get wrapped => 'حصيلة الشهر';
+
+  @override
+  String get share => 'مشاركة';
+
+  @override
+  String get wrappedTopCategory => 'أكبر فئة';
+
+  @override
+  String get wrappedBiggest => 'أكبر مصروف';
+
+  @override
+  String get wrappedSaved => 'الادخار هذا الشهر';
+
+  @override
+  String get wrappedQuietDays => 'أيام بلا مصاريف';
+
+  @override
+  String get wrappedEntries => 'المعاملات المسجلة';
 }

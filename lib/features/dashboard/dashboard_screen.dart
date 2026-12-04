@@ -77,6 +77,11 @@ class DashboardScreen extends ConsumerWidget {
         title: Text(l.appTitle),
         actions: [
           IconButton(
+            tooltip: l.wrapped,
+            icon: const Icon(Icons.auto_awesome_outlined),
+            onPressed: () => context.push('/wrapped'),
+          ),
+          IconButton(
             tooltip: l.pet,
             icon: const Icon(Icons.pets_outlined),
             onPressed: () => context.push('/pet'),
