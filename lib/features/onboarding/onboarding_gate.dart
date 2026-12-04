@@ -7,6 +7,7 @@ import '../../app.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../sms/share_listener.dart';
 import 'onboarding_data.dart';
 import 'onboarding_screen.dart';
 
@@ -38,7 +39,9 @@ class _OnboardingGateState extends State<OnboardingGate> {
   @override
   Widget build(BuildContext context) {
     final data = _data;
-    if (data != null) return MasroufApp(locale: Locale(data.language));
+    if (data != null) {
+      return ShareListener(child: MasroufApp(locale: Locale(data.language)));
+    }
     return MaterialApp(
       locale: _locale,
       supportedLocales: AppLocalizations.supportedLocales,
