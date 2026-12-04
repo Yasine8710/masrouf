@@ -343,4 +343,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get start => 'Start';
+
+  @override
+  String get pet => 'Companion';
+
+  @override
+  String get petHealthy => 'Healthy: on budget';
+
+  @override
+  String get petWorried => 'Worried: spending fast';
+
+  @override
+  String get petSick => 'Sick: over budget';
+
+  @override
+  String petStreak(int days) {
+    return 'Days in a row: $days';
+  }
 }

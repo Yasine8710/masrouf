@@ -106,5 +106,10 @@
   "monthlyIncome": "Monthly income",
   "payday": "Payday",
   "starterBudget": "Starter budget",
-  "start": "Start"
+  "start": "Start",
+  "pet": "Companion",
+  "petHealthy": "Healthy: on budget",
+  "petWorried": "Worried: spending fast",
+  "petSick": "Sick: over budget",
+  "petStreak": "Days in a row: {days}"
 }

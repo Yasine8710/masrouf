@@ -345,4 +345,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get start => 'Commencer';
+
+  @override
+  String get pet => 'Compagnon';
+
+  @override
+  String get petHealthy => 'En forme : budget respecté';
+
+  @override
+  String get petWorried => 'Inquiet : vous dépensez vite';
+
+  @override
+  String get petSick => 'Malade : budget dépassé';
+
+  @override
+  String petStreak(int days) {
+    return 'Jours de suite : $days';
+  }
 }
