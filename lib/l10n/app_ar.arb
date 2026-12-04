@@ -1,0 +1,14 @@
+{
+  "@@locale": "ar",
+  "appTitle": "مصروف",
+  "income": "دخل",
+  "expense": "مصروف",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "delete": "حذف",
+  "undo": "تراجع",
+  "amount": "المبلغ",
+  "category": "الفئة",
+  "date": "التاريخ",
+  "note": "ملاحظة"
+}

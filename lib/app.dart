@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/theme/app_theme.dart';
 import 'features/dashboard/dashboard_screen.dart';
+import 'l10n/generated/app_localizations.dart';
 
 final routerProvider = Provider<GoRouter>(
   (ref) => GoRouter(
@@ -12,13 +14,42 @@ final routerProvider = Provider<GoRouter>(
   ),
 );
 
+/// The phone's language if we have it, else French.
+Locale resolveLocale(Locale? device, Iterable<Locale> supported) =>
+    supported.firstWhere(
+      (l) => l.languageCode == device?.languageCode,
+      orElse: () => const Locale('fr'),
+    );
+
 class MasroufApp extends ConsumerWidget {
-  const MasroufApp({super.key});
+  const MasroufApp({super.key, this.locale});
+
+  /// Forces a language (tests, a future in-app setting). Null = the phone's.
+  final Locale? locale;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
-      title: 'Masrouf',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      locale: locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      // material_ui's own delegates: the generated list still points at the
+      // SDK copies, which the material_ui MaterialApp does not look up.
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      localeResolutionCallback: resolveLocale,
+      // Theme depends on the language (Arabic font), so build it per locale.
+      builder: (context, child) {
+        final l = Localizations.localeOf(context);
+        final dark =
+            MediaQuery.platformBrightnessOf(context) == Brightness.dark;
+        return Theme(
+          data: dark ? AppTheme.dark(l) : AppTheme.light(l),
+          child: child!,
+        );
+      },
       routerConfig: ref.watch(routerProvider),
     );
   }
