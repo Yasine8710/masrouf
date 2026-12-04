@@ -63,7 +63,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: 'new',
-            builder: (context, state) => const TransactionFormScreen(),
+            builder: (context, state) =>
+                TransactionFormScreen(note: state.extra as String?),
           ),
           GoRoute(
             path: ':id',

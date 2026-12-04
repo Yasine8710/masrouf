@@ -14,9 +14,12 @@ import 'transactions_store.dart';
 
 /// Add a transaction, or edit/delete the one with [id].
 class TransactionFormScreen extends ConsumerStatefulWidget {
-  const TransactionFormScreen({super.key, this.id});
+  const TransactionFormScreen({super.key, this.id, this.note});
 
   final String? id;
+
+  /// Prefills the note of a new transaction (text shared to the app).
+  final String? note;
 
   @override
   ConsumerState<TransactionFormScreen> createState() => _FormState();
@@ -41,6 +44,7 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
     for (final t in list) {
       if (t.id == widget.id) _editing = t;
     }
+    _note.text = widget.note ?? '';
     final t = _editing;
     if (t != null) {
       _isIncome = t.isIncome;
