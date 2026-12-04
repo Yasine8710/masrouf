@@ -13,7 +13,10 @@ declare
   lang text;
 begin
   -- display_name from our own sign-up form; full_name / name from Google.
-  name := nullif(btrim(coalesce(meta ->> 'display_name', meta ->> 'full_name', meta ->> 'name', '')), '');
+  -- A blank value doesn't count, so "  " can't hide Google's full_name.
+  name := coalesce(nullif(btrim(meta ->> 'display_name'), ''),
+                   nullif(btrim(meta ->> 'full_name'), ''),
+                   nullif(btrim(meta ->> 'name'), ''));
   lang := lower(left(coalesce(meta ->> 'locale', ''), 2));
   if lang not in ('ar', 'fr', 'en') then
     lang := 'ar';
