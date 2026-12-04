@@ -11,7 +11,7 @@ const rent = Recurring(
   id: 'rent',
   isIncome: false,
   millimes: 450000,
-  category: 'home',
+  category: 'rent',
   day: 31,
 );
 const internet = Recurring(
@@ -62,7 +62,7 @@ void main() {
     expect(txs, hasLength(1));
     expect(txs.single.isIncome, isFalse);
     expect(txs.single.millimes, 450000);
-    expect(txs.single.category, 'home');
+    expect(txs.single.category, 'rent');
     expect(txs.single.date, DateTime(2026, 2, 28));
     expect(c.read(recurringProvider).value!.single.isDoneIn(feb), isTrue);
   });
@@ -81,13 +81,13 @@ void main() {
     await tester.enterText(find.byType(TextFormField).first, '450');
     await tester.tap(find.text('Category'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Housing').last);
+    await tester.tap(find.text('Rent').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
     final now = DateTime.now();
-    expect(find.text('Housing'), findsOneWidget);
+    expect(find.text('Rent'), findsOneWidget);
     expect(find.text('Day ${now.day}'), findsOneWidget);
     expect(find.text('-450 TND'), findsNWidgets(2)); // row + still due total
 

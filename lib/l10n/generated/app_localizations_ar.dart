@@ -76,39 +76,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nextMonth => 'الشهر التالي';
 
   @override
-  String get catFood => 'طعام';
-
-  @override
-  String get catTransport => 'نقل';
-
-  @override
-  String get catHome => 'سكن';
-
-  @override
-  String get catBills => 'فواتير';
-
-  @override
-  String get catHealth => 'صحة';
-
-  @override
-  String get catShopping => 'مشتريات';
-
-  @override
-  String get catLeisure => 'ترفيه';
-
-  @override
-  String get catSalary => 'راتب';
-
-  @override
-  String get catScholarship => 'منحة';
-
-  @override
-  String get catGift => 'هدية';
-
-  @override
-  String get catOther => 'أخرى';
-
-  @override
   String get recurring => 'المتكررة';
 
   @override
@@ -232,4 +199,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get syncDone => 'تمت مزامنة كل شيء';
+
+  @override
+  String get catFood => 'ماكلة';
+
+  @override
+  String get catCoffee => 'قهوة';
+
+  @override
+  String get catTransport => 'نقل';
+
+  @override
+  String get catLouageTaxi => 'لواج وتاكسي';
+
+  @override
+  String get catFuel => 'بنزين';
+
+  @override
+  String get catRent => 'كراء';
+
+  @override
+  String get catBills => 'فواتير الستاغ والصوناد';
+
+  @override
+  String get catPhoneRecharge => 'شحن التليفون';
+
+  @override
+  String get catInternet => 'أنترنات';
+
+  @override
+  String get catFamily => 'العايلة';
+
+  @override
+  String get catGoingOut => 'خرجات';
+
+  @override
+  String get catHealth => 'صحة ودواء';
+
+  @override
+  String get catEducation => 'قراية';
+
+  @override
+  String get catClothes => 'حوايج';
+
+  @override
+  String get catOccasions => 'مناسبات وأعياد';
+
+  @override
+  String get catOtherExpense => 'مصاريف أخرى';
+
+  @override
+  String get catSalary => 'شهرية';
+
+  @override
+  String get catFreelance => 'خدمة حرة';
+
+  @override
+  String get catFamilySupport => 'مصروف من العايلة';
+
+  @override
+  String get catOtherIncome => 'مداخيل أخرى';
 }

@@ -125,10 +125,10 @@ void main() {
           ),
         );
     await tester.pumpAndSettle();
-    expect(find.text('Bills'), findsNothing);
+    expect(find.text('Bills (STEG, SONEDE)'), findsNothing);
 
     await tester.tap(find.byTooltip('Previous month'));
     await tester.pumpAndSettle();
-    expect(find.text('Bills'), findsOneWidget);
+    expect(find.text('Bills (STEG, SONEDE)'), findsOneWidget);
   });
 }

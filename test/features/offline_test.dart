@@ -118,7 +118,7 @@ void main() {
             id: 'rent',
             isIncome: false,
             millimes: 450000,
-            category: 'home',
+            category: 'rent',
             day: 5,
             note: 'Rent',
           ),
@@ -135,7 +135,10 @@ void main() {
     db = await LocalDb.openAt(path, factory: databaseFactoryFfi);
     c = containerWith(db);
     final txs = await c.read(transactionsProvider.future);
-    expect(txs.map((t) => t.id).toSet(), {'t1', 'recurring-rent-202612'});
+    expect(txs.map((t) => t.id).toSet(), {
+      't1',
+      idFor('recurring/rent/202612'),
+    });
     final t1 = txs.firstWhere((t) => t.id == 't1');
     expect(
       [t1.millimes, t1.category, t1.date, t1.note, t1.envelope],
