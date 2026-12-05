@@ -18,4 +18,4 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
 
 Third-party parts keep their own licenses: the Tajawal font in assets/fonts is
-under the SIL Open Font License 1.1, and packages from pub.dev under theirs.
+under the SIL Open Font License 1.1 (assets/fonts/OFL.txt), and packages from pub.dev under theirs.
