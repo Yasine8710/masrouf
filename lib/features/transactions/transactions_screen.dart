@@ -3,12 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/sheet.dart';
+
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/amount_text.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../receipt/receipt_scan.dart';
-import 'categories.dart';
 import 'transaction.dart';
+import 'transaction_row.dart';
 import 'transactions_store.dart';
 
 /// One month of transactions, grouped by day, newest first.
@@ -46,35 +47,37 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
         onPressed: () => context.push('/transactions/new'),
         child: const Icon(Icons.add),
       ),
-      body: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              IconButton(
-                tooltip: l.previousMonth,
-                icon: const Icon(Icons.chevron_left),
-                onPressed: () => _shift(-1),
-              ),
-              Text(
-                DateFormat.yMMMM(lang).format(_month),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              IconButton(
-                tooltip: l.nextMonth,
-                icon: const Icon(Icons.chevron_right),
-                onPressed: () => _shift(1),
-              ),
-            ],
-          ),
-          Expanded(
-            child: all.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('$e')),
-              data: (list) => _DayList(inMonth(list, _month)),
+      body: Sheet(
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  tooltip: l.previousMonth,
+                  icon: const Icon(Icons.chevron_left),
+                  onPressed: () => _shift(-1),
+                ),
+                Text(
+                  DateFormat.yMMMM(lang).format(_month),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                IconButton(
+                  tooltip: l.nextMonth,
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: () => _shift(1),
+                ),
+              ],
             ),
-          ),
-        ],
+            Expanded(
+              child: all.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (e, _) => Center(child: Text('$e')),
+                data: (list) => _DayList(inMonth(list, _month)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -122,17 +125,7 @@ class _DayList extends StatelessWidget {
           ),
         );
       }
-      rows.add(
-        ListTile(
-          title: Text(categoryLabel(l, t.category)),
-          subtitle: t.note.isEmpty ? null : Text(t.note),
-          trailing: AmountText(
-            t.millimes,
-            kind: t.isIncome ? AmountKind.income : AmountKind.expense,
-          ),
-          onTap: () => context.push('/transactions/${t.id}'),
-        ),
-      );
+      rows.add(TransactionRow(t));
     }
     return ListView(
       padding: const EdgeInsets.only(bottom: 88), // clear of the FAB

@@ -6,21 +6,16 @@ import 'package:masrouf/app.dart';
 import 'package:masrouf/features/transactions/transaction.dart';
 import 'package:masrouf/features/transactions/transactions_store.dart';
 
+import 'form_helpers.dart';
+
 Future<ProviderContainer> openList(WidgetTester tester) async {
   await tester.pumpWidget(
     const ProviderScope(child: MasroufApp(locale: Locale('en'))),
   );
   await tester.pumpAndSettle();
-  GoRouter.of(tester.element(find.byType(Scaffold))).go('/transactions');
+  GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/transactions');
   await tester.pumpAndSettle();
-  return ProviderScope.containerOf(tester.element(find.byType(Scaffold)));
-}
-
-Future<void> pickCategory(WidgetTester tester, String label) async {
-  await tester.tap(find.text('Category'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(label).last);
-  await tester.pumpAndSettle();
+  return ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
 }
 
 DateTime get today {
@@ -35,9 +30,9 @@ void main() {
 
     await tester.tap(find.byTooltip('New transaction'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextFormField).first, '12,5');
+    await typeAmount(tester, '12,5');
     await pickCategory(tester, 'Food');
-    await tester.enterText(find.byType(TextFormField).last, 'lablabi');
+    await tester.enterText(find.byType(TextField).first, 'lablabi');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
@@ -51,7 +46,7 @@ void main() {
     await openList(tester);
     await tester.tap(find.byTooltip('New transaction'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextFormField).first, '0');
+    await typeAmount(tester, '0');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(
@@ -68,7 +63,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Income'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextFormField).first, '1500');
+    await typeAmount(tester, '1500');
     await pickCategory(tester, 'Salary');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
@@ -93,7 +88,7 @@ void main() {
     await tester.tap(find.text('Transport'));
     await tester.pumpAndSettle();
     expect(find.text('Edit'), findsOneWidget);
-    await tester.enterText(find.byType(TextFormField).first, '4.25');
+    await typeAmount(tester, '4.25');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(find.text('-4.25 TND'), findsOneWidget);

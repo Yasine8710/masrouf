@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/supabase.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/pill_nav.dart';
 
 import 'package:intl/intl.dart';
 
@@ -13,6 +15,7 @@ import 'features/budgets/budgets_screen.dart';
 import 'features/dashboard/afford_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
 import 'features/envelopes/envelopes_screen.dart';
+import 'features/more/more_screen.dart';
 import 'features/pet/pet_screen.dart';
 import 'features/recurring/recurring_form_screen.dart';
 import 'features/recurring/recurring_screen.dart';
@@ -25,6 +28,8 @@ import 'features/transactions/transactions_screen.dart';
 import 'features/wrapped/wrapped_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
+final _root = GlobalKey<NavigatorState>();
+
 final routerProvider = Provider<GoRouter>((ref) {
   final authOn = ref.read(authApiProvider).enabled;
   // Re-runs the redirect on sign in and sign out without rebuilding the router.
@@ -32,6 +37,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen(userIdProvider, (_, next) => user.value = next);
   ref.onDispose(user.dispose);
   return GoRouter(
+    navigatorKey: _root,
     refreshListenable: user,
     redirect: (context, state) {
       // Still loading the saved session: stay put rather than flash login.
@@ -42,7 +48,66 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
-      GoRoute(path: '/', builder: (context, state) => const DashboardScreen()),
+      // The four tabs. Everything else opens full screen over them.
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => PillNavShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                builder: (context, state) => const DashboardScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/transactions',
+                builder: (context, state) => const TransactionsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: _root,
+                    builder: (context, state) => TransactionFormScreen(
+                      note: switch (state.extra) {
+                        final String s => s,
+                        _ => null,
+                      },
+                      prefill: switch (state.extra) {
+                        final ParsedSms p => p,
+                        _ => null,
+                      },
+                    ),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    parentNavigatorKey: _root,
+                    builder: (context, state) =>
+                        TransactionFormScreen(id: state.pathParameters['id']),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/budgets',
+                builder: (context, state) => const BudgetsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/more',
+                builder: (context, state) => const MoreScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
       GoRoute(path: '/pet', builder: (context, state) => const PetScreen()),
       GoRoute(
         path: '/afford',
@@ -55,10 +120,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/student',
         builder: (context, state) => const StudentScreen(),
-      ),
-      GoRoute(
-        path: '/budgets',
-        builder: (context, state) => const BudgetsScreen(),
       ),
       GoRoute(
         path: '/shared',
@@ -74,30 +135,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/envelopes',
         builder: (context, state) => const EnvelopesScreen(),
-      ),
-      GoRoute(
-        path: '/transactions',
-        builder: (context, state) => const TransactionsScreen(),
-        routes: [
-          GoRoute(
-            path: 'new',
-            builder: (context, state) => TransactionFormScreen(
-              note: switch (state.extra) {
-                final String s => s,
-                _ => null,
-              },
-              prefill: switch (state.extra) {
-                final ParsedSms p => p,
-                _ => null,
-              },
-            ),
-          ),
-          GoRoute(
-            path: ':id',
-            builder: (context, state) =>
-                TransactionFormScreen(id: state.pathParameters['id']),
-          ),
-        ],
       ),
       GoRoute(
         path: '/recurring',
@@ -147,9 +184,18 @@ class MasroufApp extends ConsumerWidget {
         final l = Localizations.localeOf(context);
         final dark =
             MediaQuery.platformBrightnessOf(context) == Brightness.dark;
-        return Theme(
-          data: dark ? AppTheme.dark(l) : AppTheme.light(l),
-          child: child!,
+        // Light status icons on the plum header; nav bar icons on the sheet.
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.light.copyWith(
+            systemNavigationBarColor: Colors.transparent,
+            systemNavigationBarIconBrightness: dark
+                ? Brightness.light
+                : Brightness.dark,
+          ),
+          child: Theme(
+            data: dark ? AppTheme.dark(l) : AppTheme.light(l),
+            child: child!,
+          ),
         );
       },
       routerConfig: ref.watch(routerProvider),

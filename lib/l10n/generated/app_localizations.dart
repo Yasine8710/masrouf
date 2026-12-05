@@ -1017,6 +1017,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{from} doit {amount} à {to}'**
   String owesTo(String from, String to, String amount);
+
+  /// No description provided for @navHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get navHome;
+
+  /// No description provided for @navMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus'**
+  String get navMore;
+
+  /// No description provided for @monthSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois'**
+  String get monthSection;
+
+  /// No description provided for @tools.
+  ///
+  /// In fr, this message translates to:
+  /// **'Outils'**
+  String get tools;
+
+  /// No description provided for @qaAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get qaAdd;
+
+  /// No description provided for @qaScan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner'**
+  String get qaScan;
+
+  /// No description provided for @qaAfford.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je peux ?'**
+  String get qaAfford;
+
+  /// No description provided for @daysLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days, plural, =1{1 jour restant} other{{days} jours restants}}'**
+  String daysLeft(int days);
+
+  /// No description provided for @yourCash.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre liquide'**
+  String get yourCash;
+
+  /// No description provided for @noBudgetShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de budget'**
+  String get noBudgetShort;
+
+  /// No description provided for @billsDue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures à venir : {amount}'**
+  String billsDue(String amount);
 }
 
 class _AppLocalizationsDelegate

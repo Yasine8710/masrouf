@@ -3,6 +3,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../core/widgets/sheet.dart';
+
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/money.dart';
@@ -81,40 +84,42 @@ class _WrappedScreenState extends ConsumerState<WrappedScreen> {
             ),
         ],
       ),
-      body: w.entries == 0
-          ? Center(child: Text(l.noTransactions))
-          : PageView.builder(
-              itemCount: pages.length,
-              onPageChanged: (i) => _page = i,
-              itemBuilder: (context, i) => RepaintBoundary(
-                key: _boundaries.putIfAbsent(i, GlobalKey.new),
-                child: ColoredBox(
-                  color: theme.colorScheme.surface,
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          pages[i].$1,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.titleLarge,
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        Text(
-                          pages[i].$2,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.displaySmall,
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
-                        Text(l.appTitle, textAlign: TextAlign.center),
-                      ],
+      body: Sheet(
+        child: w.entries == 0
+            ? Center(child: Text(l.noTransactions))
+            : PageView.builder(
+                itemCount: pages.length,
+                onPageChanged: (i) => _page = i,
+                itemBuilder: (context, i) => RepaintBoundary(
+                  key: _boundaries.putIfAbsent(i, GlobalKey.new),
+                  child: ColoredBox(
+                    color: theme.colorScheme.surface,
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            pages[i].$1,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.titleLarge,
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          Text(
+                            pages[i].$2,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.displaySmall,
+                          ),
+                          const SizedBox(height: AppSpacing.lg),
+                          Text(l.appTitle, textAlign: TextAlign.center),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
+      ),
     );
   }
 }

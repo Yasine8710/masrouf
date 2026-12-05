@@ -195,7 +195,9 @@ void main() {
       const ProviderScope(child: MasroufApp(locale: Locale('en'))),
     );
     await tester.pumpAndSettle();
-    final c = ProviderScope.containerOf(tester.element(find.byType(Scaffold)));
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    );
     final now = DateTime.now();
     final store = c.read(transactionsProvider.notifier);
     await store.save(

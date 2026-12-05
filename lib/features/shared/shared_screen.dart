@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/icon_well.dart';
+import '../../core/widgets/sheet.dart';
+
 import '../../core/ids.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
@@ -34,23 +37,26 @@ class SharedScreen extends ConsumerWidget {
         onPressed: () => _add(context, ref),
         child: const Icon(Icons.add),
       ),
-      body: budgets.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Text(l.noSharedBudgets, textAlign: TextAlign.center),
+      body: Sheet(
+        child: budgets.isEmpty
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Text(l.noSharedBudgets, textAlign: TextAlign.center),
+                ),
+              )
+            : ListView(
+                children: [
+                  for (final b in budgets)
+                    ListTile(
+                      leading: const IconWell(Icons.group_outlined),
+                      title: Text(b.name),
+                      subtitle: Text(b.members.join(', ')),
+                      onTap: () => context.push('/shared/${b.id}'),
+                    ),
+                ],
               ),
-            )
-          : ListView(
-              children: [
-                for (final b in budgets)
-                  ListTile(
-                    title: Text(b.name),
-                    subtitle: Text(b.members.join(', ')),
-                    onTap: () => context.push('/shared/${b.id}'),
-                  ),
-              ],
-            ),
+      ),
     );
   }
 }
@@ -107,26 +113,28 @@ class SharedBudgetScreen extends ConsumerWidget {
         },
         child: const Icon(Icons.add),
       ),
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 88), // clear of the FAB
-        children: [
-          ListTile(title: Text(l.whoOwesWhom, style: text.titleMedium)),
-          if (transfers.isEmpty) ListTile(title: Text(l.allSettled)),
-          for (final t in transfers)
-            ListTile(
-              leading: const Icon(Icons.arrow_forward),
-              title: Text(
-                l.owesTo(t.from, t.to, formatAmount(t.millimes, lang)),
+      body: Sheet(
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: 88), // clear of the FAB
+          children: [
+            ListTile(title: Text(l.whoOwesWhom, style: text.titleMedium)),
+            if (transfers.isEmpty) ListTile(title: Text(l.allSettled)),
+            for (final t in transfers)
+              ListTile(
+                leading: const Icon(Icons.arrow_forward),
+                title: Text(
+                  l.owesTo(t.from, t.to, formatAmount(t.millimes, lang)),
+                ),
               ),
-            ),
-          const Divider(),
-          for (final e in b.expenses)
-            ListTile(
-              title: Text(e.note.isEmpty ? l.amount : e.note),
-              subtitle: Text('${l.paidBy}: ${e.paidBy}'),
-              trailing: Text(formatAmount(e.millimes, lang)),
-            ),
-        ],
+            const Divider(),
+            for (final e in b.expenses)
+              ListTile(
+                title: Text(e.note.isEmpty ? l.amount : e.note),
+                subtitle: Text('${l.paidBy}: ${e.paidBy}'),
+                trailing: Text(formatAmount(e.millimes, lang)),
+              ),
+          ],
+        ),
       ),
     );
   }

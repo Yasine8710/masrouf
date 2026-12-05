@@ -509,4 +509,47 @@ class AppLocalizationsAr extends AppLocalizations {
   String owesTo(String from, String to, String amount) {
     return '$from يدين لـ$to بـ$amount';
   }
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navMore => 'المزيد';
+
+  @override
+  String get monthSection => 'هالشهر';
+
+  @override
+  String get tools => 'أدوات';
+
+  @override
+  String get qaAdd => 'زيد';
+
+  @override
+  String get qaScan => 'سكاني';
+
+  @override
+  String get qaAfford => 'نجم؟';
+
+  @override
+  String daysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days أيام باقين',
+      one: 'نهار واحد باقي',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yourCash => 'الكاش متاعك';
+
+  @override
+  String get noBudgetShort => 'ما فماش ميزانية';
+
+  @override
+  String billsDue(String amount) {
+    return 'فواتير جاية: $amount';
+  }
 }

@@ -72,7 +72,7 @@ void main() {
       const ProviderScope(child: MasroufApp(locale: Locale('en'))),
     );
     await tester.pumpAndSettle();
-    GoRouter.of(tester.element(find.byType(Scaffold))).go('/recurring');
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/recurring');
     await tester.pumpAndSettle();
     expect(find.text('No recurring income or bills'), findsOneWidget);
 
@@ -97,7 +97,9 @@ void main() {
     expect(find.byIcon(Icons.check), findsOneWidget);
     expect(find.text('0 TND'), findsOneWidget); // nothing left due
 
-    final c = ProviderScope.containerOf(tester.element(find.byType(Scaffold)));
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    );
     final tx = c.read(transactionsProvider).value!.single;
     expect(tx.millimes, 450000);
     expect(tx.date, DateTime(now.year, now.month, now.day));

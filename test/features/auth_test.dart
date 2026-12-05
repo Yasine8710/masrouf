@@ -81,6 +81,10 @@ void main() {
   });
 
   testWidgets('signed out goes to login; log in, then log out', (tester) async {
+    // A phone-sized screen, so the whole More list fits.
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
     await pump(tester);
     expect(find.byType(LoginScreen), findsOneWidget);
 
@@ -98,7 +102,8 @@ void main() {
     await tap(tester, find.widgetWithText(FilledButton, 'Log in'));
     expect(find.byType(DashboardScreen), findsOneWidget);
 
-    await tap(tester, find.byTooltip('Log out'));
+    await tap(tester, find.text('More'));
+    await tap(tester, find.text('Log out'));
     expect(find.byType(LoginScreen), findsOneWidget);
   });
 

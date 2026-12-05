@@ -1,13 +1,15 @@
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
-/// White surfaces, black actions, hairline cards, the platform font.
-/// Core components are the Material ones styled here: FilledButton (main
-/// action), OutlinedButton, TextButton, TextField, Card, SegmentedButton.
+/// Every screen: plum header (the scaffold ground, app bar on it in white)
+/// and a white sheet with rounded top corners for the content ([Sheet]).
+/// Plum filled buttons, magenta for the active tab and the main card,
+/// Archivo / Tajawal.
 abstract final class AppTheme {
   static ThemeData light(Locale locale) => _build(locale, Brightness.light);
 
@@ -17,36 +19,42 @@ abstract final class AppTheme {
     final dark = b == Brightness.dark;
     final ink = dark ? AppColors.darkInk : AppColors.ink;
     final paper = dark ? AppColors.darkPaper : AppColors.paper;
-    final ground = dark ? AppColors.darkGround : AppColors.paper;
+    final header = dark ? AppColors.darkPlum : AppColors.plum;
     final sunken = dark ? AppColors.darkSunken : AppColors.sunken;
     final muted = dark ? AppColors.darkMuted : AppColors.muted;
     final rule = dark ? AppColors.darkRule : AppColors.rule;
     final control = dark ? AppColors.darkControl : AppColors.control;
-    final onInk = dark ? AppColors.ink : AppColors.paper;
     final error = dark ? AppColors.darkError : AppColors.error;
+    // Main actions: plum on white; in dark mode the sheet is plum-black, so
+    // the action turns light.
+    final action = dark ? AppColors.darkInk : AppColors.plum;
+    final onAction = dark ? AppColors.plum : AppColors.onPlum;
+    final magenta = dark ? AppColors.magenta : AppColors.magentaText;
 
     final cs = ColorScheme(
       brightness: b,
-      primary: ink,
-      onPrimary: onInk,
+      primary: action,
+      onPrimary: onAction,
       primaryContainer: sunken,
       onPrimaryContainer: ink,
-      secondary: ink,
-      onSecondary: onInk,
+      secondary: AppColors.violet,
+      onSecondary: AppColors.onPlum,
+      tertiary: magenta,
+      onTertiary: AppColors.onPlum,
       error: error,
-      onError: onInk,
+      onError: AppColors.onPlum,
       surface: paper,
       onSurface: ink,
       onSurfaceVariant: muted,
       surfaceContainerHighest: sunken,
       surfaceContainerHigh: sunken,
-      surfaceContainer: ground,
-      surfaceContainerLow: ground,
+      surfaceContainer: paper,
+      surfaceContainerLow: paper,
       surfaceContainerLowest: paper,
       outline: control,
       outlineVariant: rule,
-      inverseSurface: ink,
-      onInverseSurface: onInk,
+      inverseSurface: header,
+      onInverseSurface: AppColors.onPlum,
     );
 
     // Component themes take these styles as-is, so merge onto the platform
@@ -67,19 +75,24 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: b,
       colorScheme: cs,
-      scaffoldBackgroundColor: ground,
+      // The plum shows above the sheet: that is the header.
+      scaffoldBackgroundColor: header,
       fontFamily: AppTypography.familyFor(locale),
       textTheme: text,
       extensions: [dark ? MoneyColors.dark : MoneyColors.light],
       dividerTheme: DividerThemeData(color: rule, thickness: 1, space: 1),
       appBarTheme: AppBarTheme(
-        backgroundColor: ground,
-        foregroundColor: ink,
+        backgroundColor: header,
+        foregroundColor: AppColors.onPlum,
         elevation: 0,
-        scrolledUnderElevation: 0.5,
+        scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
-        titleTextStyle: text.titleLarge,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        toolbarHeight: 64,
+        titleTextStyle: text.headlineSmall?.copyWith(color: AppColors.onPlum),
+        iconTheme: const IconThemeData(color: AppColors.onPlum),
+        actionsIconTheme: const IconThemeData(color: AppColors.onPlum),
       ),
       cardTheme: CardThemeData(
         color: paper,
@@ -91,14 +104,22 @@ abstract final class AppTheme {
           side: BorderSide(color: rule),
         ),
       ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: action,
+        foregroundColor: onAction,
+        elevation: 3,
+        highlightElevation: 6,
+        extendedTextStyle: text.labelLarge,
+        shape: const StadiumBorder(),
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
-          backgroundColor: ink,
-          foregroundColor: onInk,
+          backgroundColor: action,
+          foregroundColor: onAction,
           disabledBackgroundColor: sunken,
           disabledForegroundColor: muted,
-          shape: shape,
+          shape: const StadiumBorder(),
           textStyle: text.labelLarge,
         ),
       ),
@@ -106,37 +127,47 @@ abstract final class AppTheme {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
           foregroundColor: ink,
-          shape: shape,
+          shape: const StadiumBorder(),
           side: BorderSide(color: rule),
           textStyle: text.labelLarge,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: ink,
-          textStyle: text.labelLarge,
+          foregroundColor: muted,
+          textStyle: text.labelMedium,
         ),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
           foregroundColor: muted,
-          selectedBackgroundColor: ink,
-          selectedForegroundColor: onInk,
+          selectedBackgroundColor: action,
+          selectedForegroundColor: onAction,
           side: BorderSide(color: rule),
-          shape: shape,
+          shape: const StadiumBorder(),
           textStyle: text.labelMedium,
           minimumSize: const Size(0, 44),
         ),
       ),
+      chipTheme: ChipThemeData(
+        backgroundColor: sunken,
+        side: BorderSide.none,
+        shape: const StadiumBorder(),
+        labelStyle: text.labelMedium?.copyWith(color: ink),
+      ),
+      listTileTheme: ListTileThemeData(
+        iconColor: ink,
+        subtitleTextStyle: text.bodySmall?.copyWith(color: muted, fontSize: 13),
+      ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: ink,
+        color: magenta,
         linearTrackColor: sunken,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: ink,
-        contentTextStyle: text.bodyMedium?.copyWith(color: onInk),
-        actionTextColor: onInk,
+        backgroundColor: header,
+        contentTextStyle: text.bodyMedium?.copyWith(color: AppColors.onPlum),
+        actionTextColor: AppColors.mint,
         shape: shape,
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -145,17 +176,29 @@ abstract final class AppTheme {
         showDragHandle: true,
         dragHandleColor: rule,
       ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: paper,
+        surfaceTintColor: Colors.transparent,
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: paper,
+        surfaceTintColor: Colors.transparent,
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: paper,
+        surfaceTintColor: Colors.transparent,
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: paper,
+        fillColor: sunken,
         hintStyle: text.bodyLarge?.copyWith(color: muted),
         contentPadding: const EdgeInsetsDirectional.symmetric(
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.md + 2,
         ),
-        border: border(rule),
-        enabledBorder: border(rule),
-        focusedBorder: border(ink, 1.5),
+        border: border(Colors.transparent),
+        enabledBorder: border(Colors.transparent),
+        focusedBorder: border(action, 1.5),
         errorBorder: border(error),
         focusedErrorBorder: border(error, 1.5),
       ),

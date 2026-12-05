@@ -511,4 +511,47 @@ class AppLocalizationsFr extends AppLocalizations {
   String owesTo(String from, String to, String amount) {
     return '$from doit $amount à $to';
   }
+
+  @override
+  String get navHome => 'Accueil';
+
+  @override
+  String get navMore => 'Plus';
+
+  @override
+  String get monthSection => 'Ce mois';
+
+  @override
+  String get tools => 'Outils';
+
+  @override
+  String get qaAdd => 'Ajouter';
+
+  @override
+  String get qaScan => 'Scanner';
+
+  @override
+  String get qaAfford => 'Je peux ?';
+
+  @override
+  String daysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours restants',
+      one: '1 jour restant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yourCash => 'Votre liquide';
+
+  @override
+  String get noBudgetShort => 'Pas encore de budget';
+
+  @override
+  String billsDue(String amount) {
+    return 'Factures à venir : $amount';
+  }
 }

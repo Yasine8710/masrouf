@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/sheet.dart';
+
 import '../../core/money.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -57,52 +59,56 @@ class _AffordScreenState extends ConsumerState<AffordScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.canIAfford)),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        children: [
-          TextField(
-            autofocus: true,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(labelText: l.price),
-            onChanged: (v) => setState(() => _amount = parseMillimes(v)),
-          ),
-          if (answer != null) ...[
-            const SizedBox(height: AppSpacing.lg),
-            Text(
-              switch (answer.verdict) {
-                Verdict.yes => l.affordYes,
-                Verdict.careful => l.affordCareful,
-                Verdict.no => l.affordNo,
-              },
-              style: text.headlineMedium?.copyWith(
-                color: switch (answer.verdict) {
-                  Verdict.yes => MoneyColors.of(context).income,
-                  Verdict.careful => MoneyColors.of(context).warning,
-                  Verdict.no => Theme.of(context).colorScheme.error,
-                },
+      body: Sheet(
+        child: ListView(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          children: [
+            TextField(
+              autofocus: true,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
               ),
+              decoration: InputDecoration(labelText: l.price),
+              onChanged: (v) => setState(() => _amount = parseMillimes(v)),
             ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(switch (answer.reason) {
-              AffordReason.short => l.affordShort(
-                formatAmount(answer.millimes, lang),
+            if (answer != null) ...[
+              const SizedBox(height: AppSpacing.lg),
+              Text(
+                switch (answer.verdict) {
+                  Verdict.yes => l.affordYes,
+                  Verdict.careful => l.affordCareful,
+                  Verdict.no => l.affordNo,
+                },
+                style: text.headlineMedium?.copyWith(
+                  color: switch (answer.verdict) {
+                    Verdict.yes => MoneyColors.of(context).income,
+                    Verdict.careful => MoneyColors.of(context).warning,
+                    Verdict.no => Theme.of(context).colorScheme.error,
+                  },
+                ),
               ),
-              AffordReason.overBudget => l.affordOverBudget(
-                formatAmount(answer.millimes, lang),
-              ),
-              AffordReason.envelope => l.affordEnvelope(
-                answer.envelope!,
-                formatAmount(answer.millimes, lang),
-              ),
-              AffordReason.overToday => l.affordOverToday(
-                formatAmount(answer.millimes, lang),
-              ),
-              AffordReason.fits => l.affordFits(
-                formatAmount(answer.millimes, lang),
-              ),
-            }, style: text.bodyLarge),
+              const SizedBox(height: AppSpacing.sm),
+              Text(switch (answer.reason) {
+                AffordReason.short => l.affordShort(
+                  formatAmount(answer.millimes, lang),
+                ),
+                AffordReason.overBudget => l.affordOverBudget(
+                  formatAmount(answer.millimes, lang),
+                ),
+                AffordReason.envelope => l.affordEnvelope(
+                  answer.envelope!,
+                  formatAmount(answer.millimes, lang),
+                ),
+                AffordReason.overToday => l.affordOverToday(
+                  formatAmount(answer.millimes, lang),
+                ),
+                AffordReason.fits => l.affordFits(
+                  formatAmount(answer.millimes, lang),
+                ),
+              }, style: text.bodyLarge),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

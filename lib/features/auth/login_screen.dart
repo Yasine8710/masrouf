@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../core/widgets/sheet.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException;
 
 import '../../core/theme/app_spacing.dart';
@@ -67,58 +70,64 @@ class _LoginState extends ConsumerState<LoginScreen> {
     final title = _signUp ? l.signUp : l.logIn;
     return Scaffold(
       appBar: AppBar(title: Text(l.appTitle)),
-      body: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          children: [
-            Text(title, style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: AppSpacing.lg),
-            if (_signUp) ...[
+      body: Sheet(
+        child: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            children: [
+              Text(title, style: Theme.of(context).textTheme.headlineSmall),
+              const SizedBox(height: AppSpacing.lg),
+              if (_signUp) ...[
+                TextFormField(
+                  controller: _name,
+                  decoration: InputDecoration(labelText: l.yourName),
+                  textCapitalization: TextCapitalization.words,
+                  autofillHints: const [AutofillHints.name],
+                  validator: (v) =>
+                      v!.trim().isEmpty ? l.yourNameRequired : null,
+                ),
+                const SizedBox(height: AppSpacing.lg),
+              ],
               TextFormField(
-                controller: _name,
-                decoration: InputDecoration(labelText: l.yourName),
-                textCapitalization: TextCapitalization.words,
-                autofillHints: const [AutofillHints.name],
-                validator: (v) => v!.trim().isEmpty ? l.yourNameRequired : null,
+                controller: _email,
+                decoration: InputDecoration(labelText: l.email),
+                keyboardType: TextInputType.emailAddress,
+                autofillHints: const [AutofillHints.email],
+                validator: (v) =>
+                    RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v!.trim())
+                    ? null
+                    : l.emailInvalid,
               ),
               const SizedBox(height: AppSpacing.lg),
-            ],
-            TextFormField(
-              controller: _email,
-              decoration: InputDecoration(labelText: l.email),
-              keyboardType: TextInputType.emailAddress,
-              autofillHints: const [AutofillHints.email],
-              validator: (v) =>
-                  RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v!.trim())
-                  ? null
-                  : l.emailInvalid,
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            TextFormField(
-              controller: _password,
-              decoration: InputDecoration(
-                labelText: l.password,
-                helperText: _signUp ? l.passwordRule : null,
+              TextFormField(
+                controller: _password,
+                decoration: InputDecoration(
+                  labelText: l.password,
+                  helperText: _signUp ? l.passwordRule : null,
+                ),
+                obscureText: true,
+                autofillHints: [
+                  _signUp ? AutofillHints.newPassword : AutofillHints.password,
+                ],
+                validator: (v) => _signUp
+                    ? (strongPassword(v!) ? null : l.passwordRule)
+                    : (v!.isEmpty ? l.passwordRequired : null),
               ),
-              obscureText: true,
-              autofillHints: [
-                _signUp ? AutofillHints.newPassword : AutofillHints.password,
-              ],
-              validator: (v) => _signUp
-                  ? (strongPassword(v!) ? null : l.passwordRule)
-                  : (v!.isEmpty ? l.passwordRequired : null),
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            FilledButton(onPressed: _busy ? null : _submit, child: Text(title)),
-            const SizedBox(height: AppSpacing.sm),
-            TextButton(
-              onPressed: _busy
-                  ? null
-                  : () => setState(() => _signUp = !_signUp),
-              child: Text(_signUp ? l.haveAccount : l.noAccount),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.xl),
+              FilledButton(
+                onPressed: _busy ? null : _submit,
+                child: Text(title),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              TextButton(
+                onPressed: _busy
+                    ? null
+                    : () => setState(() => _signUp = !_signUp),
+                child: Text(_signUp ? l.haveAccount : l.noAccount),
+              ),
+            ],
+          ),
         ),
       ),
     );

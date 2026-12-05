@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/sheet.dart';
+
 import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -52,33 +54,35 @@ class _StudentScreenState extends ConsumerState<StudentScreen> {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.studentMode)),
-      body: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          children: [
-            TextFormField(
-              controller: _amount,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
+      body: Sheet(
+        child: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            children: [
+              TextFormField(
+                controller: _amount,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(labelText: l.allowanceAmount),
+                validator: (v) =>
+                    (parseMillimes(v ?? '') ?? 0) > 0 ? null : l.amountInvalid,
               ),
-              decoration: InputDecoration(labelText: l.allowanceAmount),
-              validator: (v) =>
-                  (parseMillimes(v ?? '') ?? 0) > 0 ? null : l.amountInvalid,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            DropdownButtonFormField<int>(
-              initialValue: _day,
-              decoration: InputDecoration(labelText: l.dayOfMonth),
-              items: [
-                for (var d = 1; d <= 31; d++)
-                  DropdownMenuItem(value: d, child: Text('$d')),
-              ],
-              onChanged: (d) => _day = d!,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            FilledButton(onPressed: _apply, child: Text(l.save)),
-          ],
+              const SizedBox(height: AppSpacing.md),
+              DropdownButtonFormField<int>(
+                initialValue: _day,
+                decoration: InputDecoration(labelText: l.dayOfMonth),
+                items: [
+                  for (var d = 1; d <= 31; d++)
+                    DropdownMenuItem(value: d, child: Text('$d')),
+                ],
+                onChanged: (d) => _day = d!,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              FilledButton(onPressed: _apply, child: Text(l.save)),
+            ],
+          ),
         ),
       ),
     );

@@ -6,6 +6,8 @@ import 'package:masrouf/features/envelopes/envelopes_store.dart';
 import 'package:masrouf/features/transactions/transaction.dart';
 import 'package:masrouf/features/transactions/transactions_store.dart';
 
+import 'form_helpers.dart';
+
 Transaction spend(
   String id,
   int millimes, {
@@ -65,7 +67,7 @@ void main() {
       const ProviderScope(child: MasroufApp(locale: Locale('en'))),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Envelopes'));
+    await tester.tap(find.byTooltip('Envelopes'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Split your cash'), findsOneWidget);
 
@@ -78,16 +80,17 @@ void main() {
     expect(find.text('60 TND left of 60 TND'), findsOneWidget);
 
     // Pay 12.5 from the envelope through the normal transaction form.
-    final c = ProviderScope.containerOf(tester.element(find.byType(Scaffold)));
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    );
     final id = c.read(envelopesProvider).value!.single.id;
     c.read(routerProvider).push('/transactions/new');
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextFormField).first, '12.5');
-    await tester.tap(find.text('Category'));
+    await typeAmount(tester, '12.5');
+    await pickCategory(tester, 'Food');
+    await tester.ensureVisible(find.byTooltip('Paid from'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Food').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Paid from'));
+    await tester.tap(find.byTooltip('Paid from'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Going out').last);
     await tester.pumpAndSettle();
@@ -103,15 +106,17 @@ void main() {
       const ProviderScope(child: MasroufApp(locale: Locale('en'))),
     );
     await tester.pumpAndSettle();
-    final c = ProviderScope.containerOf(tester.element(find.byType(Scaffold)));
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    );
     await c
         .read(envelopesProvider.notifier)
         .save(const Envelope(id: '1', name: 'Food', millimes: 1000));
     c.read(routerProvider).push('/transactions/new');
     await tester.pumpAndSettle();
-    expect(find.text('Paid from'), findsOneWidget);
+    expect(find.byTooltip('Paid from'), findsOneWidget);
     await tester.tap(find.text('Income'));
     await tester.pumpAndSettle();
-    expect(find.text('Paid from'), findsNothing);
+    expect(find.byTooltip('Paid from'), findsNothing);
   });
 }

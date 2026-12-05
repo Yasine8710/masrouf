@@ -1,3 +1,5 @@
+import 'package:material_ui/material_ui.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 
 /// The default category keys, the same as `default_categories` in the
@@ -52,4 +54,29 @@ String categoryLabel(AppLocalizations l, String key) => switch (key) {
   'family_support' => l.catFamilySupport,
   'other_income' => l.catOtherIncome,
   _ => key,
+};
+
+/// One Material Symbols (rounded) icon per category, used in lists and the
+/// picker. Unknown keys (custom categories) get a neutral tag.
+IconData categoryIcon(String key) => switch (key) {
+  'food' => Icons.restaurant_rounded,
+  'coffee' => Icons.local_cafe_rounded,
+  'transport' => Icons.directions_bus_rounded,
+  'louage_taxi' => Icons.airport_shuttle_rounded,
+  'fuel' => Icons.local_gas_station_rounded,
+  'rent' => Icons.home_rounded,
+  'bills' => Icons.receipt_rounded,
+  'phone_recharge' => Icons.smartphone_rounded,
+  'internet' => Icons.wifi_rounded,
+  'family' => Icons.family_restroom_rounded,
+  'going_out' => Icons.celebration_rounded,
+  'health' => Icons.medical_services_rounded,
+  'education' => Icons.school_rounded,
+  'clothes' => Icons.checkroom_rounded,
+  'occasions' => Icons.redeem_rounded,
+  'salary' => Icons.work_rounded,
+  'freelance' => Icons.laptop_mac_rounded,
+  'family_support' => Icons.volunteer_activism_rounded,
+  'other_income' => Icons.savings_rounded,
+  _ => Icons.sell_rounded,
 };
