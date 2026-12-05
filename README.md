@@ -130,7 +130,7 @@ supabase/             schema migrations, row level security, pgTAP tests, Edge F
 assets/
   fonts/              Archivo (Latin), Tajawal (Arabic)
   brand/              logo files
-tool/brand_icons.py   regenerates the launcher icons from the logo
+tool/brand_*.py       regenerate the launcher icons and logo files
 docs/                 iOS builds, SMS capture, privacy policy, security checklist
 ```
 
@@ -183,8 +183,36 @@ The logo is **Kalima**: one shape that reads as the Arabic letter م (the first 
 | `assets/brand/masrouf-logo-light.svg` | Mark with the English and Arabic names, for light backgrounds |
 | `assets/brand/masrouf-logo-dark.svg` | Mark with the English and Arabic names, for dark backgrounds |
 
-The launcher icons are the mark in white on plum. After changing the mark, regenerate
-them with `python tool/brand_icons.py` (needs Pillow).
+**Using the logo**
+
+- **Clear space**: keep at least the height of the "x" in *masrouf* empty on every side.
+- **Minimum size**: the full logo at 200 px wide on screen; the mark alone at 16 px.
+- **Colours**: ink `#17121A` on light backgrounds, `#F4EFF5` on dark ones, white on plum
+  `#1C0A1F` for the app icon. The coin slot is always cut out of the mark, never filled
+  with another colour.
+- **Don't** stretch, rotate, outline, add shadows, or rearrange the parts.
+
+**How it is built**
+
+All spacing comes from the x-height of *masrouf*: the mark's loop is centred on the
+x-height band and its tail drops below the baseline, like the tail of a handwritten م.
+The gap from mark to word is half an x-height, and the gap on each side of the divider
+is three quarters of one. The divider is as tall as the "f". The Arabic sits on the same
+baseline, sized so its letter bodies match the English x-height.
+
+App icons follow the [Apple](https://developer.apple.com/design/human-interface-guidelines/app-icons)
+and [Android adaptive icon](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive)
+guidelines: an opaque square for iOS, the mark kept inside Android's 66 dp safe circle,
+and a monochrome layer for themed icons on Android 13 and later. The mark sits slightly
+low in the icon so that its visual centre, carried by the heavy loop, lands just above
+the middle.
+
+**Regenerating**
+
+```bash
+python tool/brand_icons.py   # launcher icons, needs Pillow
+python tool/brand_logo.py    # logo SVGs, needs fonttools and uharfbuzz
+```
 
 ### Docs
 
