@@ -74,7 +74,7 @@ class PillNavShell extends StatelessWidget {
                       boxShadow: [
                         BoxShadow(
                           color: AppColors.slateDeep.withValues(
-                            alpha: dark ? 0.4 : 0.08,
+                            alpha: dark ? 0.3 : 0.05,
                           ),
                           blurRadius: 24,
                           offset: const Offset(0, 8),
@@ -131,9 +131,9 @@ class _AddButton extends StatelessWidget {
           border: Border.all(color: cs.surface, width: 4),
           boxShadow: [
             BoxShadow(
-              color: AppColors.goldDeep.withValues(alpha: 0.35),
+              color: AppColors.goldDeep.withValues(alpha: 0.2),
               blurRadius: 16,
-              offset: const Offset(0, 6),
+              offset: const Offset(0, 4),
             ),
           ],
         ),

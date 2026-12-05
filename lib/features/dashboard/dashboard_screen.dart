@@ -467,9 +467,9 @@ class _HeroCard extends StatelessWidget {
         border: dark ? Border.all(color: AppColors.darkRule) : null,
         boxShadow: [
           BoxShadow(
-            color: AppColors.slateDeep.withValues(alpha: dark ? 0.5 : 0.22),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
+            color: AppColors.slateDeep.withValues(alpha: dark ? 0.4 : 0.12),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
           ),
         ],
       ),
@@ -485,8 +485,8 @@ class _HeroCard extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppColors.gold.withValues(alpha: 0.35),
-                  width: 18,
+                  color: AppColors.gold.withValues(alpha: 0.9),
+                  width: 10,
                 ),
               ),
             ),
