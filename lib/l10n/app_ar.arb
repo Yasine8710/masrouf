@@ -141,5 +141,16 @@
   "scanReceipt": "مسح وصل",
   "takePhoto": "التقاط صورة",
   "chooseFromGallery": "اختيار من المعرض",
-  "receiptUnreadable": "تعذّر إيجاد المجموع في هذا الوصل. أدخل المعاملة يدويًا."
+  "receiptUnreadable": "تعذّر إيجاد المجموع في هذا الوصل. أدخل المعاملة يدويًا.",
+  "sharedBudgets": "ميزانيات مشتركة",
+  "addSharedBudget": "ميزانية مشتركة جديدة",
+  "noSharedBudgets": "اقسم المصاريف مع شريكك، زملاء السكن أو العائلة.",
+  "sharedMembers": "الأعضاء (بريد إلكتروني أو أسماء، مفصولة بفواصل)",
+  "sharedMembersRequired": "أضف شخصين على الأقل",
+  "addSharedExpense": "مصروف مشترك جديد",
+  "paidBy": "دفعه",
+  "splitBetween": "التقسيم بين",
+  "whoOwesWhom": "من يدين لمن",
+  "allSettled": "لا أحد يدين بشيء",
+  "owesTo": "{from} يدين لـ{to} بـ{amount}"
 }

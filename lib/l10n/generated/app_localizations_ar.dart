@@ -473,4 +473,40 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get receiptUnreadable =>
       'تعذّر إيجاد المجموع في هذا الوصل. أدخل المعاملة يدويًا.';
+
+  @override
+  String get sharedBudgets => 'ميزانيات مشتركة';
+
+  @override
+  String get addSharedBudget => 'ميزانية مشتركة جديدة';
+
+  @override
+  String get noSharedBudgets =>
+      'اقسم المصاريف مع شريكك، زملاء السكن أو العائلة.';
+
+  @override
+  String get sharedMembers => 'الأعضاء (بريد إلكتروني أو أسماء، مفصولة بفواصل)';
+
+  @override
+  String get sharedMembersRequired => 'أضف شخصين على الأقل';
+
+  @override
+  String get addSharedExpense => 'مصروف مشترك جديد';
+
+  @override
+  String get paidBy => 'دفعه';
+
+  @override
+  String get splitBetween => 'التقسيم بين';
+
+  @override
+  String get whoOwesWhom => 'من يدين لمن';
+
+  @override
+  String get allSettled => 'لا أحد يدين بشيء';
+
+  @override
+  String owesTo(String from, String to, String amount) {
+    return '$from يدين لـ$to بـ$amount';
+  }
 }

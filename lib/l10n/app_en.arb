@@ -141,5 +141,16 @@
   "scanReceipt": "Scan a receipt",
   "takePhoto": "Take a photo",
   "chooseFromGallery": "Choose from gallery",
-  "receiptUnreadable": "Couldn't find a total on this receipt. Enter the transaction by hand."
+  "receiptUnreadable": "Couldn't find a total on this receipt. Enter the transaction by hand.",
+  "sharedBudgets": "Shared budgets",
+  "addSharedBudget": "New shared budget",
+  "noSharedBudgets": "Share costs with a partner, roommates or family.",
+  "sharedMembers": "Members (emails or names, comma-separated)",
+  "sharedMembersRequired": "Add at least two people",
+  "addSharedExpense": "New shared expense",
+  "paidBy": "Paid by",
+  "splitBetween": "Split between",
+  "whoOwesWhom": "Who owes whom",
+  "allSettled": "All settled up",
+  "owesTo": "{from} owes {to} {amount}"
 }

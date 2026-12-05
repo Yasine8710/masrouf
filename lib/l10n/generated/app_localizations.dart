@@ -951,6 +951,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Total introuvable sur ce ticket. Saisissez la transaction à la main.'**
   String get receiptUnreadable;
+
+  /// No description provided for @sharedBudgets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budgets partagés'**
+  String get sharedBudgets;
+
+  /// No description provided for @addSharedBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau budget partagé'**
+  String get addSharedBudget;
+
+  /// No description provided for @noSharedBudgets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagez les dépenses avec un conjoint, des colocataires ou la famille.'**
+  String get noSharedBudgets;
+
+  /// No description provided for @sharedMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membres (e-mails ou noms, séparés par des virgules)'**
+  String get sharedMembers;
+
+  /// No description provided for @sharedMembersRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez au moins deux personnes'**
+  String get sharedMembersRequired;
+
+  /// No description provided for @addSharedExpense.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle dépense partagée'**
+  String get addSharedExpense;
+
+  /// No description provided for @paidBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé par'**
+  String get paidBy;
+
+  /// No description provided for @splitBetween.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager entre'**
+  String get splitBetween;
+
+  /// No description provided for @whoOwesWhom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui doit quoi'**
+  String get whoOwesWhom;
+
+  /// No description provided for @allSettled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est réglé'**
+  String get allSettled;
+
+  /// No description provided for @owesTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'{from} doit {amount} à {to}'**
+  String owesTo(String from, String to, String amount);
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import '../../core/local_db.dart';
 import '../../core/supabase.dart';
 import '../budgets/budgets_store.dart';
 import '../envelopes/envelopes_store.dart';
+import '../shared/shared.dart';
 import '../recurring/recurring_store.dart';
 import '../transactions/transactions_store.dart';
 import 'supabase_sync.dart';
@@ -50,6 +51,7 @@ class SyncNotifier extends AsyncNotifier<SyncStatus> {
     ref.listen(recurringProvider, (_, _) => sync());
     ref.listen(envelopesProvider, (_, _) => sync());
     ref.listen(budgetsProvider, (_, _) => sync());
+    ref.listen(sharedProvider, (_, _) => sync());
     return _push();
   }
 
@@ -72,7 +74,8 @@ class SyncNotifier extends AsyncNotifier<SyncStatus> {
             ..invalidate(transactionsProvider)
             ..invalidate(recurringProvider)
             ..invalidate(envelopesProvider)
-            ..invalidate(budgetsProvider);
+            ..invalidate(budgetsProvider)
+            ..invalidate(sharedProvider);
         }
       } catch (_) {
         // Offline: try again on the next sync.
@@ -107,5 +110,6 @@ Future<void> signOutAndClear(
     ..invalidate(transactionsProvider)
     ..invalidate(recurringProvider)
     ..invalidate(envelopesProvider)
-    ..invalidate(budgetsProvider);
+    ..invalidate(budgetsProvider)
+    ..invalidate(sharedProvider);
 }
