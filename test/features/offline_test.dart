@@ -239,16 +239,27 @@ void main() {
         child: const MasroufApp(locale: Locale('en')),
       ),
     );
-    await tester.runAsync(
-      () => Future<void>.delayed(Duration(milliseconds: 50)),
-    );
+    // The database opens on a real thread: wait for the sync status to show
+    // (up to 2 s) rather than a fixed delay, which raced on a busy machine.
+    final cloud = find.byIcon(Icons.cloud_off_outlined);
+    for (var i = 0; i < 40 && cloud.evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+    }
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.cloud_off_outlined));
+    await tester.tap(cloud);
     await tester.pump();
     expect(
       find.text('Saved on this phone. Syncing starts once you sign in.'),
       findsWidgets,
     );
+    // The tap started a sync that still reads the database: let it finish.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await tester.pumpAndSettle();
     await tester.runAsync(db!.close);
   });
 
