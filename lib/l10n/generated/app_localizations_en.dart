@@ -459,4 +459,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String seasonSaveHint(String extra, String monthly) {
     return 'Last year: $extra more than usual. Put aside $monthly a month.';
   }
+
+  @override
+  String get scanReceipt => 'Scan a receipt';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get receiptUnreadable =>
+      'Couldn\'t find a total on this receipt. Enter the transaction by hand.';
 }

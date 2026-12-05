@@ -55,11 +55,12 @@ ParsedSms? parseSms(String text) {
     millimes: millimes,
     isIncome: _income.hasMatch(text),
     merchant: merchant == null || merchant.isEmpty ? null : merchant,
-    date: _parseDate(text),
+    date: parseDate(text),
   );
 }
 
-DateTime? _parseDate(String text) {
+/// First valid dd/mm/yyyy (or dd.mm.yy, dd-mm-yyyy) date in [text].
+DateTime? parseDate(String text) {
   for (final m in _date.allMatches(text)) {
     final d = int.parse(m[1]!), mo = int.parse(m[2]!);
     var y = int.parse(m[3]!);

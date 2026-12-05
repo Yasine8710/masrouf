@@ -17,6 +17,7 @@ import 'features/pet/pet_screen.dart';
 import 'features/recurring/recurring_form_screen.dart';
 import 'features/recurring/recurring_screen.dart';
 import 'features/reminders/reminders.dart';
+import 'features/sms/sms_parser.dart';
 import 'features/student/student_screen.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_screen.dart';
@@ -68,8 +69,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: 'new',
-            builder: (context, state) =>
-                TransactionFormScreen(note: state.extra as String?),
+            builder: (context, state) => TransactionFormScreen(
+              note: switch (state.extra) {
+                final String s => s,
+                _ => null,
+              },
+              prefill: switch (state.extra) {
+                final ParsedSms p => p,
+                _ => null,
+              },
+            ),
           ),
           GoRoute(
             path: ':id',

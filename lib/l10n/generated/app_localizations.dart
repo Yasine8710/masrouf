@@ -927,6 +927,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'L\'an dernier : {extra} de plus que d\'habitude. Mettez de côté {monthly} par mois.'**
   String seasonSaveHint(String extra, String monthly);
+
+  /// No description provided for @scanReceipt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner un ticket'**
+  String get scanReceipt;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre une photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir dans la galerie'**
+  String get chooseFromGallery;
+
+  /// No description provided for @receiptUnreadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total introuvable sur ce ticket. Saisissez la transaction à la main.'**
+  String get receiptUnreadable;
 }
 
 class _AppLocalizationsDelegate

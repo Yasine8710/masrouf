@@ -460,4 +460,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String seasonSaveHint(String extra, String monthly) {
     return 'العام الماضي: $extra أكثر من المعتاد. ادّخر $monthly في الشهر.';
   }
+
+  @override
+  String get scanReceipt => 'مسح وصل';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get chooseFromGallery => 'اختيار من المعرض';
+
+  @override
+  String get receiptUnreadable =>
+      'تعذّر إيجاد المجموع في هذا الوصل. أدخل المعاملة يدويًا.';
 }

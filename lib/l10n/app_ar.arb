@@ -137,5 +137,9 @@
   "seasonBackToSchool": "العودة المدرسية",
   "seasonSummer": "الصيف",
   "seasonIn": "{days, plural, =0{يبدأ اليوم} =1{يبدأ غدًا} =2{يبدأ بعد يومين} few{يبدأ بعد {days} أيام} other{يبدأ بعد {days} يومًا}}",
-  "seasonSaveHint": "العام الماضي: {extra} أكثر من المعتاد. ادّخر {monthly} في الشهر."
+  "seasonSaveHint": "العام الماضي: {extra} أكثر من المعتاد. ادّخر {monthly} في الشهر.",
+  "scanReceipt": "مسح وصل",
+  "takePhoto": "التقاط صورة",
+  "chooseFromGallery": "اختيار من المعرض",
+  "receiptUnreadable": "تعذّر إيجاد المجموع في هذا الوصل. أدخل المعاملة يدويًا."
 }
