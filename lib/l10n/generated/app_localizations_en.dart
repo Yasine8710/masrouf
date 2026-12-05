@@ -390,4 +390,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studentApplied => 'Student budget applied';
+
+  @override
+  String get canIAfford => 'Can I afford it?';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get affordYes => 'Yes';
+
+  @override
+  String get affordCareful => 'Careful';
+
+  @override
+  String get affordNo => 'No';
+
+  @override
+  String affordShort(String left) {
+    return 'Only $left left this month after bills.';
+  }
+
+  @override
+  String affordOverBudget(String over) {
+    return 'It puts you $over over this month\'s budget.';
+  }
+
+  @override
+  String affordEnvelope(String name, String left) {
+    return 'Your $name envelope covers it ($left left).';
+  }
+
+  @override
+  String affordOverToday(String perDay) {
+    return 'More than today\'s safe to spend: leaves $perDay a day after.';
+  }
+
+  @override
+  String affordFits(String perDay) {
+    return 'Fits today\'s safe to spend: leaves $perDay a day after.';
+  }
 }

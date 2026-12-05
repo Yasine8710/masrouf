@@ -831,6 +831,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Budget étudiant appliqué'**
   String get studentApplied;
+
+  /// No description provided for @canIAfford.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je peux me le permettre ?'**
+  String get canIAfford;
+
+  /// No description provided for @price.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix'**
+  String get price;
+
+  /// No description provided for @affordYes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui'**
+  String get affordYes;
+
+  /// No description provided for @affordCareful.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prudence'**
+  String get affordCareful;
+
+  /// No description provided for @affordNo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non'**
+  String get affordNo;
+
+  /// No description provided for @affordShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il ne reste que {left} ce mois-ci après les factures.'**
+  String affordShort(String left);
+
+  /// No description provided for @affordOverBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous dépasseriez votre budget du mois de {over}.'**
+  String affordOverBudget(String over);
+
+  /// No description provided for @affordEnvelope.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre enveloppe {name} le couvre (reste {left}).'**
+  String affordEnvelope(String name, String left);
+
+  /// No description provided for @affordOverToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus que le disponible du jour : il resterait {perDay} par jour.'**
+  String affordOverToday(String perDay);
+
+  /// No description provided for @affordFits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ça rentre dans le disponible du jour : il resterait {perDay} par jour.'**
+  String affordFits(String perDay);
 }
 
 class _AppLocalizationsDelegate

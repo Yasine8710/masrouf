@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'features/auth/auth.dart';
 import 'features/auth/login_screen.dart';
 import 'features/budgets/budgets_screen.dart';
+import 'features/dashboard/afford_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
 import 'features/envelopes/envelopes_screen.dart';
 import 'features/pet/pet_screen.dart';
@@ -41,6 +42,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(path: '/', builder: (context, state) => const DashboardScreen()),
       GoRoute(path: '/pet', builder: (context, state) => const PetScreen()),
+      GoRoute(
+        path: '/afford',
+        builder: (context, state) => const AffordScreen(),
+      ),
       GoRoute(
         path: '/wrapped',
         builder: (context, state) => const WrappedScreen(),
