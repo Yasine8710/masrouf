@@ -1,0 +1,43 @@
+# Database tests and Edge Function checks for changes under supabase/ (issue #16).
+name: Supabase
+
+on:
+  pull_request:
+    paths: ["supabase/**", ".github/workflows/supabase.yml"]
+  push:
+    branches: [main]
+    paths: ["supabase/**", ".github/workflows/supabase.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    name: Migrations + pgTAP tests (RLS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase db start
+      - run: supabase test db
+
+  functions:
+    name: Edge Functions (type check + unit tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Check and test each function
+        run: |
+          set -e
+          for config in supabase/functions/*/deno.json; do
+            dir=$(dirname "$config")
+            echo "::group::$dir"
+            deno check --config "$config" "$dir"/*.ts
+            deno test --config "$config" --allow-env --permit-no-files "$dir"
+            echo "::endgroup::"
+          done
