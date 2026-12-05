@@ -11,9 +11,7 @@ import 'package:masrouf/features/transactions/transaction.dart';
 import 'package:masrouf/features/transactions/transactions_store.dart';
 
 void main() {
-  testWidgets('shows safe to spend, budget, categories, last 5', (
-    tester,
-  ) async {
+  testWidgets('shows safe to spend, budget, last 5', (tester) async {
     // Tall screen so the lazy list builds every row.
     tester.view.physicalSize = const Size(1200, 6000);
     addTearDown(tester.view.reset);
@@ -21,7 +19,9 @@ void main() {
       const ProviderScope(child: MasroufApp(locale: Locale('en'))),
     );
     await tester.pumpAndSettle();
-    final c = ProviderScope.containerOf(tester.element(find.byType(Scaffold)));
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    );
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
 
@@ -77,9 +77,10 @@ void main() {
       upcomingBills: 300000,
     );
     expect(find.text(formatAmount(safe, 'en')), findsOneWidget);
-    expect(find.text('Bills still due this month: 300 TND'), findsOneWidget);
-    expect(find.text('150 TND of 200 TND'), findsOneWidget);
-    expect(find.text('Spending by category'), findsOneWidget);
+    expect(find.text('Bills still due: 300 TND'), findsOneWidget);
+    // The magenta card: spent this month against the monthly limit.
+    expect(find.text('150 TND'), findsOneWidget);
+    expect(find.text('Monthly limit: 200 TND'), findsOneWidget);
 
     // 7 transactions this month, only the latest 5 listed.
     expect(find.byType(ListTile), findsNWidgets(5));

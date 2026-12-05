@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/icon_well.dart';
+import '../../core/widgets/sheet.dart';
+
 import '../../core/money.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -70,62 +73,65 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
           ),
         ],
       ),
-      body: ListView(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              IconButton(
-                tooltip: l.previousMonth,
-                icon: const Icon(Icons.chevron_left),
-                onPressed: () => _shift(-1),
-              ),
-              Text(
-                DateFormat.yMMMM(locale.toString()).format(_month),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              IconButton(
-                tooltip: l.nextMonth,
-                icon: const Icon(Icons.chevron_right),
-                onPressed: () => _shift(1),
-              ),
-            ],
-          ),
-          for (final c in expenseCategories)
-            Builder(
-              builder: (context) {
-                final limit = limits[c];
-                final used = spent[c] ?? 0;
-                return ListTile(
-                  title: Text(categoryLabel(l, c)),
-                  subtitle: limit == null
-                      ? Text(l.noBudget)
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: AppSpacing.xs),
-                            LinearProgressIndicator(
-                              value: (used / limit).clamp(0, 1).toDouble(),
-                              color: switch (budgetLevel(used, limit)) {
-                                BudgetLevel.ok => null,
-                                BudgetLevel.warning => money.warning,
-                                BudgetLevel.over => scheme.error,
-                              },
-                            ),
-                            const SizedBox(height: AppSpacing.xs),
-                            Text(
-                              l.budgetSpentOf(
-                                formatAmount(used, lang),
-                                formatAmount(limit, lang),
-                              ),
-                            ),
-                          ],
-                        ),
-                  onTap: () => _edit(c, limit),
-                );
-              },
+      body: Sheet(
+        child: ListView(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  tooltip: l.previousMonth,
+                  icon: const Icon(Icons.chevron_left),
+                  onPressed: () => _shift(-1),
+                ),
+                Text(
+                  DateFormat.yMMMM(locale.toString()).format(_month),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                IconButton(
+                  tooltip: l.nextMonth,
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: () => _shift(1),
+                ),
+              ],
             ),
-        ],
+            for (final c in expenseCategories)
+              Builder(
+                builder: (context) {
+                  final limit = limits[c];
+                  final used = spent[c] ?? 0;
+                  return ListTile(
+                    leading: IconWell(categoryIcon(c)),
+                    title: Text(categoryLabel(l, c)),
+                    subtitle: limit == null
+                        ? Text(l.noBudget)
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: AppSpacing.xs),
+                              LinearProgressIndicator(
+                                value: (used / limit).clamp(0, 1).toDouble(),
+                                color: switch (budgetLevel(used, limit)) {
+                                  BudgetLevel.ok => null,
+                                  BudgetLevel.warning => money.warning,
+                                  BudgetLevel.over => scheme.error,
+                                },
+                              ),
+                              const SizedBox(height: AppSpacing.xs),
+                              Text(
+                                l.budgetSpentOf(
+                                  formatAmount(used, lang),
+                                  formatAmount(limit, lang),
+                                ),
+                              ),
+                            ],
+                          ),
+                    onTap: () => _edit(c, limit),
+                  );
+                },
+              ),
+          ],
+        ),
       ),
     );
   }

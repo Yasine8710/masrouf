@@ -152,5 +152,16 @@
   "splitBetween": "Split between",
   "whoOwesWhom": "Who owes whom",
   "allSettled": "All settled up",
-  "owesTo": "{from} owes {to} {amount}"
+  "owesTo": "{from} owes {to} {amount}",
+  "navHome": "Home",
+  "navMore": "More",
+  "monthSection": "This month",
+  "tools": "Tools",
+  "qaAdd": "Add",
+  "qaScan": "Scan",
+  "qaAfford": "Can I?",
+  "daysLeft": "{days, plural, =1{1 day left} other{{days} days left}}",
+  "yourCash": "Your cash",
+  "noBudgetShort": "No budget yet",
+  "billsDue": "Bills still due: {amount}"
 }

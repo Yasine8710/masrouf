@@ -91,7 +91,9 @@ void main() {
       const ProviderScope(child: MasroufApp(locale: Locale('en'))),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Shared budgets'));
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Shared budgets'));
     await tester.pumpAndSettle();
     expect(find.textContaining('roommates'), findsOneWidget);
 

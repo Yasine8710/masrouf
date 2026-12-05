@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/sheet.dart';
+
 import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -73,80 +75,83 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     const number = TextInputType.numberWithOptions(decimal: true);
     return Scaffold(
       appBar: AppBar(title: Text(l.welcome)),
-      body: Form(
-        key: _form,
-        // Not a ListView: off-screen fields must still be validated.
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment(value: 'fr', label: Text('Français')),
-                  ButtonSegment(value: 'ar', label: Text('العربية')),
-                  ButtonSegment(value: 'en', label: Text('English')),
-                ],
-                selected: {language},
-                onSelectionChanged: (s) => widget.onLanguage(s.first),
-              ),
-              gap,
-              DropdownButtonFormField<String>(
-                initialValue: _currency,
-                decoration: InputDecoration(labelText: l.currency),
-                items: [
-                  for (final c in currencies)
-                    DropdownMenuItem(value: c, child: Text(c)),
-                ],
-                onChanged: (c) => _currency = c!,
-              ),
-              gap,
-              TextFormField(
-                key: const Key('income'),
-                controller: _income,
-                keyboardType: number,
-                decoration: InputDecoration(labelText: l.monthlyIncome),
-                onChanged: _suggest,
-                validator: (v) =>
-                    (parseMillimes(v ?? '') ?? 0) > 0 ? null : l.amountInvalid,
-              ),
-              gap,
-              DropdownButtonFormField<int>(
-                initialValue: _payday,
-                decoration: InputDecoration(labelText: l.payday),
-                items: [
-                  for (var d = 1; d <= 31; d++)
-                    DropdownMenuItem(value: d, child: Text('$d')),
-                ],
-                onChanged: (d) => _payday = d!,
-              ),
-              gap,
-              Text(
-                l.starterBudget,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              for (final e in _limits.entries) ...[
+      body: Sheet(
+        child: Form(
+          key: _form,
+          // Not a ListView: off-screen fields must still be validated.
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SegmentedButton<String>(
+                  segments: const [
+                    ButtonSegment(value: 'fr', label: Text('Français')),
+                    ButtonSegment(value: 'ar', label: Text('العربية')),
+                    ButtonSegment(value: 'en', label: Text('English')),
+                  ],
+                  selected: {language},
+                  onSelectionChanged: (s) => widget.onLanguage(s.first),
+                ),
+                gap,
+                DropdownButtonFormField<String>(
+                  initialValue: _currency,
+                  decoration: InputDecoration(labelText: l.currency),
+                  items: [
+                    for (final c in currencies)
+                      DropdownMenuItem(value: c, child: Text(c)),
+                  ],
+                  onChanged: (c) => _currency = c!,
+                ),
                 gap,
                 TextFormField(
-                  key: Key('limit-${e.key}'),
-                  controller: e.value,
+                  key: const Key('income'),
+                  controller: _income,
                   keyboardType: number,
-                  decoration: InputDecoration(
-                    labelText: categoryLabel(l, e.key),
-                  ),
-                  // Empty or 0 means no limit.
-                  validator: (v) =>
-                      (v ?? '').trim().isEmpty || parseMillimes(v!) != null
+                  decoration: InputDecoration(labelText: l.monthlyIncome),
+                  onChanged: _suggest,
+                  validator: (v) => (parseMillimes(v ?? '') ?? 0) > 0
                       ? null
                       : l.amountInvalid,
                 ),
+                gap,
+                DropdownButtonFormField<int>(
+                  initialValue: _payday,
+                  decoration: InputDecoration(labelText: l.payday),
+                  items: [
+                    for (var d = 1; d <= 31; d++)
+                      DropdownMenuItem(value: d, child: Text('$d')),
+                  ],
+                  onChanged: (d) => _payday = d!,
+                ),
+                gap,
+                Text(
+                  l.starterBudget,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                for (final e in _limits.entries) ...[
+                  gap,
+                  TextFormField(
+                    key: Key('limit-${e.key}'),
+                    controller: e.value,
+                    keyboardType: number,
+                    decoration: InputDecoration(
+                      labelText: categoryLabel(l, e.key),
+                    ),
+                    // Empty or 0 means no limit.
+                    validator: (v) =>
+                        (v ?? '').trim().isEmpty || parseMillimes(v!) != null
+                        ? null
+                        : l.amountInvalid,
+                  ),
+                ],
+                gap,
+                FilledButton(
+                  onPressed: () => _submit(language),
+                  child: Text(l.start),
+                ),
               ],
-              gap,
-              FilledButton(
-                onPressed: () => _submit(language),
-                child: Text(l.start),
-              ),
-            ],
+            ),
           ),
         ),
       ),

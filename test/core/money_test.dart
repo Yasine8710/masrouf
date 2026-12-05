@@ -39,4 +39,14 @@ void main() {
       expect(parseMillimes(bad), isNull, reason: bad);
     }
   });
+
+  test('splitAmount cuts the whole part from millimes and currency', () {
+    appCurrency = 'TND';
+    expect(splitAmount(14250, 'en'), ('14', '.25 TND'));
+    expect(splitAmount(4280500, 'en'), ('4,280', '.5 TND'));
+    expect(splitAmount(12000, 'fr'), ('12', ' TND'));
+    final (w, r) = splitAmount(-3200, 'fr');
+    expect('$w$r', formatAmount(-3200, 'fr'));
+    expect(w, '-3');
+  });
 }

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/sheet.dart';
+
 import '../../core/theme/app_spacing.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../budgets/budgets_store.dart';
@@ -35,23 +37,25 @@ class PetScreen extends ConsumerWidget {
     };
     return Scaffold(
       appBar: AppBar(title: Text(l.pet)),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              face,
-              style: TextStyle(fontSize: 64 + 24.0 * petStage(streak, mood)),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(switch (mood) {
-              PetMood.healthy => l.petHealthy,
-              PetMood.worried => l.petWorried,
-              PetMood.sick => l.petSick,
-            }),
-            const SizedBox(height: AppSpacing.sm),
-            Text(l.petStreak(streak)),
-          ],
+      body: Sheet(
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                face,
+                style: TextStyle(fontSize: 64 + 24.0 * petStage(streak, mood)),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Text(switch (mood) {
+                PetMood.healthy => l.petHealthy,
+                PetMood.worried => l.petWorried,
+                PetMood.sick => l.petSick,
+              }),
+              const SizedBox(height: AppSpacing.sm),
+              Text(l.petStreak(streak)),
+            ],
+          ),
         ),
       ),
     );

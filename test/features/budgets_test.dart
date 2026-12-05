@@ -13,9 +13,9 @@ Future<ProviderContainer> openBudgets(WidgetTester tester) async {
     const ProviderScope(child: MasroufApp(locale: Locale('en'))),
   );
   await tester.pumpAndSettle();
-  GoRouter.of(tester.element(find.byType(Scaffold))).go('/budgets');
+  GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/budgets');
   await tester.pumpAndSettle();
-  return ProviderScope.containerOf(tester.element(find.byType(Scaffold)));
+  return ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
 }
 
 DateTime get thisMonth => DateTime(DateTime.now().year, DateTime.now().month);
@@ -165,6 +165,11 @@ void main() {
         );
     await tester.tap(find.byTooltip('Copy last month'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('0 TND of 70 TND'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('0 TND of 70 TND'), findsOneWidget);
   });
 }

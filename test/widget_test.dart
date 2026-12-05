@@ -38,11 +38,7 @@ void main() {
     final title = find.text('مصروف');
     expect(title, findsOneWidget);
     expect(Directionality.of(tester.element(title)), TextDirection.rtl);
-    expect(tester.widget<Text>(title).style, isNull);
-    expect(
-      DefaultTextStyle.of(tester.element(title)).style.fontFamily,
-      'Tajawal',
-    );
+    expect(tester.widget<Text>(title).style?.fontFamily, 'Tajawal');
   });
 
   testWidgets('AmountText colours income green, expense ink', (tester) async {

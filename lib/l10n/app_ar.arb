@@ -152,5 +152,16 @@
   "splitBetween": "التقسيم بين",
   "whoOwesWhom": "من يدين لمن",
   "allSettled": "لا أحد يدين بشيء",
-  "owesTo": "{from} يدين لـ{to} بـ{amount}"
+  "owesTo": "{from} يدين لـ{to} بـ{amount}",
+  "navHome": "الرئيسية",
+  "navMore": "المزيد",
+  "monthSection": "هالشهر",
+  "tools": "أدوات",
+  "qaAdd": "زيد",
+  "qaScan": "سكاني",
+  "qaAfford": "نجم؟",
+  "daysLeft": "{days, plural, =1{نهار واحد باقي} other{{days} أيام باقين}}",
+  "yourCash": "الكاش متاعك",
+  "noBudgetShort": "ما فماش ميزانية",
+  "billsDue": "فواتير جاية: {amount}"
 }

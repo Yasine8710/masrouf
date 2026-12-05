@@ -271,5 +271,30 @@
         "type": "String"
       }
     }
+  },
+  "navHome": "Accueil",
+  "navMore": "Plus",
+  "monthSection": "Ce mois",
+  "tools": "Outils",
+  "qaAdd": "Ajouter",
+  "qaScan": "Scanner",
+  "qaAfford": "Je peux ?",
+  "daysLeft": "{days, plural, =1{1 jour restant} other{{days} jours restants}}",
+  "@daysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "yourCash": "Votre liquide",
+  "noBudgetShort": "Pas encore de budget",
+  "billsDue": "Factures à venir : {amount}",
+  "@billsDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

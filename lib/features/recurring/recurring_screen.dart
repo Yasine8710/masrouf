@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/icon_well.dart';
+import '../../core/widgets/sheet.dart';
+
 import '../../core/ids.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
@@ -30,107 +33,111 @@ class RecurringScreen extends ConsumerWidget {
         onPressed: () => context.push('/recurring/new'),
         child: const Icon(Icons.add),
       ),
-      body: all.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('$e')),
-        data: (list) {
-          final suggestions = suggestRecurring(
-            ref.watch(transactionsProvider).value ?? const [],
-            list,
-            now,
-          );
-          if (list.isEmpty && suggestions.isEmpty) {
-            return Center(child: Text(l.noRecurring));
-          }
-          return ListView(
-            padding: const EdgeInsets.only(bottom: 88), // clear of the FAB
-            children: [
-              if (list.isNotEmpty)
-                ListTile(
-                  title: Text(l.upcomingBills),
-                  trailing: AmountText(
-                    upcomingBillsMillimes(list, month),
-                    kind: AmountKind.expense,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ),
-              if (list.isNotEmpty) const Divider(height: AppSpacing.sm),
-              for (final r in list)
-                ListTile(
-                  title: Text(categoryLabel(l, r.category)),
-                  subtitle: Text(
-                    [
-                      l.recurringDay(r.dueIn(month).day),
-                      if (r.note.isNotEmpty) r.note,
-                    ].join(' · '),
-                  ),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      AmountText(
-                        r.millimes,
-                        kind: r.isIncome
-                            ? AmountKind.income
-                            : AmountKind.expense,
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      r.isDoneIn(month)
-                          ? Icon(Icons.check, semanticLabel: l.confirmed)
-                          : TextButton(
-                              onPressed: () => ref
-                                  .read(recurringProvider.notifier)
-                                  .confirm(r.id, month),
-                              child: Text(l.confirm),
-                            ),
-                    ],
-                  ),
-                ),
-              if (suggestions.isNotEmpty) ...[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    0,
-                  ),
-                  child: Text(
-                    l.suggestedRecurring,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ),
-                for (final s in suggestions)
+      body: Sheet(
+        child: all.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text('$e')),
+          data: (list) {
+            final suggestions = suggestRecurring(
+              ref.watch(transactionsProvider).value ?? const [],
+              list,
+              now,
+            );
+            if (list.isEmpty && suggestions.isEmpty) {
+              return Center(child: Text(l.noRecurring));
+            }
+            return ListView(
+              padding: const EdgeInsets.only(bottom: 88), // clear of the FAB
+              children: [
+                if (list.isNotEmpty)
                   ListTile(
-                    title: Text(categoryLabel(l, s.category)),
+                    title: Text(l.upcomingBills),
+                    trailing: AmountText(
+                      upcomingBillsMillimes(list, month),
+                      kind: AmountKind.expense,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                if (list.isNotEmpty) const Divider(height: AppSpacing.sm),
+                for (final r in list)
+                  ListTile(
+                    leading: IconWell(categoryIcon(r.category)),
+                    title: Text(categoryLabel(l, r.category)),
                     subtitle: Text(
                       [
-                        l.recurringDay(s.day),
-                        formatAmount(
-                          s.millimes,
-                          Localizations.localeOf(context).languageCode,
-                        ),
-                        if (s.note.isNotEmpty) s.note,
+                        l.recurringDay(r.dueIn(month).day),
+                        if (r.note.isNotEmpty) r.note,
                       ].join(' · '),
                     ),
-                    trailing: TextButton(
-                      onPressed: () => ref
-                          .read(recurringProvider.notifier)
-                          .save(
-                            Recurring(
-                              id: newId(),
-                              isIncome: false,
-                              millimes: s.millimes,
-                              category: s.category,
-                              day: s.day,
-                              note: s.note,
-                            ),
-                          ),
-                      child: Text(l.makeRecurring),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AmountText(
+                          r.millimes,
+                          kind: r.isIncome
+                              ? AmountKind.income
+                              : AmountKind.expense,
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        r.isDoneIn(month)
+                            ? Icon(Icons.check, semanticLabel: l.confirmed)
+                            : TextButton(
+                                onPressed: () => ref
+                                    .read(recurringProvider.notifier)
+                                    .confirm(r.id, month),
+                                child: Text(l.confirm),
+                              ),
+                      ],
                     ),
                   ),
+                if (suggestions.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.lg,
+                      AppSpacing.lg,
+                      AppSpacing.lg,
+                      0,
+                    ),
+                    child: Text(
+                      l.suggestedRecurring,
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                  ),
+                  for (final s in suggestions)
+                    ListTile(
+                      leading: IconWell(categoryIcon(s.category)),
+                      title: Text(categoryLabel(l, s.category)),
+                      subtitle: Text(
+                        [
+                          l.recurringDay(s.day),
+                          formatAmount(
+                            s.millimes,
+                            Localizations.localeOf(context).languageCode,
+                          ),
+                          if (s.note.isNotEmpty) s.note,
+                        ].join(' · '),
+                      ),
+                      trailing: TextButton(
+                        onPressed: () => ref
+                            .read(recurringProvider.notifier)
+                            .save(
+                              Recurring(
+                                id: newId(),
+                                isIncome: false,
+                                millimes: s.millimes,
+                                category: s.category,
+                                day: s.day,
+                                note: s.note,
+                              ),
+                            ),
+                        child: Text(l.makeRecurring),
+                      ),
+                    ),
+                ],
               ],
-            ],
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/icon_well.dart';
+import '../../core/widgets/sheet.dart';
+
 import '../../core/ids.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_spacing.dart';
@@ -45,48 +48,53 @@ class EnvelopesScreen extends ConsumerWidget {
         onPressed: () => _edit(context, ref, null),
         child: const Icon(Icons.add),
       ),
-      body: envelopes.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Text(l.noEnvelopes, textAlign: TextAlign.center),
-              ),
-            )
-          : ListView(
-              padding: const EdgeInsets.only(bottom: 88), // clear of the FAB
-              children: [
-                for (final e in envelopes)
-                  Builder(
-                    builder: (context) {
-                      final left = envelopeLeft(e, all);
-                      return ListTile(
-                        title: Text(e.name),
-                        subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: AppSpacing.xs),
-                            LinearProgressIndicator(
-                              value: e.millimes == 0
-                                  ? 0
-                                  : (left / e.millimes).clamp(0, 1).toDouble(),
-                              color: left < 0 ? scheme.error : null,
-                            ),
-                            const SizedBox(height: AppSpacing.xs),
-                            Text(
-                              l.envelopeLeftOf(
-                                formatAmount(left, lang),
-                                formatAmount(e.millimes, lang),
+      body: Sheet(
+        child: envelopes.isEmpty
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Text(l.noEnvelopes, textAlign: TextAlign.center),
+                ),
+              )
+            : ListView(
+                padding: const EdgeInsets.only(bottom: 88), // clear of the FAB
+                children: [
+                  for (final e in envelopes)
+                    Builder(
+                      builder: (context) {
+                        final left = envelopeLeft(e, all);
+                        return ListTile(
+                          leading: const IconWell(Icons.payments_outlined),
+                          title: Text(e.name),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: AppSpacing.xs),
+                              LinearProgressIndicator(
+                                value: e.millimes == 0
+                                    ? 0
+                                    : (left / e.millimes)
+                                          .clamp(0, 1)
+                                          .toDouble(),
+                                color: left < 0 ? scheme.error : null,
                               ),
-                            ),
-                          ],
-                        ),
-                        trailing: AmountText(left), // red below zero
-                        onTap: () => _edit(context, ref, e),
-                      );
-                    },
-                  ),
-              ],
-            ),
+                              const SizedBox(height: AppSpacing.xs),
+                              Text(
+                                l.envelopeLeftOf(
+                                  formatAmount(left, lang),
+                                  formatAmount(e.millimes, lang),
+                                ),
+                              ),
+                            ],
+                          ),
+                          trailing: AmountText(left), // red below zero
+                          onTap: () => _edit(context, ref, e),
+                        );
+                      },
+                    ),
+                ],
+              ),
+      ),
     );
   }
 }

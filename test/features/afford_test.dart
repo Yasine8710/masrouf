@@ -85,7 +85,9 @@ void main() {
       findsOneWidget,
     );
 
-    final c = ProviderScope.containerOf(tester.element(find.byType(Scaffold)));
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    );
     final now = DateTime.now();
     await c
         .read(transactionsProvider.notifier)
