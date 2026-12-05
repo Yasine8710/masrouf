@@ -11,6 +11,7 @@ import '../auth/auth.dart';
 import '../budgets/budgets_store.dart';
 import '../envelopes/envelopes_store.dart';
 import '../recurring/recurring_store.dart';
+import '../seasons/seasons.dart';
 import '../sync/sync_button.dart';
 import '../sync/sync.dart';
 import '../transactions/categories.dart';
@@ -53,6 +54,8 @@ class DashboardScreen extends ConsumerWidget {
     final budget = monthBudgetTotal(budgets, today);
     final byCategory = spentByCategory(all, today).entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
+    final season = upcomingSeason(today);
+    final seasonExtra = season == null ? 0 : lastSeasonExtra(all, season);
 
     Widget card(List<Widget> children, {VoidCallback? onTap}) => Card(
       clipBehavior: Clip.antiAlias,
@@ -131,6 +134,29 @@ class DashboardScreen extends ConsumerWidget {
               ),
             ],
           ]),
+          if (season != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            card([
+              label(seasonLabel(l, season.season)),
+              Text(
+                l.seasonIn(daysBetween(today, season.start)),
+                style: text.titleLarge,
+              ),
+              if (seasonExtra > 0) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  l.seasonSaveHint(
+                    formatAmount(seasonExtra, lang),
+                    formatAmount(
+                      monthlySaving(seasonExtra, today, season.start),
+                      lang,
+                    ),
+                  ),
+                  style: text.bodySmall,
+                ),
+              ],
+            ]),
+          ],
           const SizedBox(height: AppSpacing.md),
           card(onTap: () => context.push('/budgets'), [
             label(l.spentThisMonth),

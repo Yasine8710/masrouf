@@ -891,6 +891,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ça rentre dans le disponible du jour : il resterait {perDay} par jour.'**
   String affordFits(String perDay);
+
+  /// No description provided for @seasonRamadan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ramadan'**
+  String get seasonRamadan;
+
+  /// No description provided for @seasonEidAdha.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aïd el-Kébir'**
+  String get seasonEidAdha;
+
+  /// No description provided for @seasonBackToSchool.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rentrée scolaire'**
+  String get seasonBackToSchool;
+
+  /// No description provided for @seasonSummer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Été'**
+  String get seasonSummer;
+
+  /// No description provided for @seasonIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days, plural, =0{Commence aujourd\'hui} =1{Commence demain} other{Commence dans {days} jours}}'**
+  String seasonIn(int days);
+
+  /// No description provided for @seasonSaveHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'an dernier : {extra} de plus que d\'habitude. Mettez de côté {monthly} par mois.'**
+  String seasonSaveHint(String extra, String monthly);
 }
 
 class _AppLocalizationsDelegate

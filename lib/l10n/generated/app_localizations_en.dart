@@ -430,4 +430,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String affordFits(String perDay) {
     return 'Fits today\'s safe to spend: leaves $perDay a day after.';
   }
+
+  @override
+  String get seasonRamadan => 'Ramadan';
+
+  @override
+  String get seasonEidAdha => 'Eid al-Adha';
+
+  @override
+  String get seasonBackToSchool => 'Back to school';
+
+  @override
+  String get seasonSummer => 'Summer';
+
+  @override
+  String seasonIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Starts in $days days',
+      one: 'Starts tomorrow',
+      zero: 'Starts today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonSaveHint(String extra, String monthly) {
+    return 'Last year: $extra more than usual. Put aside $monthly a month.';
+  }
 }
