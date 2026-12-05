@@ -161,3 +161,38 @@ are used). `message` in an error is safe to show to the user.
 - **Rules in the prompt:** answer only from that data and say so when the answer isn't there; no investment advice; reply in the user's language; short answers.
 - **Rate limit:** `ai_limits` table (chat: 20 per hour, 60 per day per user). Change the numbers there, no deploy needed. Each request is logged in `ai_usage` with its token counts.
 - **Model:** `claude-opus-5-5` (override with the `ANTHROPIC_MODEL` secret), low effort, server-side fallback if a safety classifier declines, prompt caching for follow-up questions.
+
+### `voice-parse`: speak a transaction (#12)
+
+```
+POST /functions/v1/voice-parse          multipart/form-data
+Authorization: Bearer <user access token>
+audio = <16 kHz mono 16-bit WAV, 0.3 to 30 s>     or     text = "khlast 12 dinar 9ahwa"
+today = 2026-12-04                                  (the phone's local date)
+
+200 { "transcript": "...", "drafts": [Draft...], "notices": [...] }
+Draft = { type, amount_millimes | null, category_id | null, category_label, occurred_on, note, needs_amount }
+400 bad_audio | audio_too_short | text_too_long | bad_request, 401, 413 audio_too_long,
+429 rate_limited, 502 stt_unavailable | ai_unavailable, 503 ai_busy
+```
+
+Pipeline: audio → speech-to-text (provider from the `STT_PROVIDER` secret) →
+Claude with the extraction prompt from the Darija spike (`functions/_shared/extract.ts`,
+same file as `spikes/darija-voice/src/extract.ts`) → drafts. All API keys stay on the server.
+
+**This function never saves.** The app shows the drafts on a confirm card and
+inserts a transaction (`source = 'voice'`) only when the user taps Save.
+
+What the app does with the answer:
+
+| Case | Response | App |
+|---|---|---|
+| Normal | one draft | confirm card, user edits or saves |
+| Several items in one sentence | several drafts, notice `several_items` | one card per draft, or a list with Save all |
+| No amount heard | `amount_millimes: null`, `needs_amount: true`, notice `missing_amount` | card opens with the amount field focused; Save disabled until filled |
+| Nothing heard / not about money | `drafts: []`, notice `nothing_heard` / `not_understood` | "Didn't catch that", offer to retry or type |
+| User fixes the transcript | send `text` instead of `audio` | re-parse without recording again |
+| No internet | (request fails) | keep the recording, offer manual entry; never block the user |
+
+Record with the `record` package as WAV, 16 kHz, mono (`RecordConfig(encoder: AudioEncoder.wav, sampleRate: 16000, numChannels: 1)`).
+Rate limit: `voice` in `ai_limits` (60 per hour, 200 per day per user).
