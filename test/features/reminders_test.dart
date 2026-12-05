@@ -26,7 +26,7 @@ Transaction spent(
   String id,
   DateTime d, {
   int millimes = 30000,
-  String category = 'leisure',
+  String category = 'going_out',
 }) => Transaction(
   id: id,
   isIncome: false,
@@ -90,7 +90,7 @@ void main() {
         const [],
         now,
       );
-      expect(s.single.category, 'leisure');
+      expect(s.single.category, 'going_out');
       expect(s.single.millimes, 30000);
       expect(s.single.day, 6); // the latest one
       expect(s.single.isIncome, isFalse);
@@ -118,7 +118,7 @@ void main() {
           id: 'r',
           isIncome: false,
           millimes: 30000,
-          category: 'leisure',
+          category: 'going_out',
           day: 3,
         ),
       ];
@@ -139,12 +139,12 @@ void main() {
             spent(
               'recurring-x-202610',
               DateTime(2026, 10, 3),
-              category: 'home',
+              category: 'rent',
             ),
             spent(
               'recurring-x-202611',
               DateTime(2026, 11, 3),
-              category: 'home',
+              category: 'rent',
             ),
             Transaction(
               id: 'p1',
@@ -199,10 +199,10 @@ void main() {
     final now = DateTime.now();
     final store = c.read(transactionsProvider.notifier);
     await store.save(
-      spent('a', DateTime(now.year, now.month - 1, 7), category: 'home'),
+      spent('a', DateTime(now.year, now.month - 1, 7), category: 'rent'),
     );
     await store.save(
-      spent('b', DateTime(now.year, now.month, 7), category: 'home'),
+      spent('b', DateTime(now.year, now.month, 7), category: 'rent'),
     );
     c.read(routerProvider).push('/recurring');
     await tester.pumpAndSettle();
@@ -214,7 +214,7 @@ void main() {
     final r = c.read(recurringProvider).value!.single;
     expect(
       [r.category, r.millimes, r.day, r.isIncome],
-      ['home', 30000, 7, false],
+      ['rent', 30000, 7, false],
     );
     expect(find.text('Comes back every month?'), findsNothing);
   });

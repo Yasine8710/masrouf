@@ -2,13 +2,16 @@ import 'package:intl/intl.dart';
 
 /// Money is stored as integer millimes (1 TND = 1000 millimes), never floats.
 
+/// The currency chosen at onboarding. Changing it relabels, never converts.
+String appCurrency = 'TND';
+
 /// Formats [millimes] for [languageCode] ('ar', 'fr', 'en'). Up to 3
 /// decimals, trailing zeros dropped (12500 -> 12.5, 12000 -> 12). Western
 /// digits in every language: Arabic formats with ar_TN, which uses 0-9.
 String formatAmount(
   int millimes,
   String languageCode, {
-  String currency = 'TND',
+  String? currency,
   bool signed = false,
 }) {
   final locale = switch (languageCode) {
@@ -20,7 +23,8 @@ String formatAmount(
     ..minimumFractionDigits = 0
     ..maximumFractionDigits = 3;
   final sign = millimes < 0 ? '-' : (signed && millimes > 0 ? '+' : '');
-  final unit = languageCode == 'ar' && currency == 'TND' ? 'د.ت' : currency;
+  final code = currency ?? appCurrency;
+  final unit = languageCode == 'ar' && code == 'TND' ? 'د.ت' : code;
   return '$sign${f.format(millimes.abs() / 1000)} $unit';
 }
 

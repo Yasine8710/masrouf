@@ -7,10 +7,13 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/amount_text.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../auth/auth.dart';
 import '../budgets/budgets_store.dart';
 import '../envelopes/envelopes_store.dart';
 import '../recurring/recurring_store.dart';
+import '../seasons/seasons.dart';
 import '../sync/sync_button.dart';
+import '../sync/sync.dart';
 import '../transactions/categories.dart';
 import '../transactions/transactions_store.dart';
 import 'safe_to_spend.dart';
@@ -51,6 +54,8 @@ class DashboardScreen extends ConsumerWidget {
     final budget = monthBudgetTotal(budgets, today);
     final byCategory = spentByCategory(all, today).entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
+    final season = upcomingSeason(today);
+    final seasonExtra = season == null ? 0 : lastSeasonExtra(all, season);
 
     Widget card(List<Widget> children, {VoidCallback? onTap}) => Card(
       clipBehavior: Clip.antiAlias,
@@ -71,7 +76,45 @@ class DashboardScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.appTitle), actions: const [SyncButton()]),
+      appBar: AppBar(
+        title: Text(l.appTitle),
+        actions: [
+          IconButton(
+            tooltip: l.canIAfford,
+            icon: const Icon(Icons.shopping_bag_outlined),
+            onPressed: () => context.push('/afford'),
+          ),
+          IconButton(
+            tooltip: l.wrapped,
+            icon: const Icon(Icons.auto_awesome_outlined),
+            onPressed: () => context.push('/wrapped'),
+          ),
+          IconButton(
+            tooltip: l.studentMode,
+            icon: const Icon(Icons.school_outlined),
+            onPressed: () => context.push('/student'),
+          ),
+          IconButton(
+            tooltip: l.sharedBudgets,
+            icon: const Icon(Icons.group_outlined),
+            onPressed: () => context.push('/shared'),
+          ),
+          IconButton(
+            tooltip: l.pet,
+            icon: const Icon(Icons.pets_outlined),
+            onPressed: () => context.push('/pet'),
+          ),
+          const SyncButton(),
+          if (ref.watch(authApiProvider).enabled)
+            IconButton(
+              tooltip: l.signOut,
+              icon: const Icon(Icons.logout),
+              // The router sends the user to /login once signed out.
+              onPressed: () =>
+                  signOutAndClear(ref, ref.read(authApiProvider).signOut),
+            ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: l.addTransaction,
         onPressed: () => context.push('/transactions/new'),
@@ -96,6 +139,29 @@ class DashboardScreen extends ConsumerWidget {
               ),
             ],
           ]),
+          if (season != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            card([
+              label(seasonLabel(l, season.season)),
+              Text(
+                l.seasonIn(daysBetween(today, season.start)),
+                style: text.titleLarge,
+              ),
+              if (seasonExtra > 0) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  l.seasonSaveHint(
+                    formatAmount(seasonExtra, lang),
+                    formatAmount(
+                      monthlySaving(seasonExtra, today, season.start),
+                      lang,
+                    ),
+                  ),
+                  style: text.bodySmall,
+                ),
+              ],
+            ]),
+          ],
           const SizedBox(height: AppSpacing.md),
           card(onTap: () => context.push('/budgets'), [
             label(l.spentThisMonth),

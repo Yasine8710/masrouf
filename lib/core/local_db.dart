@@ -76,6 +76,29 @@ class LocalDb {
         }
       });
 
+  /// True when the phone holds no entries (new phone, or after sign out).
+  Future<bool> isEmpty() async =>
+      Sqflite.firstIntValue(
+        await _db.rawQuery('select count(*) from records'),
+      ) ==
+      0;
+
+  /// Saves entries that came from the server; they count as synced.
+  Future<void> restore(List<PendingChange> items) =>
+      _db.transaction((tx) async {
+        for (final i in items) {
+          await tx.insert('records', {
+            'kind': i.kind,
+            'id': i.id,
+            'data': jsonEncode(i.data),
+            'synced': 1,
+          }, conflictAlgorithm: ConflictAlgorithm.replace);
+        }
+      });
+
+  /// Forgets every entry, so the next account on this phone starts clean.
+  Future<void> clear() => _db.delete('records');
+
   /// Deletes item [id] of [kind]; the delete waits to sync.
   Future<void> remove(String kind, String id) => _db.rawUpdate(
     'update records set deleted = 1, synced = 0, version = version + 1 '
