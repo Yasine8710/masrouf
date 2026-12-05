@@ -1,0 +1,20 @@
+{
+  "name": "masrouf-darija-voice-spike",
+  "private": true,
+  "type": "module",
+  "description": "Issue #11: can we understand Darija voice input? Compares speech-to-text providers and LLM extraction.",
+  "engines": { "node": ">=23.6" },
+  "scripts": {
+    "stt": "node src/run.ts stt",
+    "extract": "node src/run.ts extract",
+    "report": "node src/run.ts report",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
