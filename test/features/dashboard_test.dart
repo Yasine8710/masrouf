@@ -64,7 +64,7 @@ void main() {
             id: 'rent',
             isIncome: false,
             millimes: 300000,
-            category: 'home',
+            category: 'rent',
             day: 28,
           ),
         );

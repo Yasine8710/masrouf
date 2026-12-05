@@ -76,39 +76,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextMonth => 'Next month';
 
   @override
-  String get catFood => 'Food';
-
-  @override
-  String get catTransport => 'Transport';
-
-  @override
-  String get catHome => 'Housing';
-
-  @override
-  String get catBills => 'Bills';
-
-  @override
-  String get catHealth => 'Health';
-
-  @override
-  String get catShopping => 'Shopping';
-
-  @override
-  String get catLeisure => 'Leisure';
-
-  @override
-  String get catSalary => 'Salary';
-
-  @override
-  String get catScholarship => 'Scholarship';
-
-  @override
-  String get catGift => 'Gift';
-
-  @override
-  String get catOther => 'Other';
-
-  @override
   String get recurring => 'Recurring';
 
   @override
@@ -233,4 +200,312 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncDone => 'All synced';
+
+  @override
+  String get catFood => 'Food';
+
+  @override
+  String get catCoffee => 'Coffee';
+
+  @override
+  String get catTransport => 'Transport';
+
+  @override
+  String get catLouageTaxi => 'Louage and taxi';
+
+  @override
+  String get catFuel => 'Fuel';
+
+  @override
+  String get catRent => 'Rent';
+
+  @override
+  String get catBills => 'Bills (STEG, SONEDE)';
+
+  @override
+  String get catPhoneRecharge => 'Phone top-up';
+
+  @override
+  String get catInternet => 'Internet';
+
+  @override
+  String get catFamily => 'Family';
+
+  @override
+  String get catGoingOut => 'Going out';
+
+  @override
+  String get catHealth => 'Health';
+
+  @override
+  String get catEducation => 'Education';
+
+  @override
+  String get catClothes => 'Clothes';
+
+  @override
+  String get catOccasions => 'Occasions and Eid';
+
+  @override
+  String get catOtherExpense => 'Other expenses';
+
+  @override
+  String get catSalary => 'Salary';
+
+  @override
+  String get catFreelance => 'Freelance';
+
+  @override
+  String get catFamilySupport => 'Family support';
+
+  @override
+  String get catOtherIncome => 'Other income';
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get signUp => 'Sign up';
+
+  @override
+  String get signOut => 'Log out';
+
+  @override
+  String get yourName => 'Your name';
+
+  @override
+  String get yourNameRequired => 'Enter your name';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get emailInvalid => 'Enter a valid email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordRequired => 'Enter your password';
+
+  @override
+  String get passwordRule => 'At least 8 characters, with letters and digits';
+
+  @override
+  String get noAccount => 'No account? Sign up';
+
+  @override
+  String get haveAccount => 'Have an account? Log in';
+
+  @override
+  String get loginFailed => 'Wrong email or password';
+
+  @override
+  String get signUpFailed =>
+      'Couldn\'t create the account. This email may already be in use.';
+
+  @override
+  String get checkEmail =>
+      'Confirm your account with the link we emailed you, then log in.';
+
+  @override
+  String get catHome => 'Housing';
+
+  @override
+  String get catShopping => 'Shopping';
+
+  @override
+  String get catLeisure => 'Leisure';
+
+  @override
+  String get catScholarship => 'Scholarship';
+
+  @override
+  String get catGift => 'Gift';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String get welcome => 'Welcome';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
+  String get monthlyIncome => 'Monthly income';
+
+  @override
+  String get payday => 'Payday';
+
+  @override
+  String get starterBudget => 'Starter budget';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get pet => 'Companion';
+
+  @override
+  String get petHealthy => 'Healthy: on budget';
+
+  @override
+  String get petWorried => 'Worried: spending fast';
+
+  @override
+  String get petSick => 'Sick: over budget';
+
+  @override
+  String petStreak(int days) {
+    return 'Days in a row: $days';
+  }
+
+  @override
+  String get wrapped => 'Month recap';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get wrappedTopCategory => 'Top category';
+
+  @override
+  String get wrappedBiggest => 'Biggest spend';
+
+  @override
+  String get wrappedSaved => 'Saved this month';
+
+  @override
+  String get wrappedQuietDays => 'Days without spending';
+
+  @override
+  String get wrappedEntries => 'Entries logged';
+
+  @override
+  String get studentMode => 'Student mode';
+
+  @override
+  String get allowanceAmount => 'Scholarship or allowance';
+
+  @override
+  String get studentApplied => 'Student budget applied';
+
+  @override
+  String get canIAfford => 'Can I afford it?';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get affordYes => 'Yes';
+
+  @override
+  String get affordCareful => 'Careful';
+
+  @override
+  String get affordNo => 'No';
+
+  @override
+  String affordShort(String left) {
+    return 'Only $left left this month after bills.';
+  }
+
+  @override
+  String affordOverBudget(String over) {
+    return 'It puts you $over over this month\'s budget.';
+  }
+
+  @override
+  String affordEnvelope(String name, String left) {
+    return 'Your $name envelope covers it ($left left).';
+  }
+
+  @override
+  String affordOverToday(String perDay) {
+    return 'More than today\'s safe to spend: leaves $perDay a day after.';
+  }
+
+  @override
+  String affordFits(String perDay) {
+    return 'Fits today\'s safe to spend: leaves $perDay a day after.';
+  }
+
+  @override
+  String get seasonRamadan => 'Ramadan';
+
+  @override
+  String get seasonEidAdha => 'Eid al-Adha';
+
+  @override
+  String get seasonBackToSchool => 'Back to school';
+
+  @override
+  String get seasonSummer => 'Summer';
+
+  @override
+  String seasonIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Starts in $days days',
+      one: 'Starts tomorrow',
+      zero: 'Starts today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonSaveHint(String extra, String monthly) {
+    return 'Last year: $extra more than usual. Put aside $monthly a month.';
+  }
+
+  @override
+  String get scanReceipt => 'Scan a receipt';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get receiptUnreadable =>
+      'Couldn\'t find a total on this receipt. Enter the transaction by hand.';
+
+  @override
+  String get sharedBudgets => 'Shared budgets';
+
+  @override
+  String get addSharedBudget => 'New shared budget';
+
+  @override
+  String get noSharedBudgets =>
+      'Share costs with a partner, roommates or family.';
+
+  @override
+  String get sharedMembers => 'Members (emails or names, comma-separated)';
+
+  @override
+  String get sharedMembersRequired => 'Add at least two people';
+
+  @override
+  String get addSharedExpense => 'New shared expense';
+
+  @override
+  String get paidBy => 'Paid by';
+
+  @override
+  String get splitBetween => 'Split between';
+
+  @override
+  String get whoOwesWhom => 'Who owes whom';
+
+  @override
+  String get allSettled => 'All settled up';
+
+  @override
+  String owesTo(String from, String to, String amount) {
+    return '$from owes $to $amount';
+  }
 }

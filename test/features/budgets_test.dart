@@ -60,7 +60,7 @@ void main() {
           id: 'd',
           isIncome: true,
           millimes: 1000000,
-          category: 'other',
+          category: 'other_expense',
           date: DateTime(2026, 3, 5),
         ),
       ];
