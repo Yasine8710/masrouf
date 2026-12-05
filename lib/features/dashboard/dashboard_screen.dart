@@ -90,7 +90,7 @@ class DashboardScreen extends ConsumerWidget {
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacing.lg + 4,
         AppSpacing.sm,
-        AppSpacing.sm,
+        AppSpacing.lg,
         AppSpacing.lg,
       ),
       child: Column(
@@ -180,7 +180,7 @@ class DashboardScreen extends ConsumerWidget {
             l.spentThisMonth,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: text.labelMedium?.copyWith(color: Colors.white70),
+            style: text.labelMedium?.copyWith(color: Colors.white),
           ),
           const Spacer(),
           BigAmount(
