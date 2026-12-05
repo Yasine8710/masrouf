@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/masrouf-logo-dark.svg">
-    <img src="assets/brand/masrouf-logo-light.svg" width="300" alt="Masrouf">
+    <img src="assets/brand/masrouf-logo-light.svg" width="440" alt="Masrouf مصروف">
   </picture>
 </p>
 
@@ -180,8 +180,8 @@ The logo is **Kalima**: one shape that reads as the Arabic letter م (the first 
 | File | Use |
 |---|---|
 | `assets/brand/masrouf-mark.svg` | The mark alone, the master shape |
-| `assets/brand/masrouf-logo-light.svg` | Mark and wordmark, for light backgrounds |
-| `assets/brand/masrouf-logo-dark.svg` | Mark and wordmark, for dark backgrounds |
+| `assets/brand/masrouf-logo-light.svg` | Mark with the English and Arabic names, for light backgrounds |
+| `assets/brand/masrouf-logo-dark.svg` | Mark with the English and Arabic names, for dark backgrounds |
 
 The launcher icons are the mark in white on plum. After changing the mark, regenerate
 them with `python tool/brand_icons.py` (needs Pillow).
