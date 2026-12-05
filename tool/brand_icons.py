@@ -1,4 +1,5 @@
-"""Draws the Masrouf launcher icons (the Kalima mark) for Android and iOS.
+"""Draws the Masrouf launcher icons (the Kalima mark, white on plum) for Android and iOS.
+The coin slot is cut out of the mark, so the background shows through it.
 
 Run from the repo root: python tool/brand_icons.py
 Source of the shape: assets/brand/masrouf-mark.svg (same coordinates).
@@ -15,7 +16,6 @@ IOS = ROOT / "ios/Runner/Assets.xcassets/AppIcon.appiconset"
 
 PLUM = (0x1C, 0x0A, 0x1F)  # AppColors.plum
 WHITE = (0xFF, 0xFF, 0xFF)
-MAGENTA = (0xE0, 0x33, 0x8F)  # AppColors.magenta
 SS = 4  # supersampling for smooth edges
 
 
@@ -54,8 +54,11 @@ def draw(px, mark, bg=None, corner=0.0):
     def tf(x, y):
         return ((x - 3) * unit + off, (y - 4) * unit + off)
 
-    d.polygon([tf(x, y) for x, y in _outline()], fill=WHITE)
-    d.rounded_rectangle((*tf(43.5, 37.5), *tf(72.5, 44.5)), radius=3.5 * unit, fill=MAGENTA)
+    mask = Image.new("L", (s, s), 0)
+    m = ImageDraw.Draw(mask)
+    m.polygon([tf(x, y) for x, y in _outline()], fill=255)
+    m.rounded_rectangle((*tf(43.5, 37.5), *tf(72.5, 44.5)), radius=3.5 * unit, fill=0)
+    img.paste(WHITE, (0, 0, s, s), mask)
     return img.resize((px, px), Image.LANCZOS)
 
 
@@ -83,7 +86,7 @@ def main():
 
     assert big.getpixel((4, 4)) == PLUM
     assert at(58, 20) == WHITE, at(58, 20)  # top of the loop
-    assert at(58, 41) == MAGENTA, at(58, 41)  # coin slot
+    assert at(58, 41) == PLUM, at(58, 41)  # coin slot, cut out
     assert at(26, 88) == WHITE, at(26, 88)  # tail
     assert at(40, 90) == PLUM, at(40, 90)  # beside the tail
     fg = Image.open(RES / "mipmap-xxxhdpi/ic_launcher_foreground.png")
