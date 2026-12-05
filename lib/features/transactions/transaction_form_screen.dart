@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/ids.dart';
 import '../../core/money.dart';
 import '../../core/widgets/sheet.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -206,14 +205,6 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
                     ],
                     selected: {_isIncome},
                     showSelectedIcon: false,
-                    style: SegmentedButton.styleFrom(
-                      foregroundColor: AppColors.onPlumMuted,
-                      selectedForegroundColor: AppColors.plum,
-                      selectedBackgroundColor: AppColors.onPlum,
-                      side: BorderSide(
-                        color: AppColors.onPlum.withValues(alpha: 0.2),
-                      ),
-                    ),
                     onSelectionChanged: (s) => setState(() {
                       _isIncome = s.first;
                       if (!_categories.contains(_category)) _category = null;
@@ -241,15 +232,15 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
                               style: AppTypography.figure(
                                 72,
                                 _amount.isEmpty
-                                    ? AppColors.onPlumMuted
-                                    : AppColors.onPlum,
+                                    ? cs.onSurfaceVariant
+                                    : cs.onSurface,
                               ),
                             ),
                             Text(
                               ' ${currencyLabel(Localizations.localeOf(context).languageCode)}',
                               style: AppTypography.figure(
                                 30,
-                                AppColors.onPlumMuted,
+                                cs.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -263,9 +254,7 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
                       child: Text(
                         l.amountInvalid,
                         textAlign: TextAlign.center,
-                        style: text.bodySmall?.copyWith(
-                          color: const Color(0xFFFFB4AB),
-                        ),
+                        style: text.bodySmall?.copyWith(color: cs.error),
                       ),
                     ),
                 ],

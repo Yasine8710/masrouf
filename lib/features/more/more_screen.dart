@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/icon_well.dart';
 import '../../core/widgets/sheet.dart';
@@ -18,10 +19,12 @@ class MoreScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final cs = Theme.of(context).colorScheme;
+    final tints = AppTints.of(context);
+    var n = 0; // each row takes the next tint
     Widget item(IconData icon, String label, VoidCallback onTap) => ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       minVerticalPadding: AppSpacing.md,
-      leading: IconWell(icon),
+      leading: IconWell(icon, tint: tints[n++ % tints.length]),
       title: Text(label),
       trailing: Icon(Icons.chevron_right_rounded, color: cs.onSurfaceVariant),
       onTap: onTap,

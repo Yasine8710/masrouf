@@ -9,8 +9,8 @@ abstract final class AppSpacing {
 }
 
 abstract final class AppRadius {
-  static const double sm = 10; // chips
-  static const double md = 14; // inputs, buttons
-  static const double lg = 20; // cards
-  static const double xl = 28; // sheets
+  static const double sm = 12; // chips
+  static const double md = 16; // inputs, icon wells
+  static const double lg = 24; // cards, tiles
+  static const double xl = 28; // sheets, the hero card
 }

@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,11 +40,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
             onPressed: () => scanReceipt(context),
           ),
         ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l.addTransaction,
-        onPressed: () => context.push('/transactions/new'),
-        child: const Icon(Icons.add),
       ),
       body: Sheet(
         child: Column(
