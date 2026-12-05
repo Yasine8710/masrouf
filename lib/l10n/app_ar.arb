@@ -131,5 +131,11 @@
   "affordOverBudget": "ستتجاوز ميزانية الشهر بـ {over}.",
   "affordEnvelope": "ظرف {name} يغطيه (بقي {left}).",
   "affordOverToday": "أكثر من المتاح اليوم: سيبقى {perDay} في اليوم.",
-  "affordFits": "ضمن المتاح اليوم: سيبقى {perDay} في اليوم."
+  "affordFits": "ضمن المتاح اليوم: سيبقى {perDay} في اليوم.",
+  "seasonRamadan": "رمضان",
+  "seasonEidAdha": "عيد الأضحى",
+  "seasonBackToSchool": "العودة المدرسية",
+  "seasonSummer": "الصيف",
+  "seasonIn": "{days, plural, =0{يبدأ اليوم} =1{يبدأ غدًا} =2{يبدأ بعد يومين} few{يبدأ بعد {days} أيام} other{يبدأ بعد {days} يومًا}}",
+  "seasonSaveHint": "العام الماضي: {extra} أكثر من المعتاد. ادّخر {monthly} في الشهر."
 }

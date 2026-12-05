@@ -432,4 +432,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String affordFits(String perDay) {
     return 'Ça rentre dans le disponible du jour : il resterait $perDay par jour.';
   }
+
+  @override
+  String get seasonRamadan => 'Ramadan';
+
+  @override
+  String get seasonEidAdha => 'Aïd el-Kébir';
+
+  @override
+  String get seasonBackToSchool => 'Rentrée scolaire';
+
+  @override
+  String get seasonSummer => 'Été';
+
+  @override
+  String seasonIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Commence dans $days jours',
+      one: 'Commence demain',
+      zero: 'Commence aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonSaveHint(String extra, String monthly) {
+    return 'L\'an dernier : $extra de plus que d\'habitude. Mettez de côté $monthly par mois.';
+  }
 }

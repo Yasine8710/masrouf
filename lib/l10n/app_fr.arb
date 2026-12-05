@@ -220,5 +220,28 @@
         "type": "String"
       }
     }
+  },
+  "seasonRamadan": "Ramadan",
+  "seasonEidAdha": "Aïd el-Kébir",
+  "seasonBackToSchool": "Rentrée scolaire",
+  "seasonSummer": "Été",
+  "seasonIn": "{days, plural, =0{Commence aujourd'hui} =1{Commence demain} other{Commence dans {days} jours}}",
+  "@seasonIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonSaveHint": "L'an dernier : {extra} de plus que d'habitude. Mettez de côté {monthly} par mois.",
+  "@seasonSaveHint": {
+    "placeholders": {
+      "extra": {
+        "type": "String"
+      },
+      "monthly": {
+        "type": "String"
+      }
+    }
   }
 }

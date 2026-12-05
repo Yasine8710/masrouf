@@ -131,5 +131,11 @@
   "affordOverBudget": "It puts you {over} over this month's budget.",
   "affordEnvelope": "Your {name} envelope covers it ({left} left).",
   "affordOverToday": "More than today's safe to spend: leaves {perDay} a day after.",
-  "affordFits": "Fits today's safe to spend: leaves {perDay} a day after."
+  "affordFits": "Fits today's safe to spend: leaves {perDay} a day after.",
+  "seasonRamadan": "Ramadan",
+  "seasonEidAdha": "Eid al-Adha",
+  "seasonBackToSchool": "Back to school",
+  "seasonSummer": "Summer",
+  "seasonIn": "{days, plural, =0{Starts today} =1{Starts tomorrow} other{Starts in {days} days}}",
+  "seasonSaveHint": "Last year: {extra} more than usual. Put aside {monthly} a month."
 }
