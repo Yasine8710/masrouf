@@ -13,9 +13,9 @@ The build is unsigned (`--no-codesign`). It proves the app compiles for iOS; it 
 Needs a paid Apple Developer account ($99/year). Once it exists:
 
 1. In App Store Connect, create the app with bundle id `tn.masrouf.masrouf`.
-2. Create an App Store Connect API key (Users and Access → Integrations). Note the issuer id, key id and the `.p8` file.
-3. Add them as repo secrets: `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY`.
-4. Add a signed job to the workflow: `flutter build ipa` with automatic signing through the API key, then upload the `.ipa` to TestFlight with `xcrun altool --upload-app` (or fastlane `pilot`).
+2. Create an App Store Connect API key with Admin access (Users and Access → Integrations); automatic signing needs it to create the certificate and profile. Note the issuer id, key id and the `.p8` file.
+3. Add them as repo secrets: `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY` (the whole `.p8` file text), plus `APPLE_TEAM_ID`. Until all four exist, the `testflight` job is skipped, not failed.
+4. Run the `testflight` job: Actions → iOS build → Run workflow on `main`.
 5. Add testers in TestFlight. They install through the TestFlight app.
 
 ## Cost

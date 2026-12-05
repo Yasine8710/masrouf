@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/amount_text.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../receipt/receipt_scan.dart';
 import 'categories.dart';
 import 'transaction.dart';
 import 'transactions_store.dart';
@@ -30,7 +31,16 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     final lang = Localizations.localeOf(context).toString();
     final all = ref.watch(transactionsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.transactions)),
+      appBar: AppBar(
+        title: Text(l.transactions),
+        actions: [
+          IconButton(
+            tooltip: l.scanReceipt,
+            icon: const Icon(Icons.document_scanner_outlined),
+            onPressed: () => scanReceipt(context),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: l.addTransaction,
         onPressed: () => context.push('/transactions/new'),

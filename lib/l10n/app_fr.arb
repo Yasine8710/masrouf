@@ -25,17 +25,6 @@
   "transactionDeleted": "Transaction supprimée",
   "previousMonth": "Mois précédent",
   "nextMonth": "Mois suivant",
-  "catFood": "Alimentation",
-  "catTransport": "Transport",
-  "catHome": "Logement",
-  "catBills": "Factures",
-  "catHealth": "Santé",
-  "catShopping": "Achats",
-  "catLeisure": "Loisirs",
-  "catSalary": "Salaire",
-  "catScholarship": "Bourse",
-  "catGift": "Cadeau",
-  "catOther": "Autre",
   "recurring": "Récurrents",
   "addRecurring": "Nouveau récurrent",
   "dayOfMonth": "Jour du mois",
@@ -80,8 +69,12 @@
   "envelopeLeftOf": "{left} restants sur {total}",
   "@envelopeLeftOf": {
     "placeholders": {
-      "left": {"type": "String"},
-      "total": {"type": "String"}
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
     }
   },
   "envelopeName": "Nom",
@@ -93,7 +86,9 @@
   "billDueTomorrow": "{name} à payer demain",
   "@billDueTomorrow": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "billRemindersChannel": "Rappels de factures",
@@ -103,8 +98,178 @@
   "syncPending": "En attente de synchronisation : {count}",
   "@syncPending": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
-  "syncDone": "Tout est synchronisé"
+  "syncDone": "Tout est synchronisé",
+  "catFood": "Alimentation",
+  "catCoffee": "Café",
+  "catTransport": "Transport",
+  "catLouageTaxi": "Louage et taxi",
+  "catFuel": "Carburant",
+  "catRent": "Loyer",
+  "catBills": "Factures STEG et SONEDE",
+  "catPhoneRecharge": "Recharge téléphone",
+  "catInternet": "Internet",
+  "catFamily": "Famille",
+  "catGoingOut": "Sorties",
+  "catHealth": "Santé et pharmacie",
+  "catEducation": "Études",
+  "catClothes": "Vêtements",
+  "catOccasions": "Fêtes et occasions",
+  "catOtherExpense": "Autres dépenses",
+  "catSalary": "Salaire",
+  "catFreelance": "Freelance",
+  "catFamilySupport": "Aide familiale",
+  "catOtherIncome": "Autres revenus",
+  "logIn": "Se connecter",
+  "signUp": "Créer un compte",
+  "signOut": "Se déconnecter",
+  "yourName": "Votre prénom",
+  "yourNameRequired": "Entrez votre prénom",
+  "email": "E-mail",
+  "emailInvalid": "Entrez un e-mail valide",
+  "password": "Mot de passe",
+  "passwordRequired": "Entrez votre mot de passe",
+  "passwordRule": "8 caractères minimum, avec des lettres et des chiffres",
+  "noAccount": "Pas de compte ? Créer un compte",
+  "haveAccount": "Déjà un compte ? Se connecter",
+  "loginFailed": "E-mail ou mot de passe incorrect",
+  "signUpFailed": "Impossible de créer le compte. Cet e-mail est peut-être déjà utilisé.",
+  "checkEmail": "Confirmez votre compte avec le lien reçu par e-mail, puis connectez-vous.",
+  "catHome": "Logement",
+  "catShopping": "Achats",
+  "catLeisure": "Loisirs",
+  "catScholarship": "Bourse",
+  "catGift": "Cadeau",
+  "catOther": "Autre",
+  "welcome": "Bienvenue",
+  "currency": "Devise",
+  "monthlyIncome": "Revenu mensuel",
+  "payday": "Jour de paie",
+  "starterBudget": "Budget de départ",
+  "start": "Commencer",
+  "pet": "Compagnon",
+  "petHealthy": "En forme : budget respecté",
+  "petWorried": "Inquiet : vous dépensez vite",
+  "petSick": "Malade : budget dépassé",
+  "petStreak": "Jours de suite : {days}",
+  "@petStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "wrapped": "Récap du mois",
+  "share": "Partager",
+  "wrappedTopCategory": "Catégorie principale",
+  "wrappedBiggest": "Plus grosse dépense",
+  "wrappedSaved": "Épargne du mois",
+  "wrappedQuietDays": "Jours sans dépense",
+  "wrappedEntries": "Opérations notées",
+  "studentMode": "Mode étudiant",
+  "allowanceAmount": "Bourse ou argent de poche",
+  "studentApplied": "Budget étudiant appliqué",
+  "canIAfford": "Je peux me le permettre ?",
+  "price": "Prix",
+  "affordYes": "Oui",
+  "affordCareful": "Prudence",
+  "affordNo": "Non",
+  "affordShort": "Il ne reste que {left} ce mois-ci après les factures.",
+  "@affordShort": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "affordOverBudget": "Vous dépasseriez votre budget du mois de {over}.",
+  "@affordOverBudget": {
+    "placeholders": {
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "affordEnvelope": "Votre enveloppe {name} le couvre (reste {left}).",
+  "@affordEnvelope": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "affordOverToday": "Plus que le disponible du jour : il resterait {perDay} par jour.",
+  "@affordOverToday": {
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      }
+    }
+  },
+  "affordFits": "Ça rentre dans le disponible du jour : il resterait {perDay} par jour.",
+  "@affordFits": {
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonRamadan": "Ramadan",
+  "seasonEidAdha": "Aïd el-Kébir",
+  "seasonBackToSchool": "Rentrée scolaire",
+  "seasonSummer": "Été",
+  "seasonIn": "{days, plural, =0{Commence aujourd'hui} =1{Commence demain} other{Commence dans {days} jours}}",
+  "@seasonIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonSaveHint": "L'an dernier : {extra} de plus que d'habitude. Mettez de côté {monthly} par mois.",
+  "@seasonSaveHint": {
+    "placeholders": {
+      "extra": {
+        "type": "String"
+      },
+      "monthly": {
+        "type": "String"
+      }
+    }
+  },
+  "scanReceipt": "Scanner un ticket",
+  "takePhoto": "Prendre une photo",
+  "chooseFromGallery": "Choisir dans la galerie",
+  "receiptUnreadable": "Total introuvable sur ce ticket. Saisissez la transaction à la main.",
+  "sharedBudgets": "Budgets partagés",
+  "addSharedBudget": "Nouveau budget partagé",
+  "noSharedBudgets": "Partagez les dépenses avec un conjoint, des colocataires ou la famille.",
+  "sharedMembers": "Membres (e-mails ou noms, séparés par des virgules)",
+  "sharedMembersRequired": "Ajoutez au moins deux personnes",
+  "addSharedExpense": "Nouvelle dépense partagée",
+  "paidBy": "Payé par",
+  "splitBetween": "Partager entre",
+  "whoOwesWhom": "Qui doit quoi",
+  "allSettled": "Tout est réglé",
+  "owesTo": "{from} doit {amount} à {to}",
+  "@owesTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

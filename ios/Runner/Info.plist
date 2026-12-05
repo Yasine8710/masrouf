@@ -24,6 +24,10 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Masrouf uses the camera to scan a receipt into a transaction.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Masrouf reads a receipt photo you pick to fill in a transaction.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

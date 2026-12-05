@@ -2,27 +2,74 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/supabase.dart';
 import 'core/theme/app_theme.dart';
 
 import 'package:intl/intl.dart';
 
+import 'features/auth/auth.dart';
+import 'features/auth/login_screen.dart';
 import 'features/budgets/budgets_screen.dart';
+import 'features/dashboard/afford_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
 import 'features/envelopes/envelopes_screen.dart';
+import 'features/pet/pet_screen.dart';
 import 'features/recurring/recurring_form_screen.dart';
 import 'features/recurring/recurring_screen.dart';
 import 'features/reminders/reminders.dart';
+import 'features/shared/shared_screen.dart';
+import 'features/sms/sms_parser.dart';
+import 'features/student/student_screen.dart';
 import 'features/transactions/transaction_form_screen.dart';
 import 'features/transactions/transactions_screen.dart';
+import 'features/wrapped/wrapped_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
-final routerProvider = Provider<GoRouter>(
-  (ref) => GoRouter(
+final routerProvider = Provider<GoRouter>((ref) {
+  final authOn = ref.read(authApiProvider).enabled;
+  // Re-runs the redirect on sign in and sign out without rebuilding the router.
+  final user = ValueNotifier(ref.read(userIdProvider));
+  ref.listen(userIdProvider, (_, next) => user.value = next);
+  ref.onDispose(user.dispose);
+  return GoRouter(
+    refreshListenable: user,
+    redirect: (context, state) {
+      // Still loading the saved session: stay put rather than flash login.
+      if (!authOn || user.value.isLoading) return null;
+      final atLogin = state.matchedLocation == '/login';
+      if (user.value.value == null) return atLogin ? null : '/login';
+      return atLogin ? '/' : null;
+    },
     routes: [
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(path: '/', builder: (context, state) => const DashboardScreen()),
+      GoRoute(path: '/pet', builder: (context, state) => const PetScreen()),
+      GoRoute(
+        path: '/afford',
+        builder: (context, state) => const AffordScreen(),
+      ),
+      GoRoute(
+        path: '/wrapped',
+        builder: (context, state) => const WrappedScreen(),
+      ),
+      GoRoute(
+        path: '/student',
+        builder: (context, state) => const StudentScreen(),
+      ),
       GoRoute(
         path: '/budgets',
         builder: (context, state) => const BudgetsScreen(),
+      ),
+      GoRoute(
+        path: '/shared',
+        builder: (context, state) => const SharedScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (context, state) =>
+                SharedBudgetScreen(id: state.pathParameters['id']!),
+          ),
+        ],
       ),
       GoRoute(
         path: '/envelopes',
@@ -34,7 +81,16 @@ final routerProvider = Provider<GoRouter>(
         routes: [
           GoRoute(
             path: 'new',
-            builder: (context, state) => const TransactionFormScreen(),
+            builder: (context, state) => TransactionFormScreen(
+              note: switch (state.extra) {
+                final String s => s,
+                _ => null,
+              },
+              prefill: switch (state.extra) {
+                final ParsedSms p => p,
+                _ => null,
+              },
+            ),
           ),
           GoRoute(
             path: ':id',
@@ -54,8 +110,8 @@ final routerProvider = Provider<GoRouter>(
         ],
       ),
     ],
-  ),
-);
+  );
+});
 
 /// The phone's language if we have it, else French.
 Locale resolveLocale(Locale? device, Iterable<Locale> supported) =>

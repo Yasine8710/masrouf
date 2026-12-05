@@ -173,7 +173,7 @@ class _LimitDialogState extends State<_LimitDialog> {
           autofocus: true,
           decoration: InputDecoration(
             labelText: l.budgetLimit,
-            suffixText: 'TND',
+            suffixText: appCurrency,
           ),
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           validator: (v) =>

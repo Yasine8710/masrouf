@@ -1,30 +1,55 @@
 import '../../l10n/generated/app_localizations.dart';
 
-// shortcut: fixed keys until categories come from the database (#3 seed,
-// #8 custom categories); keep these keys in the seed so data matches.
+/// The default category keys, the same as `default_categories` in the
+/// database (supabase/migrations), in the same order. Entries store the key;
+/// the sync turns it into the user's category id on the server.
+// shortcut: default categories only; custom categories (#8) need names
+// from the database instead of these labels.
 const expenseCategories = [
   'food',
+  'coffee',
   'transport',
-  'home',
+  'louage_taxi',
+  'fuel',
+  'rent',
   'bills',
+  'phone_recharge',
+  'internet',
+  'family',
+  'going_out',
   'health',
-  'shopping',
-  'leisure',
-  'other',
+  'education',
+  'clothes',
+  'occasions',
+  'other_expense',
 ];
-const incomeCategories = ['salary', 'scholarship', 'gift', 'other'];
+const incomeCategories = [
+  'salary',
+  'freelance',
+  'family_support',
+  'other_income',
+];
 
 String categoryLabel(AppLocalizations l, String key) => switch (key) {
   'food' => l.catFood,
+  'coffee' => l.catCoffee,
   'transport' => l.catTransport,
-  'home' => l.catHome,
+  'louage_taxi' => l.catLouageTaxi,
+  'fuel' => l.catFuel,
+  'rent' => l.catRent,
   'bills' => l.catBills,
+  'phone_recharge' => l.catPhoneRecharge,
+  'internet' => l.catInternet,
+  'family' => l.catFamily,
+  'going_out' => l.catGoingOut,
   'health' => l.catHealth,
-  'shopping' => l.catShopping,
-  'leisure' => l.catLeisure,
+  'education' => l.catEducation,
+  'clothes' => l.catClothes,
+  'occasions' => l.catOccasions,
+  'other_expense' => l.catOtherExpense,
   'salary' => l.catSalary,
-  'scholarship' => l.catScholarship,
-  'gift' => l.catGift,
-  'other' => l.catOther,
+  'freelance' => l.catFreelance,
+  'family_support' => l.catFamilySupport,
+  'other_income' => l.catOtherIncome,
   _ => key,
 };
