@@ -243,5 +243,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "scanReceipt": "Scanner un ticket",
+  "takePhoto": "Prendre une photo",
+  "chooseFromGallery": "Choisir dans la galerie",
+  "receiptUnreadable": "Total introuvable sur ce ticket. Saisissez la transaction à la main."
 }

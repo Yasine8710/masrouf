@@ -137,5 +137,9 @@
   "seasonBackToSchool": "Back to school",
   "seasonSummer": "Summer",
   "seasonIn": "{days, plural, =0{Starts today} =1{Starts tomorrow} other{Starts in {days} days}}",
-  "seasonSaveHint": "Last year: {extra} more than usual. Put aside {monthly} a month."
+  "seasonSaveHint": "Last year: {extra} more than usual. Put aside {monthly} a month.",
+  "scanReceipt": "Scan a receipt",
+  "takePhoto": "Take a photo",
+  "chooseFromGallery": "Choose from gallery",
+  "receiptUnreadable": "Couldn't find a total on this receipt. Enter the transaction by hand."
 }
