@@ -17,6 +17,7 @@ import 'features/pet/pet_screen.dart';
 import 'features/recurring/recurring_form_screen.dart';
 import 'features/recurring/recurring_screen.dart';
 import 'features/reminders/reminders.dart';
+import 'features/shared/shared_screen.dart';
 import 'features/sms/sms_parser.dart';
 import 'features/student/student_screen.dart';
 import 'features/transactions/transaction_form_screen.dart';
@@ -58,6 +59,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/budgets',
         builder: (context, state) => const BudgetsScreen(),
+      ),
+      GoRoute(
+        path: '/shared',
+        builder: (context, state) => const SharedScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (context, state) =>
+                SharedBudgetScreen(id: state.pathParameters['id']!),
+          ),
+        ],
       ),
       GoRoute(
         path: '/envelopes',

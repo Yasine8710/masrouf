@@ -472,4 +472,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get receiptUnreadable =>
       'Couldn\'t find a total on this receipt. Enter the transaction by hand.';
+
+  @override
+  String get sharedBudgets => 'Shared budgets';
+
+  @override
+  String get addSharedBudget => 'New shared budget';
+
+  @override
+  String get noSharedBudgets =>
+      'Share costs with a partner, roommates or family.';
+
+  @override
+  String get sharedMembers => 'Members (emails or names, comma-separated)';
+
+  @override
+  String get sharedMembersRequired => 'Add at least two people';
+
+  @override
+  String get addSharedExpense => 'New shared expense';
+
+  @override
+  String get paidBy => 'Paid by';
+
+  @override
+  String get splitBetween => 'Split between';
+
+  @override
+  String get whoOwesWhom => 'Who owes whom';
+
+  @override
+  String get allSettled => 'All settled up';
+
+  @override
+  String owesTo(String from, String to, String amount) {
+    return '$from owes $to $amount';
+  }
 }

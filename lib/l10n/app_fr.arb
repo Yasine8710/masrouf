@@ -247,5 +247,29 @@
   "scanReceipt": "Scanner un ticket",
   "takePhoto": "Prendre une photo",
   "chooseFromGallery": "Choisir dans la galerie",
-  "receiptUnreadable": "Total introuvable sur ce ticket. Saisissez la transaction à la main."
+  "receiptUnreadable": "Total introuvable sur ce ticket. Saisissez la transaction à la main.",
+  "sharedBudgets": "Budgets partagés",
+  "addSharedBudget": "Nouveau budget partagé",
+  "noSharedBudgets": "Partagez les dépenses avec un conjoint, des colocataires ou la famille.",
+  "sharedMembers": "Membres (e-mails ou noms, séparés par des virgules)",
+  "sharedMembersRequired": "Ajoutez au moins deux personnes",
+  "addSharedExpense": "Nouvelle dépense partagée",
+  "paidBy": "Payé par",
+  "splitBetween": "Partager entre",
+  "whoOwesWhom": "Qui doit quoi",
+  "allSettled": "Tout est réglé",
+  "owesTo": "{from} doit {amount} à {to}",
+  "@owesTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

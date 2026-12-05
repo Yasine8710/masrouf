@@ -474,4 +474,41 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get receiptUnreadable =>
       'Total introuvable sur ce ticket. Saisissez la transaction à la main.';
+
+  @override
+  String get sharedBudgets => 'Budgets partagés';
+
+  @override
+  String get addSharedBudget => 'Nouveau budget partagé';
+
+  @override
+  String get noSharedBudgets =>
+      'Partagez les dépenses avec un conjoint, des colocataires ou la famille.';
+
+  @override
+  String get sharedMembers =>
+      'Membres (e-mails ou noms, séparés par des virgules)';
+
+  @override
+  String get sharedMembersRequired => 'Ajoutez au moins deux personnes';
+
+  @override
+  String get addSharedExpense => 'Nouvelle dépense partagée';
+
+  @override
+  String get paidBy => 'Payé par';
+
+  @override
+  String get splitBetween => 'Partager entre';
+
+  @override
+  String get whoOwesWhom => 'Qui doit quoi';
+
+  @override
+  String get allSettled => 'Tout est réglé';
+
+  @override
+  String owesTo(String from, String to, String amount) {
+    return '$from doit $amount à $to';
+  }
 }

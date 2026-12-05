@@ -95,6 +95,11 @@ class DashboardScreen extends ConsumerWidget {
             onPressed: () => context.push('/student'),
           ),
           IconButton(
+            tooltip: l.sharedBudgets,
+            icon: const Icon(Icons.group_outlined),
+            onPressed: () => context.push('/shared'),
+          ),
+          IconButton(
             tooltip: l.pet,
             icon: const Icon(Icons.pets_outlined),
             onPressed: () => context.push('/pet'),
