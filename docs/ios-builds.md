@@ -8,6 +8,23 @@
 
 The build is unsigned (`--no-codesign`). It proves the app compiles for iOS; it can't be installed on a phone.
 
+## Free test install (Codemagic + Sideloadly)
+
+No paid account, no GitHub Actions. Codemagic (cloud Mac) builds an unsigned `.ipa` from `codemagic.yaml`; Sideloadly on Windows signs it with a free Apple ID and installs it over USB. The app expires after 7 days: run Sideloadly again to renew. The build has no Supabase keys, so it skips login and keeps data on the phone.
+
+One time:
+
+1. **Codemagic**: sign in with GitHub, add `Yasine8710/masrouf`, choose "codemagic.yaml".
+2. **PC**: install iTunes and iCloud from apple.com (not the Microsoft Store), then Sideloadly.
+3. **iPhone**: after the first install, turn on Settings > Privacy & Security > Developer Mode, then trust your Apple ID under General > VPN & Device Management.
+
+Each build:
+
+1. Codemagic > Start new build > workflow `iphone-test`, branch `main`. Download `masrouf.ipa`.
+2. Plug in the iPhone, open Sideloadly, drop the `.ipa`, enter your Apple ID, Start.
+
+If Sideloadly can't reach Apple (some Tunisian ISPs block `gsa.apple.com`), turn on Cloudflare WARP on the PC.
+
 ## Installing on a real iPhone (TestFlight)
 
 Needs a paid Apple Developer account ($99/year). Once it exists:

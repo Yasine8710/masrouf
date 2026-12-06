@@ -1,0 +1,28 @@
+# Test build for your own iPhone: unsigned .ipa made on a Codemagic Mac,
+# signed on your PC by Sideloadly (free Apple ID, valid 7 days).
+# Not a release pipeline (that is TestFlight in .github/workflows/ios.yml).
+# Steps: docs/ios-builds.md, "Free test install".
+workflows:
+  iphone-test:
+    name: iPhone test build (unsigned)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      flutter: 3.50.1
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events: []
+    scripts:
+      - name: Packages
+        script: flutter pub get
+      # No Supabase keys: the app skips login and keeps data on the phone.
+      - name: Build without signing
+        script: flutter build ios --release --no-codesign
+      - name: Package the .ipa
+        script: |
+          cd build/ios/iphoneos
+          mkdir Payload && cp -R Runner.app Payload/
+          zip -qr masrouf.ipa Payload
+    artifacts:
+      - build/ios/iphoneos/masrouf.ipa
