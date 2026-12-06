@@ -78,7 +78,7 @@ void main() {
     );
     expect(find.text(formatAmount(safe, 'en')), findsOneWidget);
     expect(find.text('Bills still due: 300 TND'), findsOneWidget);
-    // The magenta card: spent this month against the monthly limit.
+    // The sky month card: spent this month against the monthly limit.
     expect(find.text('150 TND'), findsOneWidget);
     expect(find.text('Monthly limit: 200 TND'), findsOneWidget);
 

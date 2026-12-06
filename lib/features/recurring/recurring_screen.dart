@@ -7,6 +7,7 @@ import '../../core/widgets/sheet.dart';
 
 import '../../core/ids.dart';
 import '../../core/money.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/amount_text.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -61,7 +62,10 @@ class RecurringScreen extends ConsumerWidget {
                 if (list.isNotEmpty) const Divider(height: AppSpacing.sm),
                 for (final r in list)
                   ListTile(
-                    leading: IconWell(categoryIcon(r.category)),
+                    leading: IconWell(
+                      categoryIcon(r.category),
+                      tint: AppTints.forKey(context, r.category),
+                    ),
                     title: Text(categoryLabel(l, r.category)),
                     subtitle: Text(
                       [
@@ -105,7 +109,10 @@ class RecurringScreen extends ConsumerWidget {
                   ),
                   for (final s in suggestions)
                     ListTile(
-                      leading: IconWell(categoryIcon(s.category)),
+                      leading: IconWell(
+                        categoryIcon(s.category),
+                        tint: AppTints.forKey(context, s.category),
+                      ),
                       title: Text(categoryLabel(l, s.category)),
                       subtitle: Text(
                         [

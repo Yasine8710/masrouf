@@ -184,9 +184,12 @@ class MasroufApp extends ConsumerWidget {
         final l = Localizations.localeOf(context);
         final dark =
             MediaQuery.platformBrightnessOf(context) == Brightness.dark;
-        // Light status icons on the plum header; nav bar icons on the sheet.
+        // Status and nav bar icons follow the light or dark canvas.
+        final bars = dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark;
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.light.copyWith(
+          value: bars.copyWith(
             systemNavigationBarColor: Colors.transparent,
             systemNavigationBarIconBrightness: dark
                 ? Brightness.light

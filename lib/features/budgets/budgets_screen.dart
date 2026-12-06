@@ -101,7 +101,10 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
                   final limit = limits[c];
                   final used = spent[c] ?? 0;
                   return ListTile(
-                    leading: IconWell(categoryIcon(c)),
+                    leading: IconWell(
+                      categoryIcon(c),
+                      tint: AppTints.forKey(context, c),
+                    ),
                     title: Text(categoryLabel(l, c)),
                     subtitle: limit == null
                         ? Text(l.noBudget)

@@ -6,9 +6,9 @@ import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
-/// Every screen: plum header (the scaffold ground, app bar on it in white)
+/// Every screen: a light canvas (the scaffold ground, app bar on it in ink)
 /// and a white sheet with rounded top corners for the content ([Sheet]).
-/// Plum filled buttons, magenta for the active tab and the main card,
+/// Ink filled buttons, a gold round add button, gold progress,
 /// Archivo / Tajawal.
 abstract final class AppTheme {
   static ThemeData light(Locale locale) => _build(locale, Brightness.light);
@@ -19,17 +19,16 @@ abstract final class AppTheme {
     final dark = b == Brightness.dark;
     final ink = dark ? AppColors.darkInk : AppColors.ink;
     final paper = dark ? AppColors.darkPaper : AppColors.paper;
-    final header = dark ? AppColors.darkPlum : AppColors.plum;
+    final canvas = dark ? AppColors.darkCanvas : AppColors.canvas;
     final sunken = dark ? AppColors.darkSunken : AppColors.sunken;
     final muted = dark ? AppColors.darkMuted : AppColors.muted;
     final rule = dark ? AppColors.darkRule : AppColors.rule;
     final control = dark ? AppColors.darkControl : AppColors.control;
     final error = dark ? AppColors.darkError : AppColors.error;
-    // Main actions: plum on white; in dark mode the sheet is plum-black, so
-    // the action turns light.
-    final action = dark ? AppColors.darkInk : AppColors.plum;
-    final onAction = dark ? AppColors.plum : AppColors.onPlum;
-    final magenta = dark ? AppColors.magenta : AppColors.magentaText;
+    // Main actions: ink on white; in dark mode the action turns light.
+    final action = dark ? AppColors.darkInk : AppColors.ink;
+    final onAction = dark ? AppColors.darkCanvas : AppColors.paper;
+    final slate = dark ? AppColors.darkSlate : AppColors.slate;
 
     final cs = ColorScheme(
       brightness: b,
@@ -37,12 +36,12 @@ abstract final class AppTheme {
       onPrimary: onAction,
       primaryContainer: sunken,
       onPrimaryContainer: ink,
-      secondary: AppColors.violet,
-      onSecondary: AppColors.onPlum,
-      tertiary: magenta,
-      onTertiary: AppColors.onPlum,
+      secondary: AppColors.gold,
+      onSecondary: AppColors.onGold,
+      tertiary: slate,
+      onTertiary: AppColors.onSlate,
       error: error,
-      onError: AppColors.onPlum,
+      onError: dark ? AppColors.darkCanvas : AppColors.paper,
       surface: paper,
       onSurface: ink,
       onSurfaceVariant: muted,
@@ -53,8 +52,8 @@ abstract final class AppTheme {
       surfaceContainerLowest: paper,
       outline: control,
       outlineVariant: rule,
-      inverseSurface: header,
-      onInverseSurface: AppColors.onPlum,
+      inverseSurface: slate,
+      onInverseSurface: AppColors.onSlate,
     );
 
     // Component themes take these styles as-is, so merge onto the platform
@@ -75,24 +74,26 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: b,
       colorScheme: cs,
-      // The plum shows above the sheet: that is the header.
-      scaffoldBackgroundColor: header,
+      // The canvas shows above the sheet: that is the header.
+      scaffoldBackgroundColor: canvas,
       fontFamily: AppTypography.familyFor(locale),
       textTheme: text,
       extensions: [dark ? MoneyColors.dark : MoneyColors.light],
       dividerTheme: DividerThemeData(color: rule, thickness: 1, space: 1),
       appBarTheme: AppBarTheme(
-        backgroundColor: header,
-        foregroundColor: AppColors.onPlum,
+        backgroundColor: canvas,
+        foregroundColor: ink,
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
-        systemOverlayStyle: SystemUiOverlayStyle.light,
+        systemOverlayStyle: dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
         toolbarHeight: 64,
-        titleTextStyle: text.headlineSmall?.copyWith(color: AppColors.onPlum),
-        iconTheme: const IconThemeData(color: AppColors.onPlum),
-        actionsIconTheme: const IconThemeData(color: AppColors.onPlum),
+        titleTextStyle: text.headlineSmall?.copyWith(color: ink),
+        iconTheme: IconThemeData(color: ink),
+        actionsIconTheme: IconThemeData(color: ink),
       ),
       cardTheme: CardThemeData(
         color: paper,
@@ -104,13 +105,14 @@ abstract final class AppTheme {
           side: BorderSide(color: rule),
         ),
       ),
+      // The add button: a gold circle, as in the nav.
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: action,
-        foregroundColor: onAction,
-        elevation: 3,
-        highlightElevation: 6,
+        backgroundColor: AppColors.gold,
+        foregroundColor: AppColors.onGold,
+        elevation: 2,
+        highlightElevation: 4,
         extendedTextStyle: text.labelLarge,
-        shape: const StadiumBorder(),
+        shape: const CircleBorder(),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -160,14 +162,14 @@ abstract final class AppTheme {
         subtitleTextStyle: text.bodySmall?.copyWith(color: muted, fontSize: 13),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: magenta,
-        linearTrackColor: sunken,
+        color: dark ? AppColors.gold : AppColors.goldDeep,
+        linearTrackColor: dark ? AppColors.darkSunken : AppColors.rule,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: header,
-        contentTextStyle: text.bodyMedium?.copyWith(color: AppColors.onPlum),
-        actionTextColor: AppColors.mint,
+        backgroundColor: slate,
+        contentTextStyle: text.bodyMedium?.copyWith(color: AppColors.onSlate),
+        actionTextColor: AppColors.gold,
         shape: shape,
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -179,6 +181,9 @@ abstract final class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: paper,
         surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+        ),
       ),
       popupMenuTheme: PopupMenuThemeData(
         color: paper,
