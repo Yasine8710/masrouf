@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Near-black and green. The app is dark: a near-black canvas, charcoal
-/// sheets and cards, one dark hero card. Green is the main accent (buttons,
-/// the add button, the open tab, "left to spend"); green also means money
-/// in, pink money out, in tiles and charts. Colour on amounts still means
-/// something: income green, near-limit amber, over red. A light theme is
-/// kept (neutral grey, deep green accent) for tests and later use.
+/// Black and purple, after the reference design. The app is dark: a pure
+/// black canvas, near-black sheets and tiles, one purple hero card. Purple
+/// is the main accent (buttons, the add button, the open tab); green means
+/// money in and "left to spend", pink money out, in tiles and charts.
+/// Colour on amounts still means something: income green, near-limit
+/// amber, over red. A light theme is kept (lavender-grey, same purple) for
+/// tests and later use.
 abstract final class AppColors {
   static const canvas = Color(0xFFF2F3F1); // screen ground, behind sheets
   static const ink = Color(0xFF171A1D);
@@ -16,15 +17,15 @@ abstract final class AppColors {
   static const control = Color(0xFF848C92); // control outlines, >= 3:1
 
   // The accent (light theme): buttons, the add button, the open tab.
-  static const accent = Color(0xFF2E7D32); // white on it is 5:1
-  static const accentDeep = Color(0xFF1B5E20);
-  static const accentSoft = Color(0xFFE3F1DC); // open tab, chips
+  static const accent = Color(0xFF6B62AA); // white on it is 5.3:1
+  static const accentDeep = Color(0xFF574F96);
+  static const accentSoft = Color(0xFFECEAF8); // open tab, chips
 
-  // The hero card is dark in both themes, like a bank card.
-  static const hero = Color(0xFF242A31);
-  static const heroDeep = Color(0xFF111418);
+  // The hero card is purple in both themes, like a bank card.
+  static const hero = Color(0xFF6B62AA);
+  static const heroDeep = Color(0xFF4F4790);
   static const onHero = Color(0xFFFFFFFF);
-  static const onHeroMuted = Color(0xFFB4BDC4); // >= 4.5:1 on hero
+  static const onHeroMuted = Color(0xFFEDEBFA); // >= 4.5:1 on hero
 
   // Money in and out, for tiles and charts (not for small text).
   static const leaf = Color(0xFFE6F1DA); // "left to spend" tile
@@ -42,26 +43,26 @@ abstract final class AppColors {
   static const peach = Color(0xFFFBE8DD);
   static const peachDeep = Color(0xFF9A4E26);
 
-  static const darkCanvas = Color(0xFF07090B); // almost black
+  static const darkCanvas = Color(0xFF000000); // pure black
   static const darkInk = Color(0xFFF1F3F4);
-  static const darkPaper = Color(0xFF111417); // the sheet in dark mode
-  static const darkSunken = Color(0xFF1B1F24); // tiles, tracks, inputs
-  static const darkMuted = Color(0xFF9AA3AA); // >= 4.5:1 on darkPaper
-  static const darkRule = Color(0xFF252A30);
-  static const darkControl = Color(0xFF6E777E);
-  static const darkAccent = Color(0xFF9BE15D); // near-black on it is 13:1
-  static const darkHero = Color(0xFF1E2329);
-  static const darkHeroDeep = Color(0xFF0D0F12);
-  static const darkAccentSoft = Color(0xFF1C2A16);
-  static const darkOnAccentSoft = Color(0xFFB4EC86);
-  static const darkLeaf = Color(0xFF14211A);
-  static const darkLeafBar = Color(0xFF8ED45A);
-  static const darkPink = Color(0xFFF2557F);
-  static const darkMint = Color(0xFF112B28);
+  static const darkPaper = Color(0xFF0B0B0F); // the sheet in dark mode
+  static const darkSunken = Color(0xFF16161C); // tiles, tracks, inputs
+  static const darkMuted = Color(0xFF9C9CAB); // >= 4.5:1 on darkPaper
+  static const darkRule = Color(0xFF222229);
+  static const darkControl = Color(0xFF6C6C79);
+  static const darkAccent = Color(0xFF6B62AA); // white on it is 5.3:1
+  static const darkHero = Color(0xFF6B62AA);
+  static const darkHeroDeep = Color(0xFF4A4288);
+  static const darkAccentSoft = Color(0xFF1E1B33);
+  static const darkOnAccentSoft = Color(0xFFBDB6F2);
+  static const darkLeaf = Color(0xFF101C12);
+  static const darkLeafBar = Color(0xFF8FC85A);
+  static const darkPink = Color(0xFFF27A9E);
+  static const darkMint = Color(0xFF0D1F1C);
   static const darkOnMint = Color(0xFF7FE0CF);
-  static const darkSky = Color(0xFF13233A);
+  static const darkSky = Color(0xFF0F1A2B);
   static const darkOnSky = Color(0xFF94C6F5);
-  static const darkPeach = Color(0xFF2E1D18);
+  static const darkPeach = Color(0xFF231612);
   static const darkOnPeach = Color(0xFFFFAE8F);
 
   static const income = Color(0xFF1E7A4C);

@@ -25,7 +25,7 @@ import '../transactions/transaction_row.dart';
 import '../transactions/transactions_store.dart';
 import 'safe_to_spend.dart';
 
-/// Home, most useful first. On the canvas: the dark hero card with safe to
+/// Home, most useful first. On the canvas: the purple hero card with safe to
 /// spend today and the month's income and expenses. On the sheet: how much
 /// of the budget is left (with today's pace), quick actions, spending by
 /// category, the last six months, cash and the recap, the latest entries.
@@ -214,7 +214,7 @@ class DashboardScreen extends ConsumerWidget {
                 child: ListView(
                   padding: const EdgeInsets.only(
                     top: AppSpacing.lg,
-                    bottom: AppSpacing.xl,
+                    bottom: 96, // clear of the add button
                   ),
                   children: [
                     padded(
@@ -360,7 +360,7 @@ class _Round extends StatelessWidget {
   }
 }
 
-/// The dark hero card: safe to spend today, big; the month's income and
+/// The purple hero card: safe to spend today, big; the month's income and
 /// expenses side by side underneath.
 class _HeroCard extends StatelessWidget {
   const _HeroCard({
@@ -393,7 +393,6 @@ class _HeroCard extends StatelessWidget {
               ? const [AppColors.darkHero, AppColors.darkHeroDeep]
               : const [AppColors.hero, AppColors.heroDeep],
         ),
-        border: dark ? Border.all(color: AppColors.darkRule) : null,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: dark ? 0.5 : 0.2),
@@ -427,8 +426,8 @@ class _HeroCard extends StatelessWidget {
               Expanded(
                 child: _Stat(
                   icon: Icons.south_west_rounded,
-                  fill: dark ? AppColors.darkLeaf : AppColors.leaf,
-                  on: dark ? AppColors.darkLeafBar : AppColors.leafDeep,
+                  fill: AppColors.leaf,
+                  on: AppColors.leafDeep,
                   label: l.income,
                   millimes: income,
                 ),
@@ -437,8 +436,8 @@ class _HeroCard extends StatelessWidget {
               Expanded(
                 child: _Stat(
                   icon: Icons.north_east_rounded,
-                  fill: dark ? const Color(0xFF2E1520) : AppColors.pinkSoft,
-                  on: dark ? AppColors.darkPink : AppColors.pinkDeep,
+                  fill: AppColors.pinkSoft,
+                  on: AppColors.pinkDeep,
                   label: l.expense,
                   millimes: spent,
                 ),

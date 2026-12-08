@@ -26,7 +26,7 @@ abstract final class AppTheme {
     final error = dark ? AppColors.darkError : AppColors.error;
     // Main actions: green; in dark mode a bright green with black on it.
     final action = dark ? AppColors.darkAccent : AppColors.accent;
-    final onAction = dark ? AppColors.darkCanvas : AppColors.onHero;
+    const onAction = AppColors.onHero; // white on purple, both themes
     final accentSoft = dark ? AppColors.darkAccentSoft : AppColors.accentSoft;
     final onAccentSoft = dark ? AppColors.darkOnAccentSoft : AppColors.accent;
     final pink = dark ? AppColors.darkPink : AppColors.pink;
