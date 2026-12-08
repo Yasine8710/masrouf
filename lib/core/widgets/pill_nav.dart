@@ -6,7 +6,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
 /// The app's four tabs in one floating pill, two on each side of a raised
-/// gold add button. The bar sits on the sheet colour, so it reads as part
+/// violet add button. The bar sits on the sheet colour, so it reads as part
 /// of every tab's white sheet.
 class PillNavShell extends StatelessWidget {
   const PillNavShell({super.key, required this.shell});
@@ -73,8 +73,8 @@ class PillNavShell extends StatelessWidget {
                       border: Border.all(color: cs.outlineVariant),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.slateDeep.withValues(
-                            alpha: dark ? 0.3 : 0.05,
+                          color: AppColors.violetDeep.withValues(
+                            alpha: dark ? 0.3 : 0.08,
                           ),
                           blurRadius: 24,
                           offset: const Offset(0, 8),
@@ -108,11 +108,12 @@ class PillNavShell extends StatelessWidget {
   }
 }
 
-/// The raised gold circle in the middle of the nav: add a transaction.
+/// The raised violet square in the middle of the nav: add a transaction.
 class _AddButton extends StatelessWidget {
   const _AddButton({required this.tooltip, required this.onTap});
 
   static const size = 60.0;
+  static const _radius = 18.0;
 
   final String tooltip;
   final VoidCallback onTap;
@@ -126,28 +127,24 @@ class _AddButton extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          shape: BoxShape.circle,
+          borderRadius: BorderRadius.circular(_radius + 4),
           // A ring of sheet colour lifts the button off the pill.
           border: Border.all(color: cs.surface, width: 4),
           boxShadow: [
             BoxShadow(
-              color: AppColors.goldDeep.withValues(alpha: 0.2),
+              color: AppColors.violetDeep.withValues(alpha: 0.25),
               blurRadius: 16,
               offset: const Offset(0, 4),
             ),
           ],
         ),
         child: Material(
-          color: AppColors.gold,
-          shape: const CircleBorder(),
+          color: cs.primary,
+          borderRadius: BorderRadius.circular(_radius),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
-            child: const Icon(
-              Icons.add_rounded,
-              size: 30,
-              color: AppColors.onGold,
-            ),
+            child: Icon(Icons.add_rounded, size: 30, color: cs.onPrimary),
           ),
         ),
       ),
@@ -185,20 +182,20 @@ class _Tab extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // The open tab: a filled ink pill behind the icon.
+            // The open tab: a lavender pill behind a violet icon.
             AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeOutCubic,
-              width: 44,
+              width: 52,
               height: 30,
               decoration: BoxDecoration(
-                color: selected ? cs.primary : Colors.transparent,
+                color: selected ? cs.primaryContainer : Colors.transparent,
                 borderRadius: BorderRadius.circular(15),
               ),
               child: Icon(
                 selected ? selectedIcon : icon,
                 size: 20,
-                color: selected ? cs.onPrimary : cs.onSurfaceVariant,
+                color: selected ? cs.onPrimaryContainer : cs.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 3),
@@ -212,7 +209,9 @@ class _Tab extends StatelessWidget {
                   maxLines: 1,
                   style: text.labelSmall?.copyWith(
                     fontSize: 11,
-                    color: selected ? cs.onSurface : cs.onSurfaceVariant,
+                    color: selected
+                        ? cs.onPrimaryContainer
+                        : cs.onSurfaceVariant,
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                   ),
                 ),

@@ -552,4 +552,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String billsDue(String amount) {
     return 'فواتير جاية: $amount';
   }
+
+  @override
+  String get leftToSpend => 'باقي للمصروف';
+
+  @override
+  String get lastSixMonths => 'آخر 6 شهور';
 }

@@ -163,5 +163,7 @@
   "daysLeft": "{days, plural, =1{نهار واحد باقي} other{{days} أيام باقين}}",
   "yourCash": "الكاش متاعك",
   "noBudgetShort": "ما فماش ميزانية",
-  "billsDue": "فواتير جاية: {amount}"
+  "billsDue": "فواتير جاية: {amount}",
+  "leftToSpend": "باقي للمصروف",
+  "lastSixMonths": "آخر 6 شهور"
 }

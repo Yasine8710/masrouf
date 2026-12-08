@@ -35,8 +35,10 @@ void main() {
       const ProviderScope(child: MasroufApp(locale: Locale('ar'))),
     );
     await tester.pumpAndSettle();
-    final title = find.text('مصروف');
-    expect(title, findsOneWidget);
+    // "مصروف" is also the Arabic "Expense" label on the home card: the title
+    // is the first one, in the header.
+    final title = find.text('مصروف').first;
+    expect(find.text('مصروف'), findsNWidgets(2));
     expect(Directionality.of(tester.element(title)), TextDirection.rtl);
     expect(tester.widget<Text>(title).style?.fontFamily, 'Tajawal');
   });

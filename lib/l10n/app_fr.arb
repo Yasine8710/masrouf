@@ -296,5 +296,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "leftToSpend": "Reste à dépenser",
+  "lastSixMonths": "6 derniers mois"
 }

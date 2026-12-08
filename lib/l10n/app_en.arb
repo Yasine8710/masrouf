@@ -163,5 +163,7 @@
   "daysLeft": "{days, plural, =1{1 day left} other{{days} days left}}",
   "yourCash": "Your cash",
   "noBudgetShort": "No budget yet",
-  "billsDue": "Bills still due: {amount}"
+  "billsDue": "Bills still due: {amount}",
+  "leftToSpend": "Left to spend",
+  "lastSixMonths": "Last 6 months"
 }
