@@ -6,7 +6,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
 /// The app's four tabs in one floating pill, two on each side of a raised
-/// violet add button. The bar sits on the sheet colour, so it reads as part
+/// accent add button. The bar sits on the sheet colour, so it reads as part
 /// of every tab's white sheet.
 class PillNavShell extends StatelessWidget {
   const PillNavShell({super.key, required this.shell});
@@ -73,7 +73,7 @@ class PillNavShell extends StatelessWidget {
                       border: Border.all(color: cs.outlineVariant),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.violetDeep.withValues(
+                          color: Colors.black.withValues(
                             alpha: dark ? 0.3 : 0.08,
                           ),
                           blurRadius: 24,
@@ -108,7 +108,7 @@ class PillNavShell extends StatelessWidget {
   }
 }
 
-/// The raised violet square in the middle of the nav: add a transaction.
+/// The raised accent square in the middle of the nav: add a transaction.
 class _AddButton extends StatelessWidget {
   const _AddButton({required this.tooltip, required this.onTap});
 
@@ -132,7 +132,7 @@ class _AddButton extends StatelessWidget {
           border: Border.all(color: cs.surface, width: 4),
           boxShadow: [
             BoxShadow(
-              color: AppColors.violetDeep.withValues(alpha: 0.25),
+              color: Colors.black.withValues(alpha: 0.25),
               blurRadius: 16,
               offset: const Offset(0, 4),
             ),
@@ -182,7 +182,7 @@ class _Tab extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // The open tab: a lavender pill behind a violet icon.
+            // The open tab: a accentSoft pill behind a accent icon.
             AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeOutCubic,

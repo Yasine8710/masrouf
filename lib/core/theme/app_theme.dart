@@ -6,10 +6,9 @@ import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
-/// Every screen: a lavender canvas (navy in dark mode) with the app bar on
-/// it, and a white sheet with rounded top corners for the content
-/// ([Sheet]). Violet buttons, a violet rounded-square add button, violet
-/// progress, Archivo / Tajawal.
+/// Every screen: a near-black canvas with the app bar on it, and a charcoal
+/// sheet with rounded top corners for the content ([Sheet]). Green buttons,
+/// a green rounded-square add button, green progress, Archivo / Tajawal.
 abstract final class AppTheme {
   static ThemeData light(Locale locale) => _build(locale, Brightness.light);
 
@@ -25,11 +24,11 @@ abstract final class AppTheme {
     final rule = dark ? AppColors.darkRule : AppColors.rule;
     final control = dark ? AppColors.darkControl : AppColors.control;
     final error = dark ? AppColors.darkError : AppColors.error;
-    // Main actions: violet; in dark mode a lighter violet with navy on it.
-    final action = dark ? AppColors.darkViolet : AppColors.violet;
-    final onAction = dark ? AppColors.darkCanvas : AppColors.onViolet;
-    final lavender = dark ? AppColors.darkLavender : AppColors.lavender;
-    final onLavender = dark ? AppColors.darkOnLavender : AppColors.violet;
+    // Main actions: green; in dark mode a bright green with black on it.
+    final action = dark ? AppColors.darkAccent : AppColors.accent;
+    final onAction = dark ? AppColors.darkCanvas : AppColors.onHero;
+    final accentSoft = dark ? AppColors.darkAccentSoft : AppColors.accentSoft;
+    final onAccentSoft = dark ? AppColors.darkOnAccentSoft : AppColors.accent;
     final pink = dark ? AppColors.darkPink : AppColors.pink;
     final snack = dark ? AppColors.darkSunken : AppColors.ink;
 
@@ -37,8 +36,8 @@ abstract final class AppTheme {
       brightness: b,
       primary: action,
       onPrimary: onAction,
-      primaryContainer: lavender,
-      onPrimaryContainer: onLavender,
+      primaryContainer: accentSoft,
+      onPrimaryContainer: onAccentSoft,
       secondary: pink,
       onSecondary: AppColors.paper,
       tertiary: dark ? AppColors.darkLeafBar : AppColors.leafDeep,
@@ -108,7 +107,7 @@ abstract final class AppTheme {
           side: BorderSide(color: rule),
         ),
       ),
-      // The add button: a violet rounded square, as in the nav.
+      // The add button: a accent rounded square, as in the nav.
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: action,
         foregroundColor: onAction,
@@ -157,11 +156,11 @@ abstract final class AppTheme {
         ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: lavender,
+        backgroundColor: accentSoft,
         side: BorderSide.none,
         shape: const StadiumBorder(),
-        labelStyle: text.labelMedium?.copyWith(color: onLavender),
-        iconTheme: IconThemeData(color: onLavender, size: 18),
+        labelStyle: text.labelMedium?.copyWith(color: onAccentSoft),
+        iconTheme: IconThemeData(color: onAccentSoft, size: 18),
       ),
       listTileTheme: ListTileThemeData(
         iconColor: ink,
@@ -169,13 +168,13 @@ abstract final class AppTheme {
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: action,
-        linearTrackColor: lavender,
+        linearTrackColor: accentSoft,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: snack,
         contentTextStyle: text.bodyMedium?.copyWith(color: AppColors.darkInk),
-        actionTextColor: AppColors.darkOnLavender,
+        actionTextColor: AppColors.darkOnAccentSoft,
         shape: shape,
       ),
       bottomSheetTheme: BottomSheetThemeData(

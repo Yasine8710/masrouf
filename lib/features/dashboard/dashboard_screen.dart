@@ -25,7 +25,7 @@ import '../transactions/transaction_row.dart';
 import '../transactions/transactions_store.dart';
 import 'safe_to_spend.dart';
 
-/// Home, most useful first. On the canvas: the violet card with safe to
+/// Home, most useful first. On the canvas: the dark hero card with safe to
 /// spend today and the month's income and expenses. On the sheet: how much
 /// of the budget is left (with today's pace), quick actions, spending by
 /// category, the last six months, cash and the recap, the latest entries.
@@ -284,7 +284,7 @@ class _Empty extends StatelessWidget {
   );
 }
 
-/// The app mark: a white "M" on a violet rounded square.
+/// The app mark: a white "M" on a accent rounded square.
 class _Logo extends StatelessWidget {
   const _Logo();
 
@@ -313,7 +313,7 @@ class _Logo extends StatelessWidget {
   }
 }
 
-/// A small lavender pill (days left in the month).
+/// A small accentSoft pill (days left in the month).
 class _Chip extends StatelessWidget {
   const _Chip(this.label);
   final String label;
@@ -360,7 +360,7 @@ class _Round extends StatelessWidget {
   }
 }
 
-/// The violet card: safe to spend today, big; the month's income and
+/// The dark hero card: safe to spend today, big; the month's income and
 /// expenses side by side underneath.
 class _HeroCard extends StatelessWidget {
   const _HeroCard({
@@ -380,7 +380,7 @@ class _HeroCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
-    const muted = AppColors.onVioletMuted;
+    const muted = AppColors.onHeroMuted;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg + 4),
@@ -391,11 +391,12 @@ class _HeroCard extends StatelessWidget {
           end: AlignmentDirectional.bottomEnd,
           colors: dark
               ? const [AppColors.darkHero, AppColors.darkHeroDeep]
-              : const [AppColors.violet, AppColors.violetDeep],
+              : const [AppColors.hero, AppColors.heroDeep],
         ),
+        border: dark ? Border.all(color: AppColors.darkRule) : null,
         boxShadow: [
           BoxShadow(
-            color: AppColors.violetDeep.withValues(alpha: dark ? 0.4 : 0.2),
+            color: Colors.black.withValues(alpha: dark ? 0.5 : 0.2),
             blurRadius: 24,
             offset: const Offset(0, 10),
           ),
@@ -412,7 +413,7 @@ class _HeroCard extends StatelessWidget {
           BigAmount(
             safe,
             size: 44,
-            color: AppColors.onViolet,
+            color: AppColors.onHero,
             softColor: muted,
             negativeColor: const Color(0xFFFFC2CD),
           ),
@@ -426,8 +427,8 @@ class _HeroCard extends StatelessWidget {
               Expanded(
                 child: _Stat(
                   icon: Icons.south_west_rounded,
-                  fill: AppColors.leaf,
-                  on: AppColors.leafDeep,
+                  fill: dark ? AppColors.darkLeaf : AppColors.leaf,
+                  on: dark ? AppColors.darkLeafBar : AppColors.leafDeep,
                   label: l.income,
                   millimes: income,
                 ),
@@ -436,8 +437,8 @@ class _HeroCard extends StatelessWidget {
               Expanded(
                 child: _Stat(
                   icon: Icons.north_east_rounded,
-                  fill: AppColors.pinkSoft,
-                  on: AppColors.pinkDeep,
+                  fill: dark ? const Color(0xFF2E1520) : AppColors.pinkSoft,
+                  on: dark ? AppColors.darkPink : AppColors.pinkDeep,
                   label: l.expense,
                   millimes: spent,
                 ),
@@ -490,9 +491,7 @@ class _Stat extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: text.labelSmall?.copyWith(
-                  color: AppColors.onVioletMuted,
-                ),
+                style: text.labelSmall?.copyWith(color: AppColors.onHeroMuted),
               ),
               FittedBox(
                 fit: BoxFit.scaleDown,
@@ -500,7 +499,7 @@ class _Stat extends StatelessWidget {
                 child: Text(
                   formatAmount(millimes, lang),
                   textDirection: TextDirection.ltr,
-                  style: AppTypography.figure(17, AppColors.onViolet),
+                  style: AppTypography.figure(17, AppColors.onHero),
                 ),
               ),
             ],
@@ -671,7 +670,7 @@ class _PaceBar extends StatelessWidget {
   );
 }
 
-/// A quick action: a soft tile with a round violet badge and a label.
+/// A quick action: a soft tile with a round accent badge and a label.
 class _Action extends StatelessWidget {
   const _Action({
     required this.icon,
