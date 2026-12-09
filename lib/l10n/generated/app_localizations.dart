@@ -1089,6 +1089,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Factures à venir : {amount}'**
   String billsDue(String amount);
+
+  /// No description provided for @leftToSpend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reste à dépenser'**
+  String get leftToSpend;
+
+  /// No description provided for @lastSixMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'6 derniers mois'**
+  String get lastSixMonths;
 }
 
 class _AppLocalizationsDelegate

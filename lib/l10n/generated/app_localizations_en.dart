@@ -554,4 +554,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String billsDue(String amount) {
     return 'Bills still due: $amount';
   }
+
+  @override
+  String get leftToSpend => 'Left to spend';
+
+  @override
+  String get lastSixMonths => 'Last 6 months';
 }

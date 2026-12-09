@@ -33,7 +33,7 @@ class MoreScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.navMore)),
       body: Sheet(
         child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+          padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: 88),
           children: [
             item(
               Icons.payments_outlined,

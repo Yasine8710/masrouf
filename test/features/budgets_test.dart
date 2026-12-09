@@ -117,12 +117,12 @@ void main() {
     await tx.save(expense('a', 80000, 'food', thisMonth));
     await tester.pumpAndSettle();
     expect(find.text('80 TND of 100 TND'), findsOneWidget);
-    expect(barColor(tester), AppColors.warning);
+    expect(barColor(tester), AppColors.darkWarning); // the app is dark
 
     await tx.save(expense('b', 20500, 'food', thisMonth));
     await tester.pumpAndSettle();
     expect(find.text('100.5 TND of 100 TND'), findsOneWidget);
-    expect(barColor(tester), AppColors.error);
+    expect(barColor(tester), AppColors.darkError);
   });
 
   testWidgets('rejects a bad limit, empty removes it', (tester) async {
