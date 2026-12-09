@@ -35,6 +35,9 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
   String _amount = ''; // what the keypad typed, e.g. "8,5"
   bool _showErrors = false;
   final _note = TextEditingController();
+  // Keeps the note field alive when the layout swaps on keyboard open/close;
+  // a rebuilt TextField would drop focus and close the keyboard at once.
+  final _fieldsKey = GlobalKey();
   bool _isIncome = false;
   String? _category;
   String? _envelope; // cash envelope id, null = card or bank
@@ -246,6 +249,7 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
       ),
     );
     final fields = Column(
+      key: _fieldsKey,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: AppSpacing.lg),

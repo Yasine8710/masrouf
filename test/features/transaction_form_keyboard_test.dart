@@ -79,4 +79,18 @@ void main() {
     await tester.pump();
     expect(noteFocused(), isFalse);
   });
+
+  for (final (w, h, kb) in [(430.0, 1400.0, 100.0), (360.0, 640.0, 300.0)]) {
+    testWidgets('the note keeps focus when the keyboard comes up on a '
+        '${w.toInt()}x${h.toInt()} screen', (tester) async {
+      await openForm(tester, w, h);
+      await tester.ensureVisible(find.byType(TextField));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(TextField));
+      await tester.pump();
+      expect(noteFocused(), isTrue);
+      await showKeyboard(tester, kb);
+      expect(noteFocused(), isTrue); // the layout swap must not drop focus
+    });
+  }
 }
