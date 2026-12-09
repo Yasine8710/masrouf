@@ -74,6 +74,7 @@ void main() {
       today: today,
       income: 1000000,
       spent: 150000,
+      spentToday: 150000, // every expense above is dated today
       upcomingBills: 300000,
     );
     expect(find.text(formatAmount(safe, 'en')), findsOneWidget);

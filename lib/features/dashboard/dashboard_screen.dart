@@ -46,11 +46,15 @@ class DashboardScreen extends ConsumerWidget {
     final spent = month
         .where((t) => !t.isIncome)
         .fold(0, (s, t) => s + t.millimes);
+    final spentToday = month
+        .where((t) => !t.isIncome && DateUtils.isSameDay(t.date, today))
+        .fold(0, (s, t) => s + t.millimes);
     final bills = upcomingBillsMillimes(recurring, today);
     final safe = safeToSpendToday(
       today: today,
       income: income,
       spent: spent,
+      spentToday: spentToday,
       upcomingBills: bills,
       // shortcut: no savings goals yet; pass the goal amount once they exist.
     );

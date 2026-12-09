@@ -59,10 +59,10 @@ void main() {
         ask(100000, envelopes: {'Food': 50000}),
         Verdict.careful,
         AffordReason.overToday,
-        18181,
+        -72728,
       );
-      expectAnswer(ask(20000), Verdict.yes, AffordReason.fits, 25454);
-      expectAnswer(ask(27272), Verdict.yes, AffordReason.fits, 24793);
+      expectAnswer(ask(20000), Verdict.yes, AffordReason.fits, 7272);
+      expectAnswer(ask(27272), Verdict.yes, AffordReason.fits, 0);
       expect(ask(27273).verdict, Verdict.careful);
     });
   });

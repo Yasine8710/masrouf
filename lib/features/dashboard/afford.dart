@@ -7,7 +7,8 @@ enum AffordReason { short, overBudget, envelope, overToday, fits }
 
 /// The answer to "can I afford it?". [millimes] is the figure the why line
 /// shows: what is left (short), the overrun (overBudget), the envelope's cash
-/// (envelope) or safe to spend per day after buying (overToday, fits).
+/// (envelope) or what is left of today's safe to spend after buying
+/// (overToday, fits; negative when it goes over).
 class Affordability {
   const Affordability(
     this.verdict,
@@ -32,6 +33,7 @@ Affordability canIAfford({
   required int income,
   required int spent,
   required int upcomingBills,
+  int spentToday = 0,
   int budget = 0,
   Map<String, int> envelopes = const {},
 }) {
@@ -51,14 +53,16 @@ Affordability canIAfford({
       return Affordability(Verdict.yes, AffordReason.envelope, e.value, e.key);
     }
   }
-  int perDay(int s) => safeToSpendToday(
+  // Bought today, so it comes off today's safe to spend in full.
+  int perDay(int extra) => safeToSpendToday(
     today: today,
     income: income,
-    spent: s,
+    spent: spent + extra,
+    spentToday: spentToday + extra,
     upcomingBills: upcomingBills,
   );
-  final after = perDay(spent + amount);
-  return amount > perDay(spent)
+  final after = perDay(amount);
+  return amount > perDay(0)
       ? Affordability(Verdict.careful, AffordReason.overToday, after)
       : Affordability(Verdict.yes, AffordReason.fits, after);
 }

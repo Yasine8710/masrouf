@@ -423,12 +423,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String affordOverToday(String perDay) {
-    return 'More than today\'s safe to spend: leaves $perDay a day after.';
+    return 'More than today\'s safe to spend: leaves $perDay for today.';
   }
 
   @override
   String affordFits(String perDay) {
-    return 'Fits today\'s safe to spend: leaves $perDay a day after.';
+    return 'Fits today\'s safe to spend: leaves $perDay for today.';
   }
 
   @override

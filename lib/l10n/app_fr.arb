@@ -205,7 +205,7 @@
       }
     }
   },
-  "affordOverToday": "Plus que le disponible du jour : il resterait {perDay} par jour.",
+  "affordOverToday": "Plus que le disponible du jour : il resterait {perDay} pour aujourd'hui.",
   "@affordOverToday": {
     "placeholders": {
       "perDay": {
@@ -213,7 +213,7 @@
       }
     }
   },
-  "affordFits": "Ça rentre dans le disponible du jour : il resterait {perDay} par jour.",
+  "affordFits": "Ça rentre dans le disponible du jour : il resterait {perDay} pour aujourd'hui.",
   "@affordFits": {
     "placeholders": {
       "perDay": {
