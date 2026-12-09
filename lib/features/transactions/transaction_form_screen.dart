@@ -171,6 +171,177 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
     final whole = _amount.isEmpty ? '0' : _amount.split(',').first;
     final decimals = _amount.contains(',') ? _amount.split(',').last : '';
 
+    // The phone keyboard is up (typing the note): the keypad steps aside
+    // and the whole form scrolls, so nothing overflows on small screens.
+    // Tapping the amount closes the keyboard and brings the keypad back.
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final header = GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.md,
+          AppSpacing.lg,
+          AppSpacing.lg,
+        ),
+        child: Column(
+          children: [
+            SegmentedButton<bool>(
+              segments: [
+                ButtonSegment(value: false, label: Text(l.expense)),
+                ButtonSegment(value: true, label: Text(l.income)),
+              ],
+              selected: {_isIncome},
+              showSelectedIcon: false,
+              onSelectionChanged: (s) => setState(() {
+                _isIncome = s.first;
+                if (!_categories.contains(_category)) _category = null;
+              }),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            // The amount, typed by the keypad below. Digits stay LTR.
+            Semantics(
+              label: l.amount,
+              value:
+                  '$_amount ${currencyLabel(Localizations.localeOf(context).languageCode)}',
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Text(
+                        decimals.isEmpty && !_amount.contains(',')
+                            ? whole
+                            : '$whole,$decimals',
+                        style: AppTypography.figure(
+                          72,
+                          _amount.isEmpty ? cs.onSurfaceVariant : cs.onSurface,
+                        ),
+                      ),
+                      Text(
+                        ' ${currencyLabel(Localizations.localeOf(context).languageCode)}',
+                        style: AppTypography.figure(30, cs.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            if (amountError)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.xs),
+                child: Text(
+                  l.amountInvalid,
+                  textAlign: TextAlign.center,
+                  style: text.bodySmall?.copyWith(color: cs.error),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    final fields = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: AppSpacing.lg),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            ActionChip(
+              avatar: const Icon(Icons.event_rounded, size: 18),
+              label: Text(
+                _date == today ? l.today : DateFormat.MMMEd(lang).format(_date),
+              ),
+              tooltip: l.date,
+              onPressed: _pickDate,
+            ),
+            if (!_isIncome && envelopes.isNotEmpty)
+              PopupMenuButton<String?>(
+                tooltip: l.paidFrom,
+                initialValue: _envelope,
+                onSelected: (e) => setState(() => _envelope = e),
+                itemBuilder: (_) => [
+                  PopupMenuItem(child: Text(l.paidByCard)),
+                  for (final e in envelopes)
+                    PopupMenuItem(value: e.id, child: Text(e.name)),
+                ],
+                child: Chip(
+                  avatar: const Icon(Icons.payments_rounded, size: 18),
+                  label: Text(
+                    envelopes
+                            .where((e) => e.id == _envelope)
+                            .firstOrNull
+                            ?.name ??
+                        l.paidByCard,
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.md),
+        TextField(
+          controller: _note,
+          textAlign: TextAlign.center,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            hintText: l.note,
+            filled: false,
+            border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          l.category,
+          style: text.labelMedium?.copyWith(
+            color: categoryError ? cs.error : cs.onSurfaceVariant,
+          ),
+        ),
+        if (categoryError)
+          Text(
+            l.categoryRequired,
+            style: text.bodySmall?.copyWith(color: cs.error),
+          ),
+        const SizedBox(height: AppSpacing.sm),
+        // One row that scrolls sideways: the keypad keeps
+        // its room on small phones.
+        SizedBox(
+          height: 84,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: [
+              for (final c in _categories)
+                SizedBox(
+                  width: 78,
+                  child: _CategoryCell(
+                    icon: categoryIcon(c),
+                    label: categoryLabel(l, c),
+                    selected: c == _category,
+                    onTap: () => setState(() => _category = c),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+    final save = Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.xs,
+        AppSpacing.lg,
+        AppSpacing.lg + MediaQuery.paddingOf(context).bottom,
+      ),
+      child: FilledButton(onPressed: _save, child: Text(l.save)),
+    );
     return Scaffold(
       appBar: AppBar(
         leading: const CloseButton(),
@@ -187,214 +358,66 @@ class _FormState extends ConsumerState<TransactionFormScreen> {
       body: SafeArea(
         top: false,
         bottom: false, // the sheet runs to the bottom edge
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                AppSpacing.md,
-                AppSpacing.lg,
-                AppSpacing.lg,
-              ),
-              child: Column(
-                children: [
-                  SegmentedButton<bool>(
-                    segments: [
-                      ButtonSegment(value: false, label: Text(l.expense)),
-                      ButtonSegment(value: true, label: Text(l.income)),
+        // Short screens (a phone on its side) scroll too, keypad included:
+        // header, keypad and Save need about 500 pixels.
+        child: LayoutBuilder(
+          builder: (context, box) => keyboardOpen || box.maxHeight < 520
+              ? SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      header,
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.sm),
+                        child: Material(
+                          color: cs.surface,
+                          clipBehavior: Clip.antiAlias,
+                          borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(AppRadius.xl),
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.lg,
+                                ),
+                                child: fields,
+                              ),
+                              if (!keyboardOpen)
+                                _Keypad(onKey: _key, deleteLabel: l.delete),
+                              save,
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
-                    selected: {_isIncome},
-                    showSelectedIcon: false,
-                    onSelectionChanged: (s) => setState(() {
-                      _isIncome = s.first;
-                      if (!_categories.contains(_category)) _category = null;
-                    }),
                   ),
-                  const SizedBox(height: AppSpacing.lg),
-                  // The amount, typed by the keypad below. Digits stay LTR.
-                  Semantics(
-                    label: l.amount,
-                    value:
-                        '$_amount ${currencyLabel(Localizations.localeOf(context).languageCode)}',
-                    child: Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Text(
-                              decimals.isEmpty && !_amount.contains(',')
-                                  ? whole
-                                  : '$whole,$decimals',
-                              style: AppTypography.figure(
-                                72,
-                                _amount.isEmpty
-                                    ? cs.onSurfaceVariant
-                                    : cs.onSurface,
-                              ),
-                            ),
-                            Text(
-                              ' ${currencyLabel(Localizations.localeOf(context).languageCode)}',
-                              style: AppTypography.figure(
-                                30,
-                                cs.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (amountError)
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.xs),
-                      child: Text(
-                        l.amountInvalid,
-                        textAlign: TextAlign.center,
-                        style: text.bodySmall?.copyWith(color: cs.error),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: Sheet(
-                child: Column(
+                )
+              : Column(
                   children: [
+                    header,
                     Expanded(
-                      // Short content: a plain scroll view builds all of it.
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.lg,
-                        ),
+                      child: Sheet(
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const SizedBox(height: AppSpacing.lg),
-                            Wrap(
-                              alignment: WrapAlignment.center,
-                              spacing: AppSpacing.sm,
-                              runSpacing: AppSpacing.sm,
-                              children: [
-                                ActionChip(
-                                  avatar: const Icon(
-                                    Icons.event_rounded,
-                                    size: 18,
-                                  ),
-                                  label: Text(
-                                    _date == today
-                                        ? l.today
-                                        : DateFormat.MMMEd(lang).format(_date),
-                                  ),
-                                  tooltip: l.date,
-                                  onPressed: _pickDate,
+                            Expanded(
+                              // Short content: a plain scroll view builds all
+                              // of it.
+                              child: SingleChildScrollView(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.lg,
                                 ),
-                                if (!_isIncome && envelopes.isNotEmpty)
-                                  PopupMenuButton<String?>(
-                                    tooltip: l.paidFrom,
-                                    initialValue: _envelope,
-                                    onSelected: (e) =>
-                                        setState(() => _envelope = e),
-                                    itemBuilder: (_) => [
-                                      PopupMenuItem(child: Text(l.paidByCard)),
-                                      for (final e in envelopes)
-                                        PopupMenuItem(
-                                          value: e.id,
-                                          child: Text(e.name),
-                                        ),
-                                    ],
-                                    child: Chip(
-                                      avatar: const Icon(
-                                        Icons.payments_rounded,
-                                        size: 18,
-                                      ),
-                                      label: Text(
-                                        envelopes
-                                                .where((e) => e.id == _envelope)
-                                                .firstOrNull
-                                                ?.name ??
-                                            l.paidByCard,
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: AppSpacing.md),
-                            TextField(
-                              controller: _note,
-                              textAlign: TextAlign.center,
-                              textCapitalization: TextCapitalization.sentences,
-                              decoration: InputDecoration(
-                                hintText: l.note,
-                                filled: false,
-                                border: InputBorder.none,
-                                enabledBorder: InputBorder.none,
-                                focusedBorder: InputBorder.none,
+                                child: fields,
                               ),
                             ),
-                            const SizedBox(height: AppSpacing.sm),
-                            Text(
-                              l.category,
-                              style: text.labelMedium?.copyWith(
-                                color: categoryError
-                                    ? cs.error
-                                    : cs.onSurfaceVariant,
-                              ),
-                            ),
-                            if (categoryError)
-                              Text(
-                                l.categoryRequired,
-                                style: text.bodySmall?.copyWith(
-                                  color: cs.error,
-                                ),
-                              ),
-                            const SizedBox(height: AppSpacing.sm),
-                            // One row that scrolls sideways: the keypad keeps
-                            // its room on small phones.
-                            SizedBox(
-                              height: 84,
-                              child: ListView(
-                                scrollDirection: Axis.horizontal,
-                                children: [
-                                  for (final c in _categories)
-                                    SizedBox(
-                                      width: 78,
-                                      child: _CategoryCell(
-                                        icon: categoryIcon(c),
-                                        label: categoryLabel(l, c),
-                                        selected: c == _category,
-                                        onTap: () =>
-                                            setState(() => _category = c),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
+                            _Keypad(onKey: _key, deleteLabel: l.delete),
+                            save,
                           ],
                         ),
-                      ),
-                    ),
-                    _Keypad(onKey: _key, deleteLabel: l.delete),
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        AppSpacing.lg,
-                        AppSpacing.xs,
-                        AppSpacing.lg,
-                        AppSpacing.lg + MediaQuery.paddingOf(context).bottom,
-                      ),
-                      child: FilledButton(
-                        onPressed: _save,
-                        child: Text(l.save),
                       ),
                     ),
                   ],
                 ),
-              ),
-            ),
-          ],
         ),
       ),
     );
