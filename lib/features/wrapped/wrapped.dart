@@ -18,8 +18,12 @@ class Wrapped {
   final int topCategoryMillimes;
   final Transaction? biggest; // biggest expense
   final int entries;
-  final int daysWithoutSpending; // up to today for the current month
 
+  /// Days with no expense, from the first day with any entry this month up
+  /// to today: days before you started logging do not count as quiet.
+  final int daysWithoutSpending;
+
+  /// Income minus spending; negative when you spent more than came in.
   int get saved => income - spent;
 }
 
@@ -32,7 +36,9 @@ Wrapped wrap(List<Transaction> all, DateTime today) {
   Transaction? biggest;
   final byCategory = <String, int>{};
   final spendingDays = <int>{};
+  var firstDay = today.day + 1; // no entry yet: no quiet days
   for (final t in month) {
+    if (t.date.day < firstDay) firstDay = t.date.day;
     if (t.isIncome) {
       income += t.millimes;
       continue;
@@ -53,6 +59,8 @@ Wrapped wrap(List<Transaction> all, DateTime today) {
     topCategoryMillimes: byCategory[top] ?? 0,
     biggest: biggest,
     entries: month.length,
-    daysWithoutSpending: today.day - spendingDays.length,
+    daysWithoutSpending: firstDay > today.day
+        ? 0
+        : today.day - firstDay + 1 - spendingDays.length,
   );
 }

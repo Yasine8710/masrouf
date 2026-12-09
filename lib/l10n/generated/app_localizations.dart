@@ -802,6 +802,12 @@ abstract class AppLocalizations {
   /// **'Épargne du mois'**
   String get wrappedSaved;
 
+  /// No description provided for @wrappedOverspent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépassement du mois'**
+  String get wrappedOverspent;
+
   /// No description provided for @wrappedQuietDays.
   ///
   /// In fr, this message translates to:
