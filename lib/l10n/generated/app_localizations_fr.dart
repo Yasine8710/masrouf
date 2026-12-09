@@ -425,12 +425,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String affordOverToday(String perDay) {
-    return 'Plus que le disponible du jour : il resterait $perDay par jour.';
+    return 'Plus que le disponible du jour : il resterait $perDay pour aujourd\'hui.';
   }
 
   @override
   String affordFits(String perDay) {
-    return 'Ça rentre dans le disponible du jour : il resterait $perDay par jour.';
+    return 'Ça rentre dans le disponible du jour : il resterait $perDay pour aujourd\'hui.';
   }
 
   @override

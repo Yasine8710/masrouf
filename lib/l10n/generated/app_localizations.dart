@@ -883,13 +883,13 @@ abstract class AppLocalizations {
   /// No description provided for @affordOverToday.
   ///
   /// In fr, this message translates to:
-  /// **'Plus que le disponible du jour : il resterait {perDay} par jour.'**
+  /// **'Plus que le disponible du jour : il resterait {perDay} pour aujourd\'hui.'**
   String affordOverToday(String perDay);
 
   /// No description provided for @affordFits.
   ///
   /// In fr, this message translates to:
-  /// **'Ça rentre dans le disponible du jour : il resterait {perDay} par jour.'**
+  /// **'Ça rentre dans le disponible du jour : il resterait {perDay} pour aujourd\'hui.'**
   String affordFits(String perDay);
 
   /// No description provided for @seasonRamadan.
