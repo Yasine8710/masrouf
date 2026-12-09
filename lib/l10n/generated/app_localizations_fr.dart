@@ -379,6 +379,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wrappedSaved => 'Épargne du mois';
 
   @override
+  String get wrappedOverspent => 'Dépassement du mois';
+
+  @override
   String get wrappedQuietDays => 'Jours sans dépense';
 
   @override
@@ -425,12 +428,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String affordOverToday(String perDay) {
-    return 'Plus que le disponible du jour : il resterait $perDay par jour.';
+    return 'Plus que le disponible du jour : il resterait $perDay pour aujourd\'hui.';
   }
 
   @override
   String affordFits(String perDay) {
-    return 'Ça rentre dans le disponible du jour : il resterait $perDay par jour.';
+    return 'Ça rentre dans le disponible du jour : il resterait $perDay pour aujourd\'hui.';
   }
 
   @override
@@ -554,4 +557,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String billsDue(String amount) {
     return 'Factures à venir : $amount';
   }
+
+  @override
+  String get leftToSpend => 'Reste à dépenser';
+
+  @override
+  String get lastSixMonths => '6 derniers mois';
 }

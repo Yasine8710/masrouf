@@ -50,6 +50,9 @@ class _AffordScreenState extends ConsumerState<AffordScreen> {
             spent: month
                 .where((t) => !t.isIncome)
                 .fold(0, (s, t) => s + t.millimes),
+            spentToday: month
+                .where((t) => !t.isIncome && DateUtils.isSameDay(t.date, today))
+                .fold(0, (s, t) => s + t.millimes),
             upcomingBills: upcomingBillsMillimes(recurring, today),
             budget: monthBudgetTotal(budgets, today),
             envelopes: {

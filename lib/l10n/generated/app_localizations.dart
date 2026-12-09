@@ -802,6 +802,12 @@ abstract class AppLocalizations {
   /// **'Épargne du mois'**
   String get wrappedSaved;
 
+  /// No description provided for @wrappedOverspent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépassement du mois'**
+  String get wrappedOverspent;
+
   /// No description provided for @wrappedQuietDays.
   ///
   /// In fr, this message translates to:
@@ -883,13 +889,13 @@ abstract class AppLocalizations {
   /// No description provided for @affordOverToday.
   ///
   /// In fr, this message translates to:
-  /// **'Plus que le disponible du jour : il resterait {perDay} par jour.'**
+  /// **'Plus que le disponible du jour : il resterait {perDay} pour aujourd\'hui.'**
   String affordOverToday(String perDay);
 
   /// No description provided for @affordFits.
   ///
   /// In fr, this message translates to:
-  /// **'Ça rentre dans le disponible du jour : il resterait {perDay} par jour.'**
+  /// **'Ça rentre dans le disponible du jour : il resterait {perDay} pour aujourd\'hui.'**
   String affordFits(String perDay);
 
   /// No description provided for @seasonRamadan.
@@ -1083,6 +1089,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Factures à venir : {amount}'**
   String billsDue(String amount);
+
+  /// No description provided for @leftToSpend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reste à dépenser'**
+  String get leftToSpend;
+
+  /// No description provided for @lastSixMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'6 derniers mois'**
+  String get lastSixMonths;
 }
 
 class _AppLocalizationsDelegate

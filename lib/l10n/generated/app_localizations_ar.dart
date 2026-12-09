@@ -376,6 +376,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wrappedSaved => 'الادخار هذا الشهر';
 
   @override
+  String get wrappedOverspent => 'تجاوزت دخلك هذا الشهر';
+
+  @override
   String get wrappedQuietDays => 'أيام بلا مصاريف';
 
   @override
@@ -422,12 +425,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String affordOverToday(String perDay) {
-    return 'أكثر من المتاح اليوم: سيبقى $perDay في اليوم.';
+    return 'أكثر من المتاح اليوم: سيبقى $perDay لليوم.';
   }
 
   @override
   String affordFits(String perDay) {
-    return 'ضمن المتاح اليوم: سيبقى $perDay في اليوم.';
+    return 'ضمن المتاح اليوم: سيبقى $perDay لليوم.';
   }
 
   @override
@@ -552,4 +555,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String billsDue(String amount) {
     return 'فواتير جاية: $amount';
   }
+
+  @override
+  String get leftToSpend => 'باقي للمصروف';
+
+  @override
+  String get lastSixMonths => 'آخر 6 شهور';
 }

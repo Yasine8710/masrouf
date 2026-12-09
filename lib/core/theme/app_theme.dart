@@ -6,10 +6,9 @@ import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
-/// Every screen: a light canvas (the scaffold ground, app bar on it in ink)
-/// and a white sheet with rounded top corners for the content ([Sheet]).
-/// Ink filled buttons, a gold round add button, gold progress,
-/// Archivo / Tajawal.
+/// Every screen: a near-black canvas with the app bar on it, and a charcoal
+/// sheet with rounded top corners for the content ([Sheet]). Green buttons,
+/// a green rounded-square add button, green progress, Archivo / Tajawal.
 abstract final class AppTheme {
   static ThemeData light(Locale locale) => _build(locale, Brightness.light);
 
@@ -25,21 +24,24 @@ abstract final class AppTheme {
     final rule = dark ? AppColors.darkRule : AppColors.rule;
     final control = dark ? AppColors.darkControl : AppColors.control;
     final error = dark ? AppColors.darkError : AppColors.error;
-    // Main actions: ink on white; in dark mode the action turns light.
-    final action = dark ? AppColors.darkInk : AppColors.ink;
-    final onAction = dark ? AppColors.darkCanvas : AppColors.paper;
-    final slate = dark ? AppColors.darkSlate : AppColors.slate;
+    // Main actions: green; in dark mode a bright green with black on it.
+    final action = dark ? AppColors.darkAccent : AppColors.accent;
+    const onAction = AppColors.onHero; // white on purple, both themes
+    final accentSoft = dark ? AppColors.darkAccentSoft : AppColors.accentSoft;
+    final onAccentSoft = dark ? AppColors.darkOnAccentSoft : AppColors.accent;
+    final pink = dark ? AppColors.darkPink : AppColors.pink;
+    final snack = dark ? AppColors.darkSunken : AppColors.ink;
 
     final cs = ColorScheme(
       brightness: b,
       primary: action,
       onPrimary: onAction,
-      primaryContainer: sunken,
-      onPrimaryContainer: ink,
-      secondary: AppColors.gold,
-      onSecondary: AppColors.onGold,
-      tertiary: slate,
-      onTertiary: AppColors.onSlate,
+      primaryContainer: accentSoft,
+      onPrimaryContainer: onAccentSoft,
+      secondary: pink,
+      onSecondary: AppColors.paper,
+      tertiary: dark ? AppColors.darkLeafBar : AppColors.leafDeep,
+      onTertiary: dark ? AppColors.darkCanvas : AppColors.paper,
       error: error,
       onError: dark ? AppColors.darkCanvas : AppColors.paper,
       surface: paper,
@@ -52,8 +54,8 @@ abstract final class AppTheme {
       surfaceContainerLowest: paper,
       outline: control,
       outlineVariant: rule,
-      inverseSurface: slate,
-      onInverseSurface: AppColors.onSlate,
+      inverseSurface: snack,
+      onInverseSurface: AppColors.darkInk,
     );
 
     // Component themes take these styles as-is, so merge onto the platform
@@ -105,14 +107,16 @@ abstract final class AppTheme {
           side: BorderSide(color: rule),
         ),
       ),
-      // The add button: a gold circle, as in the nav.
+      // The add button: a accent rounded square, as in the nav.
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: AppColors.gold,
-        foregroundColor: AppColors.onGold,
+        backgroundColor: action,
+        foregroundColor: onAction,
         elevation: 2,
         highlightElevation: 4,
         extendedTextStyle: text.labelLarge,
-        shape: const CircleBorder(),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md + 2),
+        ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -152,24 +156,25 @@ abstract final class AppTheme {
         ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: sunken,
+        backgroundColor: accentSoft,
         side: BorderSide.none,
         shape: const StadiumBorder(),
-        labelStyle: text.labelMedium?.copyWith(color: ink),
+        labelStyle: text.labelMedium?.copyWith(color: onAccentSoft),
+        iconTheme: IconThemeData(color: onAccentSoft, size: 18),
       ),
       listTileTheme: ListTileThemeData(
         iconColor: ink,
         subtitleTextStyle: text.bodySmall?.copyWith(color: muted, fontSize: 13),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: dark ? AppColors.gold : AppColors.goldDeep,
-        linearTrackColor: dark ? AppColors.darkSunken : AppColors.rule,
+        color: action,
+        linearTrackColor: accentSoft,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: slate,
-        contentTextStyle: text.bodyMedium?.copyWith(color: AppColors.onSlate),
-        actionTextColor: AppColors.gold,
+        backgroundColor: snack,
+        contentTextStyle: text.bodyMedium?.copyWith(color: AppColors.darkInk),
+        actionTextColor: AppColors.darkOnAccentSoft,
         shape: shape,
       ),
       bottomSheetTheme: BottomSheetThemeData(

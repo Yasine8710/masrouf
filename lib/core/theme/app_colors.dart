@@ -1,57 +1,69 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Soft canvas, white sheets, one dark slate card. Every screen sits on a
-/// light warm-grey canvas with a white sheet rising over it; the home
-/// screen's main figure lives on a dark slate card with a gold accent. Gold
-/// marks the add button and progress; sage, sky and blush tint tiles and
-/// icon wells. Colour on money still means something: income green,
-/// near-limit amber, over red.
+/// Black and purple, after the reference design. The app is dark: a pure
+/// black canvas, near-black sheets and tiles, one purple hero card. Purple
+/// is the main accent (buttons, the add button, the open tab); green means
+/// money in and "left to spend", pink money out, in tiles and charts.
+/// Colour on amounts still means something: income green, near-limit
+/// amber, over red. A light theme is kept (lavender-grey, same purple) for
+/// tests and later use.
 abstract final class AppColors {
-  static const canvas = Color(0xFFF4F4F0); // screen ground, behind sheets
-  static const ink = Color(0xFF1F262B);
+  static const canvas = Color(0xFFF2F3F1); // screen ground, behind sheets
+  static const ink = Color(0xFF171A1D);
   static const paper = Color(0xFFFFFFFF);
-  static const sunken = Color(0xFFF0F1EC); // icon wells, inputs, tiles
-  static const muted = Color(0xFF5F686E); // secondary text, >= 4.5:1 on paper
-  static const rule = Color(0xFFE6E8E3); // hairlines
-  static const control = Color(0xFF868E93); // control outlines, >= 3:1
+  static const sunken = Color(0xFFF0F1EE); // inputs, tiles, bar tracks
+  static const muted = Color(0xFF5E666D); // secondary text, >= 4.5:1 on paper
+  static const rule = Color(0xFFE5E7E3); // hairlines
+  static const control = Color(0xFF848C92); // control outlines, >= 3:1
 
-  // The hero card.
-  static const slate = Color(0xFF343F46);
-  static const slateDeep = Color(0xFF242C31); // card gradient end
-  static const onSlate = Color(0xFFFFFFFF);
-  static const onSlateMuted = Color(0xFFBAC4CA); // >= 4.5:1 on slate
+  // The accent (light theme): buttons, the add button, the open tab.
+  static const accent = Color(0xFF6B62AA); // white on it is 5.3:1
+  static const accentDeep = Color(0xFF574F96);
+  static const accentSoft = Color(0xFFECEAF8); // open tab, chips
 
-  // Warm accent: the add button, progress, the hero card's light.
-  static const gold = Color(0xFFF5C33B); // fill; ink on it is 9:1
-  static const goldDeep = Color(0xFFD9A10B); // bars on light grounds
-  static const onGold = ink;
+  // The hero card is purple in both themes, like a bank card.
+  static const hero = Color(0xFF6B62AA);
+  static const heroDeep = Color(0xFF4F4790);
+  static const onHero = Color(0xFFFFFFFF);
+  static const onHeroMuted = Color(0xFFEDEBFA); // >= 4.5:1 on hero
 
-  // Tile tints (light): ink text on each is >= 7:1.
-  static const sage = Color(0xFFDCE9E2);
-  static const sageBadge = Color(0xFF3F7A66);
-  static const sky = Color(0xFFB4D2E4);
-  static const skyBadge = Color(0xFF3F6F8E);
-  static const blush = Color(0xFFEFE5EA);
-  static const blushBadge = Color(0xFF85627A);
-  static const sand = Color(0xFFF6EBCF);
-  static const sandBadge = Color(0xFF8A6400);
+  // Money in and out, for tiles and charts (not for small text).
+  static const leaf = Color(0xFFE6F1DA); // "left to spend" tile
+  static const leafBar = Color(0xFF7DB547);
+  static const leafDeep = Color(0xFF3F6F1E); // icons on leaf, 5:1
+  static const pink = Color(0xFFEE5A86);
+  static const pinkSoft = Color(0xFFFCE4EC);
+  static const pinkDeep = Color(0xFFB2305A); // icons on pinkSoft, 5:1
 
-  static const darkCanvas = Color(0xFF111417);
-  static const darkInk = Color(0xFFEEF1F2);
-  static const darkPaper = Color(0xFF1A1F23); // the sheet in dark mode
-  static const darkSunken = Color(0xFF252B30);
-  static const darkMuted = Color(0xFFA6AFB5);
-  static const darkRule = Color(0xFF2C3338);
-  static const darkControl = Color(0xFF768086);
-  static const darkSlate = Color(0xFF2C363D);
-  static const darkSage = Color(0xFF203029);
-  static const darkOnSage = Color(0xFFCDE6D9);
-  static const darkSky = Color(0xFF1E2E39);
-  static const darkOnSky = Color(0xFFD0E4F1);
-  static const darkBlush = Color(0xFF30252C);
-  static const darkOnBlush = Color(0xFFF0DCE8);
-  static const darkSand = Color(0xFF332B17);
-  static const darkOnSand = Color(0xFFF5E2B0);
+  // Tile tints (light): icon colour on each is >= 3:1.
+  static const mint = Color(0xFFDFF1EE);
+  static const mintDeep = Color(0xFF2E6D65);
+  static const sky = Color(0xFFE1ECF8);
+  static const skyDeep = Color(0xFF3B659A);
+  static const peach = Color(0xFFFBE8DD);
+  static const peachDeep = Color(0xFF9A4E26);
+
+  static const darkCanvas = Color(0xFF000000); // pure black
+  static const darkInk = Color(0xFFF1F3F4);
+  static const darkPaper = Color(0xFF0B0B0F); // the sheet in dark mode
+  static const darkSunken = Color(0xFF16161C); // tiles, tracks, inputs
+  static const darkMuted = Color(0xFF9C9CAB); // >= 4.5:1 on darkPaper
+  static const darkRule = Color(0xFF222229);
+  static const darkControl = Color(0xFF6C6C79);
+  static const darkAccent = Color(0xFF6B62AA); // white on it is 5.3:1
+  static const darkHero = Color(0xFF6B62AA);
+  static const darkHeroDeep = Color(0xFF4A4288);
+  static const darkAccentSoft = Color(0xFF1E1B33);
+  static const darkOnAccentSoft = Color(0xFFBDB6F2);
+  static const darkLeaf = Color(0xFF101C12);
+  static const darkLeafBar = Color(0xFF8FC85A);
+  static const darkPink = Color(0xFFF27A9E);
+  static const darkMint = Color(0xFF0D1F1C);
+  static const darkOnMint = Color(0xFF7FE0CF);
+  static const darkSky = Color(0xFF0F1A2B);
+  static const darkOnSky = Color(0xFF94C6F5);
+  static const darkPeach = Color(0xFF231612);
+  static const darkOnPeach = Color(0xFFFFAE8F);
 
   static const income = Color(0xFF1E7A4C);
   static const warning = Color(0xFFA85A0C);
@@ -61,26 +73,26 @@ abstract final class AppColors {
   static const darkError = Color(0xFFFF8A80);
 }
 
-/// A soft tile colour and the colour drawn on it (icon, text).
+/// A soft tile colour and the colour drawn on it (icon, bar).
 typedef Tint = ({Color fill, Color on});
 
-/// The four tile tints, in order: sage, sky, blush, sand.
+/// The four tile tints, in order: mint, accentSoft, sky, peach.
 abstract final class AppTints {
   static List<Tint> of(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? dark : light;
 
   static const light = <Tint>[
-    (fill: AppColors.sage, on: AppColors.sageBadge),
-    (fill: AppColors.sky, on: AppColors.skyBadge),
-    (fill: AppColors.blush, on: AppColors.blushBadge),
-    (fill: AppColors.sand, on: AppColors.sandBadge),
+    (fill: AppColors.mint, on: AppColors.mintDeep),
+    (fill: AppColors.accentSoft, on: AppColors.accent),
+    (fill: AppColors.sky, on: AppColors.skyDeep),
+    (fill: AppColors.peach, on: AppColors.peachDeep),
   ];
 
   static const dark = <Tint>[
-    (fill: AppColors.darkSage, on: AppColors.darkOnSage),
+    (fill: AppColors.darkMint, on: AppColors.darkOnMint),
+    (fill: AppColors.darkAccentSoft, on: AppColors.darkOnAccentSoft),
     (fill: AppColors.darkSky, on: AppColors.darkOnSky),
-    (fill: AppColors.darkBlush, on: AppColors.darkOnBlush),
-    (fill: AppColors.darkSand, on: AppColors.darkOnSand),
+    (fill: AppColors.darkPeach, on: AppColors.darkOnPeach),
   ];
 
   /// A stable tint for a key (a category id), so a category keeps its

@@ -117,6 +117,7 @@
   "wrappedTopCategory": "أكبر فئة",
   "wrappedBiggest": "أكبر مصروف",
   "wrappedSaved": "الادخار هذا الشهر",
+  "wrappedOverspent": "تجاوزت دخلك هذا الشهر",
   "wrappedQuietDays": "أيام بلا مصاريف",
   "wrappedEntries": "المعاملات المسجلة",
   "studentMode": "وضع الطالب",
@@ -130,8 +131,8 @@
   "affordShort": "بقي {left} فقط هذا الشهر بعد الفواتير.",
   "affordOverBudget": "ستتجاوز ميزانية الشهر بـ {over}.",
   "affordEnvelope": "ظرف {name} يغطيه (بقي {left}).",
-  "affordOverToday": "أكثر من المتاح اليوم: سيبقى {perDay} في اليوم.",
-  "affordFits": "ضمن المتاح اليوم: سيبقى {perDay} في اليوم.",
+  "affordOverToday": "أكثر من المتاح اليوم: سيبقى {perDay} لليوم.",
+  "affordFits": "ضمن المتاح اليوم: سيبقى {perDay} لليوم.",
   "seasonRamadan": "رمضان",
   "seasonEidAdha": "عيد الأضحى",
   "seasonBackToSchool": "العودة المدرسية",
@@ -163,5 +164,7 @@
   "daysLeft": "{days, plural, =1{نهار واحد باقي} other{{days} أيام باقين}}",
   "yourCash": "الكاش متاعك",
   "noBudgetShort": "ما فماش ميزانية",
-  "billsDue": "فواتير جاية: {amount}"
+  "billsDue": "فواتير جاية: {amount}",
+  "leftToSpend": "باقي للمصروف",
+  "lastSixMonths": "آخر 6 شهور"
 }

@@ -377,6 +377,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wrappedSaved => 'Saved this month';
 
   @override
+  String get wrappedOverspent => 'Overspent this month';
+
+  @override
   String get wrappedQuietDays => 'Days without spending';
 
   @override
@@ -423,12 +426,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String affordOverToday(String perDay) {
-    return 'More than today\'s safe to spend: leaves $perDay a day after.';
+    return 'More than today\'s safe to spend: leaves $perDay for today.';
   }
 
   @override
   String affordFits(String perDay) {
-    return 'Fits today\'s safe to spend: leaves $perDay a day after.';
+    return 'Fits today\'s safe to spend: leaves $perDay for today.';
   }
 
   @override
@@ -551,4 +554,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String billsDue(String amount) {
     return 'Bills still due: $amount';
   }
+
+  @override
+  String get leftToSpend => 'Left to spend';
+
+  @override
+  String get lastSixMonths => 'Last 6 months';
 }

@@ -117,6 +117,7 @@
   "wrappedTopCategory": "Top category",
   "wrappedBiggest": "Biggest spend",
   "wrappedSaved": "Saved this month",
+  "wrappedOverspent": "Overspent this month",
   "wrappedQuietDays": "Days without spending",
   "wrappedEntries": "Entries logged",
   "studentMode": "Student mode",
@@ -130,8 +131,8 @@
   "affordShort": "Only {left} left this month after bills.",
   "affordOverBudget": "It puts you {over} over this month's budget.",
   "affordEnvelope": "Your {name} envelope covers it ({left} left).",
-  "affordOverToday": "More than today's safe to spend: leaves {perDay} a day after.",
-  "affordFits": "Fits today's safe to spend: leaves {perDay} a day after.",
+  "affordOverToday": "More than today's safe to spend: leaves {perDay} for today.",
+  "affordFits": "Fits today's safe to spend: leaves {perDay} for today.",
   "seasonRamadan": "Ramadan",
   "seasonEidAdha": "Eid al-Adha",
   "seasonBackToSchool": "Back to school",
@@ -163,5 +164,7 @@
   "daysLeft": "{days, plural, =1{1 day left} other{{days} days left}}",
   "yourCash": "Your cash",
   "noBudgetShort": "No budget yet",
-  "billsDue": "Bills still due: {amount}"
+  "billsDue": "Bills still due: {amount}",
+  "leftToSpend": "Left to spend",
+  "lastSixMonths": "Last 6 months"
 }

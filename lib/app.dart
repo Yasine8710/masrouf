@@ -167,6 +167,7 @@ class MasroufApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(reminderSyncProvider); // keeps bill reminders in step
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -182,23 +183,14 @@ class MasroufApp extends ConsumerWidget {
         // Dates use Western digits in Arabic too, like amounts.
         DateFormat.useNativeDigitsByDefaultFor('ar', false);
         final l = Localizations.localeOf(context);
-        final dark =
-            MediaQuery.platformBrightnessOf(context) == Brightness.dark;
-        // Status and nav bar icons follow the light or dark canvas.
-        final bars = dark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark;
+        // The app is always dark (near-black), whatever the phone's setting:
+        // light status and nav bar icons.
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: bars.copyWith(
+          value: SystemUiOverlayStyle.light.copyWith(
             systemNavigationBarColor: Colors.transparent,
-            systemNavigationBarIconBrightness: dark
-                ? Brightness.light
-                : Brightness.dark,
+            systemNavigationBarIconBrightness: Brightness.light,
           ),
-          child: Theme(
-            data: dark ? AppTheme.dark(l) : AppTheme.light(l),
-            child: child!,
-          ),
+          child: Theme(data: AppTheme.dark(l), child: child!),
         );
       },
       routerConfig: ref.watch(routerProvider),

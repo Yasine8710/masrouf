@@ -168,6 +168,7 @@
   "wrappedTopCategory": "Catégorie principale",
   "wrappedBiggest": "Plus grosse dépense",
   "wrappedSaved": "Épargne du mois",
+  "wrappedOverspent": "Dépassement du mois",
   "wrappedQuietDays": "Jours sans dépense",
   "wrappedEntries": "Opérations notées",
   "studentMode": "Mode étudiant",
@@ -205,7 +206,7 @@
       }
     }
   },
-  "affordOverToday": "Plus que le disponible du jour : il resterait {perDay} par jour.",
+  "affordOverToday": "Plus que le disponible du jour : il resterait {perDay} pour aujourd'hui.",
   "@affordOverToday": {
     "placeholders": {
       "perDay": {
@@ -213,7 +214,7 @@
       }
     }
   },
-  "affordFits": "Ça rentre dans le disponible du jour : il resterait {perDay} par jour.",
+  "affordFits": "Ça rentre dans le disponible du jour : il resterait {perDay} pour aujourd'hui.",
   "@affordFits": {
     "placeholders": {
       "perDay": {
@@ -296,5 +297,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "leftToSpend": "Reste à dépenser",
+  "lastSixMonths": "6 derniers mois"
 }

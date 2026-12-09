@@ -75,6 +75,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
       ),
       body: Sheet(
         child: ListView(
+          padding: const EdgeInsets.only(bottom: 88), // clear of the add button
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
