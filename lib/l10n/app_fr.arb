@@ -168,6 +168,7 @@
   "wrappedTopCategory": "Catégorie principale",
   "wrappedBiggest": "Plus grosse dépense",
   "wrappedSaved": "Épargne du mois",
+  "wrappedOverspent": "Dépassement du mois",
   "wrappedQuietDays": "Jours sans dépense",
   "wrappedEntries": "Opérations notées",
   "studentMode": "Mode étudiant",

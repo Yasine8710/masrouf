@@ -376,6 +376,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wrappedSaved => 'الادخار هذا الشهر';
 
   @override
+  String get wrappedOverspent => 'تجاوزت دخلك هذا الشهر';
+
+  @override
   String get wrappedQuietDays => 'أيام بلا مصاريف';
 
   @override

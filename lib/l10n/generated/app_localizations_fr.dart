@@ -379,6 +379,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wrappedSaved => 'Épargne du mois';
 
   @override
+  String get wrappedOverspent => 'Dépassement du mois';
+
+  @override
   String get wrappedQuietDays => 'Jours sans dépense';
 
   @override

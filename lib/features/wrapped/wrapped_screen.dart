@@ -57,20 +57,29 @@ class _WrappedScreenState extends ConsumerState<WrappedScreen> {
       DateTime.now(),
     );
     String money(int m) => formatAmount(m, lang);
-    final pages = <(String, String)>[
+    // Title, the figure, and an optional smaller line under it.
+    final pages = <(String, String, String?)>[
+      // Saved or overspent, never a negative "saved", with the month's
+      // money in and out under it so the figure can be checked.
+      (
+        w.saved < 0 ? l.wrappedOverspent : l.wrappedSaved,
+        money(w.saved.abs()),
+        '${l.income}: ${money(w.income)}\n${l.expense}: ${money(w.spent)}',
+      ),
       if (w.topCategory case final top?)
         (
           l.wrappedTopCategory,
           '${categoryLabel(l, top)}\n${money(w.topCategoryMillimes)}',
+          null,
         ),
       if (w.biggest case final b?)
         (
           l.wrappedBiggest,
           '${categoryLabel(l, b.category)}\n${money(b.millimes)}',
+          null,
         ),
-      (l.wrappedSaved, money(w.saved)),
-      (l.wrappedQuietDays, '${w.daysWithoutSpending}'),
-      (l.wrappedEntries, '${w.entries}'),
+      (l.wrappedQuietDays, '${w.daysWithoutSpending}', null),
+      (l.wrappedEntries, '${w.entries}', null),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -111,6 +120,16 @@ class _WrappedScreenState extends ConsumerState<WrappedScreen> {
                             textAlign: TextAlign.center,
                             style: theme.textTheme.displaySmall,
                           ),
+                          if (pages[i].$3 case final detail?) ...[
+                            const SizedBox(height: AppSpacing.md),
+                            Text(
+                              detail,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
                           const SizedBox(height: AppSpacing.lg),
                           Text(l.appTitle, textAlign: TextAlign.center),
                         ],

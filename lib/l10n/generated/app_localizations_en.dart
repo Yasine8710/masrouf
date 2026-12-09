@@ -377,6 +377,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wrappedSaved => 'Saved this month';
 
   @override
+  String get wrappedOverspent => 'Overspent this month';
+
+  @override
   String get wrappedQuietDays => 'Days without spending';
 
   @override
